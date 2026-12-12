@@ -51,6 +51,12 @@ up()})();
 
 /* ===== perpindahan halaman tanpa reload (soft navigation) ===== */
 var pg=document.getElementById('page'),cache={},busy=0;
+function animateIn(){
+pg.classList.remove('enter');
+if(rm0.matches)return;
+requestAnimationFrame(function(){pg.classList.add('enter')})
+}
+pg.addEventListener('animationend',function(e){if(e.target===pg&&e.animationName==='page-enter')pg.classList.remove('enter')});
 function get(u){var k=key(u);if(!cache[k])cache[k]=fetch(k,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.text()}).catch(function(e){delete cache[k];throw e});return cache[k]}
 function runScripts(root){root.querySelectorAll('script').forEach(function(o){var n=document.createElement('script');n.textContent=o.textContent;o.replaceWith(n)})}
 function swap(html,k,push){
@@ -63,13 +69,18 @@ if(push)history.pushState({k:k},'',k);
 scrollTo(0,0);up2()}
 function up2(){window.dispatchEvent(new Event('scroll'))}
 function go(u,push){
-var k=key(u),id=++busy,t=rm0.matches?0:260;
-pg.classList.add('out');
-Promise.all([get(k),new Promise(function(r){setTimeout(r,t)})]).then(function(r){
+var k=key(u),id=++busy;
+get(k).then(function(html){
 if(id!==busy)return;
-swap(r[0],k,push);
-requestAnimationFrame(function(){requestAnimationFrame(function(){pg.classList.remove('out')})})
-}).catch(function(){location.href=k})}
+var t=rm0.matches?0:180;
+pg.classList.add('out');
+return new Promise(function(r){setTimeout(r,t)}).then(function(){
+if(id!==busy)return;
+swap(html,k,push);
+pg.classList.remove('out');
+animateIn()
+})
+}).catch(function(){if(id===busy)location.href=k})}
 document.addEventListener('click',function(e){
 if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
 var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target||a.hasAttribute('download'))return;
@@ -82,5 +93,5 @@ addEventListener('popstate',function(){go(location.href,false)});
 document.addEventListener('pointerover',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&location.protocol!=='file:'){var k=key(a.href);if(PAGES.some(function(p){return p[0]===k}))get(k).catch(function(){})}});
 if(location.protocol!=='file:')setTimeout(function(){PAGES.forEach(function(p){get(p[0]).catch(function(){})})},800);
 
-initDetails();buildPines();
+initDetails();buildPines();animateIn();
 })();

@@ -102,6 +102,8 @@ footer{position:relative;z-index:1;text-align:center;color:var(--mut);padding:0 
 .btn:active{transform:translateY(0) scale(.98)}
 .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.btn,.btn svg{transition:none}}
-#page{transition:opacity .26s ease,transform .26s ease}
-#page.out{opacity:0;transform:translateY(10px)}
-@media (prefers-reduced-motion:reduce){#page{transition:none}}
+#page{transition:opacity .18s ease,transform .18s ease}
+#page.out{opacity:0;transform:translateY(12px)}
+#page.enter{animation:page-enter .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes page-enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){#page{transition:none!important;animation:none!important}}
