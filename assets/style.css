@@ -102,3 +102,6 @@ footer{position:relative;z-index:1;text-align:center;color:var(--mut);padding:0 
 .btn:active{transform:translateY(0) scale(.98)}
 .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.btn,.btn svg{transition:none}}
+#page{transition:opacity .26s ease,transform .26s ease}
+#page.out{opacity:0;transform:translateY(10px)}
+@media (prefers-reduced-motion:reduce){#page{transition:none}}
