@@ -34,15 +34,15 @@ function rs(){W=c.width=innerWidth;H=c.height=innerHeight;dr=[];var n=Math.min(2
 function nd(r){var z=Math.random();return{x:Math.random()*(W+200)-100,y:r?Math.random()*H:-30,l:10+z*22,v:9+z*14,a:.18+z*.4,g:H*(.8+Math.random()*.2)}}
 function tick(){
 if(f++%30===0){try{col=getComputedStyle(document.documentElement).getPropertyValue('--rain').trim()||col}catch(e){}}
-x.clearRect(0,0,W,H);x.lineCap='round';x.lineWidth=1;
+x.clearRect(0,0,W,H);x.lineCap='round';x.strokeStyle='rgb('+col+')';
 var paths=[[],[],[]];
-for(var i=0;i<dr.length;i++){var d=dr[i],b=Math.min(2,Math.floor(d.a*5));paths[b].push(d.x,d.y,d.x-d.l*.18,d.y-d.l);d.y+=d.v;d.x-=d.v*.18;
+for(var i=0;i<dr.length;i++){var d=dr[i],b=Math.max(0,Math.min(2,Math.floor((d.a-.18)/.14)));paths[b].push(d.x,d.y,d.x-d.l*.18,d.y-d.l);d.y+=d.v;d.x-=d.v*.18;
 if(d.y>d.g){if(d.a>.3&&rp.length<40)rp.push({x:d.x,y:d.g,r:1,a:.5});dr[i]=nd(false)}}
-for(var k=0;k<paths.length;k++){if(!paths[k].length)continue;x.globalAlpha=.25+k*.15;x.beginPath();for(var p=0;p<paths[k].length;p+=4){x.moveTo(paths[k][p],paths[k][p+1]);x.lineTo(paths[k][p+2],paths[k][p+3])}x.stroke()}
+for(var k=0;k<paths.length;k++){if(!paths[k].length)continue;x.globalAlpha=.25+k*.15;x.lineWidth=k===2?1.4:.9;x.beginPath();for(var p=0;p<paths[k].length;p+=4){x.moveTo(paths[k][p],paths[k][p+1]);x.lineTo(paths[k][p+2],paths[k][p+3])}x.stroke()}
 x.globalAlpha=1;
 var rings=[[],[],[]];
 for(var j=rp.length-1;j>=0;j--){var q=rp[j],rb=Math.min(2,Math.floor(q.a*6));rings[rb].push(q);q.r+=.5;q.a-=.015;if(q.a<=0)rp.splice(j,1)}
-for(var r=0;r<rings.length;r++){if(!rings[r].length)continue;x.globalAlpha=.2+r*.15;x.beginPath();for(var z=0;z<rings[r].length;z++){var ring=rings[r][z];x.ellipse(ring.x,ring.y,ring.r*2.2,ring.r*.6,0,0,6.283)}x.stroke()}
+for(var r=0;r<rings.length;r++){if(!rings[r].length)continue;x.globalAlpha=.08+r*.17;x.lineWidth=1;x.beginPath();for(var z=0;z<rings[r].length;z++){var ring=rings[r][z];x.ellipse(ring.x,ring.y,ring.r*2.2,ring.r*.6,0,0,6.283)}x.stroke()}
 x.globalAlpha=1;
 if(!mq.matches)requestAnimationFrame(tick)}
 addEventListener('resize',rs);rs();
@@ -85,7 +85,7 @@ function get(u){var k=key(u);if(!cache[k])cache[k]=fetch(k,{credentials:'same-or
 function runScripts(root){root.querySelectorAll('script').forEach(function(o){var n=document.createElement('script');n.textContent=o.textContent;o.replaceWith(n)})}
 function swap(html,k,push){
 var d=new DOMParser().parseFromString(html,'text/html'),np=d.getElementById('page');if(!np)throw 0;
-document.title=d.title;document.body.setAttribute('data-page',d.body.getAttribute('data-page')||k);
+document.title='Jaringan Komputer 2026';document.body.setAttribute('data-page',d.body.getAttribute('data-page')||k);
 document.getElementById('nav').classList.toggle('home-hidden',document.body.getAttribute('data-page')==='index.html');
 var m=document.querySelector('meta[name="claude:search"]'),nm=d.querySelector('meta[name="claude:search"]');if(m&&nm)m.setAttribute('content',nm.getAttribute('content'));
 pg.innerHTML=np.innerHTML;runScripts(pg);buildPines();initDetails();
