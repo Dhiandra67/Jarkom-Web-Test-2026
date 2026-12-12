@@ -34,16 +34,10 @@ function rs(){W=c.width=innerWidth;H=c.height=innerHeight;dr=[];var n=Math.min(2
 function nd(r){var z=Math.random();return{x:Math.random()*(W+200)-100,y:r?Math.random()*H:-30,l:10+z*22,v:9+z*14,a:.18+z*.4,g:H*(.8+Math.random()*.2)}}
 function tick(){
 if(f++%30===0){try{col=getComputedStyle(document.documentElement).getPropertyValue('--rain').trim()||col}catch(e){}}
-x.clearRect(0,0,W,H);x.lineCap='round';x.strokeStyle='rgb('+col+')';
-var paths=[[],[],[]];
-for(var i=0;i<dr.length;i++){var d=dr[i],b=Math.max(0,Math.min(2,Math.floor((d.a-.18)/.14)));paths[b].push(d.x,d.y,d.x-d.l*.18,d.y-d.l);d.y+=d.v;d.x-=d.v*.18;
+x.clearRect(0,0,W,H);x.lineCap='round';
+for(var i=0;i<dr.length;i++){var d=dr[i];x.strokeStyle='rgba('+col+','+d.a+')';x.lineWidth=d.a>.4?1.4:.9;x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x-d.l*.18,d.y-d.l);x.stroke();d.y+=d.v;d.x-=d.v*.18;
 if(d.y>d.g){if(d.a>.3&&rp.length<40)rp.push({x:d.x,y:d.g,r:1,a:.5});dr[i]=nd(false)}}
-for(var k=0;k<paths.length;k++){if(!paths[k].length)continue;x.globalAlpha=.25+k*.15;x.lineWidth=k===2?1.4:.9;x.beginPath();for(var p=0;p<paths[k].length;p+=4){x.moveTo(paths[k][p],paths[k][p+1]);x.lineTo(paths[k][p+2],paths[k][p+3])}x.stroke()}
-x.globalAlpha=1;
-var rings=[[],[],[]];
-for(var j=rp.length-1;j>=0;j--){var q=rp[j],rb=Math.min(2,Math.floor(q.a*6));rings[rb].push(q);q.r+=.5;q.a-=.015;if(q.a<=0)rp.splice(j,1)}
-for(var r=0;r<rings.length;r++){if(!rings[r].length)continue;x.globalAlpha=.08+r*.17;x.lineWidth=1;x.beginPath();for(var z=0;z<rings[r].length;z++){var ring=rings[r][z];x.ellipse(ring.x,ring.y,ring.r*2.2,ring.r*.6,0,0,6.283)}x.stroke()}
-x.globalAlpha=1;
+for(var j=rp.length-1;j>=0;j--){var q=rp[j];x.strokeStyle='rgba('+col+','+q.a+')';x.lineWidth=1;x.beginPath();x.ellipse(q.x,q.y,q.r*2.2,q.r*.6,0,0,6.283);x.stroke();q.r+=.5;q.a-=.015;if(q.a<=0)rp.splice(j,1)}
 if(!mq.matches)requestAnimationFrame(tick)}
 addEventListener('resize',rs);rs();
 if(mq.matches){dr.forEach(function(d){d.y=Math.random()*H});tick()}else requestAnimationFrame(tick);
