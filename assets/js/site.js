@@ -61,7 +61,7 @@ function animateIn(){
 pg.classList.remove('enter');
 var old=pg.querySelectorAll('.enter-item');for(var i=0;i<old.length;i++){old[i].classList.remove('enter-item');old[i].style.removeProperty('--enter-delay')}
 if(rm0.matches)return;
-var selectors=['.hero .t > *','main > .tip','main > article','main > #list > article','footer'];
+var selectors=['.hero .t > *','main > .tip','main > article','main > #list > article','main > .mt > li','footer'];
 var index=0;
 selectors.forEach(function(selector){
 pg.querySelectorAll(selector).forEach(function(el,i){

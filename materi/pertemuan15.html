@@ -1,0 +1,2263 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Jaringan Komputer - Pertemuan 15: Studi Kasus, IoT & Tren Jaringan</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/reset.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/theme/simple.css" id="theme">
+    <link rel="stylesheet" href="css/pkom-theme.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+    <style>
+        @media screen {
+            .reveal .slides section {
+                max-height: 100%;
+                overflow-y: auto;
+                padding-bottom: 24px;
+                box-sizing: border-box;
+            }
+
+            .reveal img {
+                max-height: 48vh;
+                object-fit: contain;
+            }
+        }
+
+        .reveal .card {
+            margin-bottom: 8px;
+        }
+
+        .section-part-label {
+            display: inline-block;
+            background: #e8f0fe;
+            color: #1565c0;
+            font-size: .5em;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        .title-box h2 {
+            color: #2c3e50;
+            margin: 0 0 8px 0;
+        }
+
+        html[data-theme="dark"] .title-box h2 {
+            color: #ffffff;
+        }
+
+        .text-small {
+            font-size: .68em;
+            color: #64748b;
+            margin: 4px 0;
+        }
+
+        .text-left {
+            text-align: left !important;
+        }
+
+        .info-box {
+            border-left: 4px solid #1565c0;
+            background: #e8f0fe;
+            color: #1e3a8a;
+            border-radius: 0 8px 8px 0;
+            padding: 8px 12px;
+            font-size: .90em;
+            margin-top: 6px;
+            line-height: 1.45;
+        }
+
+        /* Calibrated font scale matching P14 for Reveal 40px base */
+        .card,
+        .card-compact {
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 100%;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+
+        .card-compact {
+            font-size: .41em;
+            /* Smaller, crisp, plenty of breathing room */
+            line-height: 1.42;
+            padding: 10px 14px;
+        }
+
+        .card-compact p,
+        .card-compact li {
+            font-size: 0.95em;
+            margin-bottom: 4px;
+            box-sizing: border-box;
+            overflow-wrap: break-word;
+            word-break: normal;
+        }
+
+        .card-compact ul,
+        .card-compact ol {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding-left: 1.1em;
+            margin: 3px 0 5px 0;
+        }
+
+        .layout-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            align-items: stretch;
+            width: 100%;
+        }
+
+        .layout-text-img {
+            display: grid;
+            grid-template-columns: 48% 1fr;
+            gap: 16px;
+            align-items: center;
+            width: 100%;
+            height: calc(100% - 65px);
+            margin-top: 8px;
+        }
+
+        .layout-text-img>*,
+        .layout-2col>* {
+            min-width: 0;
+            /* CRITICAL: prevents column overflow in CSS grid */
+        }
+
+        .lcol-text {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow-y: auto;
+            max-height: 100%;
+            padding-right: 4px;
+            min-width: 0;
+            box-sizing: border-box;
+        }
+
+        .rcol-img {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: #f8fafc;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            padding: 10px;
+            box-sizing: border-box;
+            overflow: hidden;
+            min-width: 0;
+        }
+
+        .rcol-img img {
+            max-width: 100%;
+            max-height: 480px;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            margin: auto;
+        }
+
+        .img-caption {
+            font-size: .40em;
+            color: #64748b;
+            text-align: center;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .formula-box {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #3b82f6;
+            padding: 4px 8px;
+            margin: 4px 0;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.88em;
+            box-sizing: border-box;
+            width: 100%;
+            overflow-wrap: break-word;
+        }
+
+        .formula-box .katex-display {
+            font-size: 0.80em !important;
+            margin: 2px 0 !important;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+
+        .sec-bar {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: 700;
+            font-size: 0.98em;
+            padding: 5px 9px;
+            border-radius: 6px;
+            margin-bottom: 5px;
+        }
+
+        .sec-bar-blue {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border-left: 4px solid #2563eb;
+        }
+
+        .sec-bar-purple {
+            background: #faf5ff;
+            color: #6b21a8;
+            border-left: 4px solid #9333ea;
+        }
+
+        .sec-bar-teal {
+            background: #f0fdfa;
+            color: #0f766e;
+            border-left: 4px solid #0d9488;
+        }
+
+        .sec-bar-amber {
+            background: #fffbeb;
+            color: #92400e;
+            border-left: 4px solid #d97706;
+        }
+
+        .sec-bar-red {
+            background: #fef2f2;
+            color: #991b1b;
+            border-left: 4px solid #dc2626;
+        }
+
+        .sec-bar-green {
+            background: #f0fdf4;
+            color: #166534;
+            border-left: 4px solid #16a34a;
+        }
+
+        .reveal h3 {
+            font-size: 1.15em;
+            margin-bottom: 8px;
+        }
+
+        .reveal code {
+            background: #f1f5f9;
+            color: #be185d;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: .90em;
+            word-break: break-all;
+        }
+
+        /* Simulation CSS */
+        .sim-container {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            margin-top: 6px;
+            box-sizing: border-box;
+            font-size: .46em;
+        }
+
+        .sim-controls {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .sim-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: none;
+            font-size: 0.88em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .sim-btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.08);
+        }
+
+        .sim-btn-primary {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        .sim-btn-secondary {
+            background: #0d9488;
+            color: #ffffff;
+        }
+
+        .sim-btn-warn {
+            background: #d97706;
+            color: #ffffff;
+        }
+
+        .sim-btn-reset {
+            background: #64748b;
+            color: #ffffff;
+        }
+
+        .sim-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .sim-pane {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .sim-pane-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82em;
+            font-weight: 700;
+            color: #334155;
+            border-bottom: 1px solid #cbd5e1;
+            padding-bottom: 4px;
+        }
+
+        .sim-badge {
+            font-size: 0.85em;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .sim-status-idle {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .sim-status-active {
+            background: #bbf7d0;
+            color: #166534;
+        }
+
+        .sim-status-wait {
+            background: #fed7aa;
+            color: #9a3412;
+        }
+
+        .sim-log {
+            font-family: monospace;
+            font-size: 0.82em;
+            line-height: 1.4;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 6px;
+            min-height: 140px;
+            max-height: 180px;
+            overflow-y: auto;
+            color: #1e293b;
+        }
+
+        .sim-log-item {
+            margin-bottom: 4px;
+            padding-bottom: 3px;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .sim-tag-req {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .sim-tag-res {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .sim-tag-cache {
+            color: #7c3aed;
+            font-weight: bold;
+        }
+
+        .sim-tag-err {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        /* Dark Mode overrides */
+        html[data-theme="dark"] .card {
+            background: #1e293b;
+            border-color: #334155;
+            color: #f1f5f9;
+        }
+
+        html[data-theme="dark"] .rcol-img {
+            background: #0f172a;
+            border-color: #334155;
+        }
+
+        html[data-theme="dark"] .sec-bar-blue {
+            background: #1e3a8a;
+            color: #93c5fd;
+        }
+
+        html[data-theme="dark"] .sec-bar-purple {
+            background: #3b0764;
+            color: #d8b4fe;
+        }
+
+        html[data-theme="dark"] .sec-bar-teal {
+            background: #042f2e;
+            color: #5eead4;
+        }
+
+        html[data-theme="dark"] .sec-bar-amber {
+            background: #451a03;
+            color: #fde68a;
+        }
+
+        html[data-theme="dark"] .sec-bar-red {
+            background: #450a0a;
+            color: #fca5a5;
+        }
+
+        html[data-theme="dark"] .sec-bar-green {
+            background: #052e16;
+            color: #86efac;
+        }
+
+        html[data-theme="dark"] .sim-container {
+            background: #1e293b;
+            border-color: #334155;
+        }
+
+        html[data-theme="dark"] .sim-pane {
+            background: #0f172a;
+            border-color: #334155;
+        }
+
+        html[data-theme="dark"] .sim-pane-header {
+            color: #e2e8f0;
+            border-color: #334155;
+        }
+
+        html[data-theme="dark"] .sim-log {
+            background: #020617;
+            border-color: #1e293b;
+            color: #cbd5e1;
+        }
+
+        html[data-theme="dark"] .formula-box {
+            background: #0f172a;
+            border-left-color: #60a5fa;
+            color: #e2e8f0;
+        }
+
+        /* Interactive Abbreviation Tooltip */
+        .glos-term {
+            text-decoration: none;
+            cursor: help;
+            border-radius: 3px;
+            transition: background-color 0.14s ease;
+        }
+
+        .glos-term:hover,
+        .glos-term:focus-visible,
+        .glos-term.is-pinned {
+            background-color: rgba(37, 99, 235, 0.14);
+            outline: none;
+        }
+
+
+        html[data-theme="dark"] .glos-term:hover,
+        html[data-theme="dark"] .glos-term:focus-visible,
+        html[data-theme="dark"] .glos-term.is-pinned {
+            background-color: rgba(96, 165, 250, 0.22);
+        }
+
+        #glos-tooltip {
+            position: fixed;
+            z-index: 99999;
+            max-width: 330px;
+            padding: 10px 13px;
+            border-radius: 9px;
+            background: #0f172a;
+            color: #f8fafc;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            font-size: 13.5px;
+            line-height: 1.45;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.32);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            pointer-events: none;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(4px);
+            transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+            text-align: left;
+        }
+
+        #glos-tooltip.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        html[data-theme="dark"] #glos-tooltip {
+            background: #1e293b;
+            border-color: rgba(96, 165, 250, 0.55);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+        }
+
+        #glos-tooltip .glos-tip-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 6px;
+            margin-bottom: 4px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+        }
+
+        #glos-tooltip .glos-tip-key {
+            font-weight: 700;
+            color: #93c5fd;
+            font-size: 13.5px;
+        }
+
+        #glos-tooltip .glos-tip-full {
+            font-size: 12px;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        #glos-tooltip .glos-tip-desc {
+            font-size: 13px;
+            color: #f1f5f9;
+        }
+
+        @media print {
+            #glos-tooltip {
+                display: none !important;
+            }
+
+            .glos-term {
+                text-decoration: none !important;
+                background: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="footer-branding">
+            <div class="footer-logos"></div>
+            <div class="footer-copyright">&copy; 2026 IF25-21008 Jaringan Komputer - ITERA</div>
+        </div>
+
+        <div class="slides">
+
+            <!-- SLIDE 1: COVER -->
+            <section data-topic="Pertemuan 15: Studi Kasus, IoT &amp; Tren Jaringan">
+                <div class="title-box">
+                    <h1>Studi Kasus, IoT &amp; Tren Jaringan</h1>
+                    <h3 class="subtitle">Pertemuan 15</h3>
+                </div>
+                <p class="text-small">Referensi Utama: Kurose &amp; Ross, <em>Computer Networking: A Top-Down Approach
+                        (8th Ed., Ch. 8)</em> &amp; Standar RFC/NIST</p>
+                <p class="text-small"><em>Dosen Pengampu:</em></p>
+                <div
+                    style="display:flex; justify-content:center; gap:15px; margin-top:10px; font-size:.5em; color:#777; flex-wrap:wrap;">
+                    <div><i class="bi bi-person-fill"></i> Rajif Agung Yunmar, S.Kom., M.Cs.</div>
+                    <div><i class="bi bi-person-fill"></i> I Wayan Wiprayoga Wisesa, S.Kom., M.Kom.</div>
+                    <div><i class="bi bi-person-fill"></i> Hartanto Tantriawan, S.Kom., M.Kom.</div>
+                    <div><i class="bi bi-person-fill"></i> Ilham Firman Ashari, S.Kom., M.T.</div>
+                </div>
+                <aside class="notes">Pertemuan terakhir sebelum UAS. Hari ini kita bahas penerapan materi jaringan di
+                    kasus nyata: jaringan SOHO, IoT dan Edge, SDN/NFV, keamanan modern, lalu ditutup Kuis 2 di kelas.
+                </aside>
+            </section>
+
+            <!-- SLIDE 2: OVERVIEW -->
+            <section data-topic="Outline Materi">
+                <h3>Outline Materi</h3>
+                <div class="layout-2col">
+                    <div class="card card-compact text-left">
+                        <p style="font-weight:700; color:#1565c0; margin:0 0 4px 0;">
+                            <i class="bi bi-router"></i> 1. Desain Jaringan SOHO Modern
+                        </p>
+                        <ul style="margin-bottom:10px;">
+                            <li>Router <em>All-in-One</em>, cara kerja <strong>NAT / PAT</strong>, &amp; pemisahan VLAN
+                                untuk IoT</li>
+                            <li>Mengatasi antrean <em>Bufferbloat</em> (SQM) &amp; VPN WireGuard</li>
+                        </ul>
+
+                        <p style="font-weight:700; color:#0f766e; margin:0 0 4px 0;">
+                            <i class="bi bi-cpu-fill"></i> 2. Internet of Things (IoT) &amp; Komputasi Edge
+                        </p>
+                        <ul style="margin-bottom:10px;">
+                            <li>3 lapisan IoT, perangkat hemat daya, &amp; LPWAN (LoRaWAN vs NB-IoT)</li>
+                            <li>Protokol ringan (MQTT vs CoAP), Edge AI, &amp; simulasi MQTT</li>
+                        </ul>
+
+                        <p style="font-weight:700; color:#7c3aed; margin:0 0 4px 0;">
+                            <i class="bi bi-diagram-3-fill"></i> 3. Software-Defined Networking (SDN) &amp; NFV
+                        </p>
+                        <ul style="margin-bottom:0;">
+                            <li>Pemisahan Control &amp; Data Plane, API, &amp; aturan OpenFlow</li>
+                            <li>Simulasi <em>Table-Miss</em> &amp; virtualisasi fungsi jaringan (NFV)</li>
+                        </ul>
+                    </div>
+                    <div class="card card-compact text-left">
+                        <p style="font-weight:700; color:#b91c1c; margin:0 0 4px 0;">
+                            <i class="bi bi-shield-check"></i> 4. Keamanan Modern &amp; Etika Digital
+                        </p>
+                        <ul style="margin-bottom:10px;">
+                            <li>Arsitektur Zero Trust (NIST) &amp; studi kasus Botnet IoT Mirai</li>
+                            <li>AIOps vs Adversarial AI, DPI &amp; UU PDP, serta Netralitas Internet</li>
+                        </ul>
+
+                        <p style="font-weight:700; color:#ea580c; margin:0 0 4px 0;">
+                            <i class="bi bi-pencil-square"></i> 5. Evaluasi Akhir &amp; Penutup Perkuliahan
+                        </p>
+                        <ul style="margin-bottom:10px;">
+                            <li>Rangkuman semester (Layer 1–7) &amp; <strong>Kuis 2 di kelas (tanpa tugas
+                                    rumah)</strong></li>
+                            <li>Kisi-kisi UAS (Minggu XVI)</li>
+                        </ul>
+
+                        <div class="info-box" style="margin-top:6px;">
+                            <strong>Target Belajar:</strong> Setelah sesi ini, mahasiswa memahami cara kerja teknologi
+                            jaringan modern (SOHO, IoT, Edge, SDN, Zero Trust) beserta batasan etika dan privasi data.
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">Sampaikan alur 4 topik utama hari ini, lalu beri tahu bahwa Kuis 2 dikerjakan
+                    langsung di akhir kelas tanpa tugas tambahan.</aside>
+            </section>
+
+            <!-- SLIDE 3: PEMISAH BAB 1 -->
+            <section class="section-slide" data-topic="Bagian 1: Desain Jaringan SOHO Modern">
+                <div class="section-part-label">Bagian 1</div>
+                <h2>1. Desain Jaringan SOHO Modern</h2>
+                <p class="text-small" style="color: #64748b; margin-top: 10px;">Router All-in-One, Cara Kerja NAT/PAT,
+                    Pisah VLAN, Atasi Bufferbloat (SQM), &amp; WireGuard</p>
+                <aside class="notes">Bagian 1 membahas jaringan yang paling dekat dengan keseharian: jaringan rumah atau
+                    kantor kecil (SOHO).</aside>
+            </section>
+
+            <!-- SLIDE 4: ARSITEKTUR SOHO & ISOLASI VLAN -->
+            <section data-topic="Arsitektur Jaringan SOHO &amp; Isolasi VLAN">
+                <h3>Arsitektur Jaringan SOHO &amp; Isolasi VLAN</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact">
+                            <div class="sec-bar sec-bar-blue"><i class="bi bi-router"></i> Router All-in-One &amp;
+                                Pemisahan VLAN</div>
+                            <p><strong>SOHO (<em>Small Office / Home Office</em>)</strong> adalah jaringan rumah atau
+                                kantor kecil (5–50 perangkat). Satu unit router biasanya sudah mencakup NAT, Switch,
+                                Wi-Fi 6 AP, DHCP, dan Firewall.</p>
+                            <ul>
+                                <li><strong>Risiko Perangkat IoT:</strong> IP Camera atau Smart TV murah jarang menerima
+                                    pembaruan keamanan. Jika berada di jaringan yang sama dengan laptop kerja, perangkat
+                                    yang diretas bisa dipakai mengintip data kerja atau NAS.</li>
+                                <li><strong>Pisahkan Menjadi 3 VLAN &amp; SSID:</strong>
+                                    <br>&bull; <span class="tag-pill tag-pill-blue">VLAN 10</span> <strong>Private
+                                        (Tepercaya):</strong> Khusus laptop kerja, PC, &amp; penyimpanan NAS.
+                                    <br>&bull; <span class="tag-pill tag-pill-amber">VLAN 20</span> <strong>IoT (Tidak
+                                        Dipercaya):</strong> Hanya boleh mengakses Internet; akses ke LAN diblokir.
+                                    <br>&bull; <span class="tag-pill tag-pill-purple">VLAN 30</span> <strong>Guest
+                                        (Tamu):</strong> Khusus internet tamu dengan halaman login (Captive Portal).
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="images/week15/soho_vlan_segmentation.jpg"
+                            alt="Topologi Jaringan SOHO Modern dengan Isolasi Segmentasi VLAN 10, 20, dan 30">
+                        <div class="img-caption">Topologi SOHO: VLAN 10 (Private), VLAN 20 (IoT Terisolasi), &amp; VLAN
+                            30 (Guest)</div>
+                    </div>
+                </div>
+                <aside class="notes">Tunjukkan diagram sebelah kanan. Tekankan alasan praktis memisahkan VLAN: perangkat
+                    CCTV murah dan Wi-Fi tamu sebaiknya tidak satu subnet dengan laptop kerja atau server file pribadi.
+                </aside>
+            </section>
+
+            <!-- SLIDE 4B: CARA KERJA ROUTER NAT & PAT -->
+            <section data-topic="Cara Kerja Router NAT &amp; PAT">
+                <h3>Cara Kerja Router NAT &amp; PAT</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact">
+                            <div class="sec-bar sec-bar-teal"><i class="bi bi-arrow-left-right"></i> Network Address
+                                &amp; Port Translation (NAT / PAT)</div>
+                            <p>IP lokal rumah (<em>IP Privat</em>) tidak bisa langsung dirutekan di Internet.
+                                <strong>Router NAT</strong> menerjemahkannya ke 1 <em>IP Publik</em> dari ISP. Versi
+                                yang dipakai sehari-hari adalah <strong>PAT / NAPT</strong> (berbasis nomor port):</p>
+                            <ol>
+                                <li><strong>Ubah Alamat Keluar:</strong> Laptop (<code>192.168.1.10:54321</code>) &amp;
+                                    HP mengirim paket keluar. Router mengganti IP pengirim menjadi IP Publik
+                                    (<code>203.0.113.5</code>) dengan <strong>Port unik</strong> (<code>:40001</code>
+                                    &amp; <code>:40002</code>).</li>
+                                <li><strong>Simpan di Tabel NAT:</strong> Router mencatat pasangan
+                                    <code>[IP:Port LAN &harr; IP:Port WAN]</code> di RAM.</li>
+                                <li><strong>Arahkan Balasan Masuk:</strong> Saat balasan datang ke port
+                                    <code>:40001</code>, router mengecek Tabel NAT lalu meneruskannya ke Laptop asal.
+                                </li>
+                                <li><strong>Batas Akses Masuk &amp; <em>Port Forwarding</em>:</strong> Koneksi dari luar
+                                    yang tidak ada di Tabel NAT otomatis ditolak, kecuali dibuka manual lewat <em>Port
+                                        Forwarding</em>.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="images/week15/soho_nat_pat_workflow.svg"
+                            alt="Diagram Alur Translasi Alamat dan Port pada Router NAT dan PAT">
+                        <div class="img-caption">Alur NAT/PAT: Banyak Perangkat Lokal Berbagi 1 IP Publik ISP Lewat
+                            Nomor Port Unik</div>
+                    </div>
+                </div>
+                <aside class="notes">Jelaskan bagaimana PAT menghemat IPv4: satu IP publik ISP cukup untuk puluhan
+                    perangkat di rumah karena tiap koneksi dibedakan lewat nomor port. Tanpa Port Forwarding, akses dari
+                    luar yang tidak diminta otomatis ditolak.</aside>
+            </section>
+
+            <!-- SLIDE 5: BUFFERBLOAT & SMART QUEUE MANAGEMENT (SQM) -->
+            <section data-topic="Bufferbloat &amp; Smart Queue Management (SQM)">
+                <h3>Bufferbloat &amp; Smart Queue Management (SQM)</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact">
+                            <div class="sec-bar sec-bar-red"><i class="bi bi-hourglass-bottom"></i> Masalah Bufferbloat
+                                &amp; Solusi SQM</div>
+                            <p><strong>Gejala di Lapangan:</strong> Saat ada perangkat mengunduh file besar atau
+                                <em>backup</em> cloud, ping game atau Zoom mendadak naik dari 15 ms menjadi 450 ms.</p>
+                            <ul>
+                                <li><strong>Penyebab:</strong> Memori antrean (<em>buffer</em>) di router terlalu besar.
+                                    Antrean biasa (<strong>FIFO</strong>) terus menumpuk paket unduhan sehingga paket
+                                    lain ikut tertahan lama.</li>
+                                <li><strong>Solusi FQ-CoDel (<em>Fair Queueing Controlled Delay</em>):</strong> Tiap
+                                    koneksi dipisah ke jalur antrean sendiri. Paket kecil (DNS, Zoom, Game) bisa
+                                    langsung melintas tanpa menunggu unduhan selesai.</li>
+                                <li><strong>CAKE:</strong> Algoritma SQM di OpenWrt yang menjaga delay tetap di bawah 5
+                                    ms walau kapasitas internet sedang terpakai 100%.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="images/week15/soho_bufferbloat_vs_sqm.jpg"
+                            alt="Perbandingan Masalah Bufferbloat FIFO dan Solusi SQM FQ-CoDel/CAKE">
+                        <div class="img-caption">Antrean FIFO (Bufferbloat Menumpuk) vs Jalur Terpisah SQM (FQ-CoDel /
+                            CAKE)</div>
+                    </div>
+                </div>
+                <aside class="notes">Tekankan bahwa menambah paket bandwidth ISP belum tentu menghilangkan lag jika
+                    buffer router menumpuk antrean (bufferbloat). Mengaktifkan SQM memisahkan paket kecil yang butuh
+                    respon cepat dari paket unduhan besar.</aside>
+            </section>
+
+            <!-- SLIDE 6: REMOTE ACCESS SOHO: WIREGUARD VS OPENVPN -->
+            <section data-topic="Remote Access SOHO: WireGuard vs OpenVPN">
+                <h3>Remote Access SOHO: WireGuard vs OpenVPN</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact">
+                            <div class="sec-bar sec-bar-purple"><i class="bi bi-shield-shaded"></i> Perbandingan VPN:
+                                WireGuard vs OpenVPN</div>
+                            <p>Saat bekerja dari luar rumah, VPN menyediakan jalur terenkripsi untuk mengakses file NAS
+                                atau server lokal secara aman.</p>
+                            <ul>
+                                <li><strong>OpenVPN (Generasi Lama):</strong>
+                                    <br>&bull; Berjalan di <em>User-space</em> &rarr; beban CPU lebih tinggi dan
+                                    kecepatan lebih rendah.
+                                    <br>&bull; Ukuran kode besar (&gt;100.000 baris C) &rarr; lebih sulit diaudit
+                                    keamanannya.
+                                    <br>&bull; Koneksi ulang (TLS) lebih lambat saat perangkat berpindah dari Wi-Fi ke
+                                    4G.
+                                </li>
+                                <li><strong>WireGuard (Generasi Baru):</strong>
+                                    <br>&bull; Berjalan di <em>Kernel-space</em> Linux &rarr; jauh lebih cepat dan
+                                    ringan di CPU.
+                                    <br>&bull; Kode ringkas (~4.000 baris) &rarr; mudah diperiksa dan risiko bug lebih
+                                    kecil.
+                                    <br>&bull; <em>Cryptokey Routing:</em> Memetakan IP tunnel ke kunci publik; tetap
+                                    tersambung saat berpindah Wi-Fi ke 4G.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="images/week15/vpn_wireguard_vs_openvpn.jpg"
+                            alt="Komparasi Ruang Eksekusi OpenVPN User-Space vs WireGuard Kernel-Space">
+                        <div class="img-caption">Perbedaan Ruang Eksekusi: Kernel Space (WireGuard) vs User Space
+                            (OpenVPN)</div>
+                    </div>
+                </div>
+                <aside class="notes">Bandingkan 3 hal utama antara WireGuard dan OpenVPN: lokasi kerja (kernel vs
+                    user-space), ukuran kode (4.000 vs 100.000+ baris), serta kecepatan sambung ulang saat pindah
+                    jaringan.</aside>
+            </section>
+
+            <!-- SLIDE 7: PEMISAH BAB 2 -->
+            <section class="section-slide" data-topic="Bagian 2: Internet of Things (IoT) &amp; Komputasi Edge">
+                <div class="section-part-label">Bagian 2</div>
+                <h2>2. Internet of Things (IoT) &amp; Komputasi Edge</h2>
+                <p class="text-small" style="color: #64748b; margin-top: 10px;">Arsitektur 3 Lapisan IoT, LPWAN (LoRaWAN
+                    &amp; NB-IoT), Protokol MQTT/CoAP, &amp; Edge AI</p>
+                <aside class="notes">Bagian 2 membahas jaringan untuk perangkat sensor bertenaga baterai (IoT) serta
+                    alasan sebagian data lebih baik diolah di dekat sensor (Edge).</aside>
+            </section>
+
+            <!-- SLIDE 8: EKOSISTEM & ARSITEKTUR LENGKAP IOT -->
+            <section data-topic="Arsitektur Lengkap IoT">
+                <h3>Arsitektur Lengkap IoT</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact">
+                            <div class="sec-bar sec-bar-teal"><i class="bi bi-diagram-3-fill"></i> 3 Lapisan IoT &amp;
+                                Batasan Perangkat</div>
+                            <ul>
+                                <li><strong>1. Perception Layer (Sensor &amp; Edge):</strong>
+                                    <br>Sensor fisik (suhu, gerak, getaran) dan aktuator dengan mikrokontroler hemat
+                                    daya (ESP32/STM32) yang harus awet berbulan-bulan dengan baterai kecil.
+                                </li>
+                                <li><strong>2. Network &amp; Gateway Layer:</strong>
+                                    <br>Menyambungkan jaringan lokal (LoRa/Zigbee/BLE) ke Internet. <em>IoT Gateway</em>
+                                    mengumpulkan data, mengubah format protokol, lalu mengenkripsinya.
+                                </li>
+                                <li><strong>3. Application &amp; Cloud Layer:</strong>
+                                    <br>Server penerima data (MQTT/Kafka), penyimpanan Big Data, analisis model ML, dan
+                                    dashboard pengguna.
+                                </li>
+                                <li><strong>Perangkat Terbatas (<em>Constrained Devices</em>):</strong> RAM kecil (&lt;
+                                    64 KB) dan Flash &lt; 512 KB, sehingga tidak cocok memakai protokol berat seperti
+                                    HTTP biasa.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="images/week15/image2.png" alt="Arsitektur IoT Modern">
+                        <div class="img-caption">Alur Data IoT: Sensor Fisik &rarr; Edge Gateway &rarr; Server Cloud
+                            &rarr; Dashboard Pengguna</div>
+                    </div>
+                </div>
+                <aside class="notes">Ajak mahasiswa mengikuti alur di gambar dari kiri ke kanan: sensor membaca kondisi
+                    fisik, data dikumpulkan di Gateway, masuk ke Cloud, lalu tampil di aplikasi. Soroti batas RAM di
+                    bawah 64 KB.</aside>
+            </section>
+
+            <!-- SLIDE 9: KONEKTIVITAS NIRKABEL IOT: LPWAN (LORAWAN VS NB-IOT) -->
+            <section data-topic="Konektivitas Nirkabel IoT: LPWAN">
+                <h3>Konektivitas Nirkabel IoT: LPWAN</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact">
+                            <div class="sec-bar sec-bar-blue"><i class="bi bi-broadcast-pin"></i> Perbandingan LPWAN:
+                                LoRaWAN vs NB-IoT</div>
+                            <p><strong>LPWAN</strong> (<em>Low-Power Wide-Area Network</em>) mengirim data kecil
+                                (puluhan byte) sejauh <strong>2–15 km</strong> dengan daya baterai tahan bertahun-tahun.
+                            </p>
+                            <ul>
+                                <li><strong>LoRaWAN (Frekuensi Bebas Izin / Unlicensed):</strong>
+                                    <br>&bull; Berjalan di pita bebas lisensi (915/923 MHz di Indonesia).
+                                    <br>&bull; Modulasi <em>Chirp Spread Spectrum (CSS)</em> tahan terhadap gangguan
+                                    sinyal.
+                                    <br>&bull; Bisa membangun Gateway mandiri tanpa biaya paket data bulanan.
+                                </li>
+                                <li><strong>NB-IoT (Jaringan Seluler / Licensed):</strong>
+                                    <br>&bull; Menggunakan menara 4G LTE resmi milik operator seluler.
+                                    <br>&bull; Kualitas layanan (QoS) dan kestabilan sinyal dijaga operator.
+                                    <br>&bull; Membutuhkan kartu SIM/eSIM dan langganan data per perangkat.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="images/week15/lpwan_lorawan_vs_nbiot.jpg"
+                            alt="Perbandingan Arsitektur LPWAN: LoRaWAN Bebas Lisensi vs NB-IoT Seluler">
+                        <div class="img-caption">Arsitektur LPWAN: LoRaWAN (Gateway Mandiri) vs NB-IoT (Menara eNodeB
+                            Operator)</div>
+                    </div>
+                </div>
+                <aside class="notes">Beri dua contoh pemakaian nyata: sensor perkebunan di area tanpa sinyal seluler
+                    cocok memakai LoRaWAN karena bisa pasang gateway sendiri; meteran air PDAM di tengah kota cocok
+                    memakai NB-IoT lewat menara operator.</aside>
+            </section>
+
+            <!-- SLIDE 10: PROTOKOL IOT: MQTT (PUB/SUB & QOS) VS COAP -->
+            <section data-topic="Protokol IoT: MQTT vs CoAP">
+                <h3>Protokol IoT: MQTT vs CoAP</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact">
+                            <div class="sec-bar sec-bar-teal"><i class="bi bi-envelope-paper-fill"></i> Protokol
+                                Aplikasi IoT: MQTT (TCP) vs CoAP (UDP)</div>
+                            <p>Header HTTP biasa (~1 KB) terlalu boros daya untuk sensor kecil. IoT memakai protokol
+                                yang jauh lebih ringan:</p>
+                            <ul>
+                                <li><strong>MQTT (Publish/Subscribe di atas TCP):</strong>
+                                    <br>&bull; Port 1883 / 8883 (TLS) dengan header dasar hanya <strong>2 byte</strong>.
+                                    <br>&bull; Pengirim (<em>Publisher</em>) dan penerima (<em>Subscriber</em>)
+                                    berkomunikasi lewat perantara <strong>Broker</strong>.
+                                    <br>&bull; <span class="tag-pill tag-pill-blue">QoS 0</span> <em>At most once:</em>
+                                    Kirim tanpa konfirmasi (contoh: suhu berkala).
+                                    <br>&bull; <span class="tag-pill tag-pill-green">QoS 1</span> <em>At least
+                                        once:</em> Wajib balasan <code>PUBACK</code> (data penting, boleh diterima
+                                    ulang).
+                                    <br>&bull; <span class="tag-pill tag-pill-amber">QoS 2</span> <em>Exactly once:</em>
+                                    Konfirmasi 4 langkah, dipastikan tepat 1 kali (perintah darurat).
+                                </li>
+                                <li><strong>CoAP (RESTful di atas UDP):</strong> Port 5683, pola
+                                    <em>request/response</em> ringan untuk komunikasi langsung antar-sensor.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="images/week15/iot_mqtt_pubsub_vs_coap.jpg"
+                            alt="Perbandingan Protokol Aplikasi IoT: MQTT Publish/Subscribe Broker vs CoAP Request/Response">
+                        <div class="img-caption">Perbandingan Protokol IoT: MQTT (TCP + Broker) vs CoAP (UDP Langsung)
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">Jelaskan konsep Broker di MQTT: sensor mengirim data ke satu topik di Broker, lalu
+                    semua aplikasi yang berlangganan topik tersebut langsung menerimanya. Beri contoh beda kapan pakai
+                    QoS 0, 1, dan 2.</aside>
+            </section>
+
+            <!-- SLIDE 11: SIMULASI INTERAKTIF MQTT -->
+            <section data-topic="Simulasi Interaktif: Alur Protokol IoT MQTT">
+                <h3>Simulasi Interaktif: Alur Protokol IoT MQTT</h3>
+                <div class="sim-container">
+                    <p style="text-align:center; margin-bottom:6px; color:#475569; font-size: 0.85em;">
+                        Klik tombol di bawah untuk membandingkan alur pengiriman <strong>QoS 0, QoS 1, dan QoS
+                            2</strong> dari <strong>Sensor (Publisher)</strong> lewat <strong>Broker</strong> ke
+                        <strong>Dashboard (Subscriber)</strong>.
+                    </p>
+                    <div class="sim-controls">
+                        <button class="sim-btn sim-btn-primary" onclick="runW15MqttSim(0)"><i
+                                class="bi bi-send-fill"></i> Telemetri (QoS 0)</button>
+                        <button class="sim-btn sim-btn-secondary" onclick="runW15MqttSim(1)"><i
+                                class="bi bi-check2-circle"></i> Sensor Kritis (QoS 1)</button>
+                        <button class="sim-btn sim-btn-warn" onclick="runW15MqttSim(2)"><i
+                                class="bi bi-shield-check"></i> Perintah Darurat (QoS 2)</button>
+                        <button class="sim-btn sim-btn-reset" onclick="resetW15MqttSim()"><i
+                                class="bi bi-arrow-counterclockwise"></i> Reset</button>
+                    </div>
+
+                    <div class="sim-grid">
+                        <div class="sim-pane">
+                            <div class="sim-pane-header">
+                                <span><i class="bi bi-cpu"></i> ESP32 SENSOR</span>
+                                <span class="sim-badge sim-status-idle" id="mqtt-pub-st">IDLE</span>
+                            </div>
+                            <div class="sim-log" id="mqtt-pub-log">Menunggu pemicu sensor...</div>
+                        </div>
+
+                        <div class="sim-pane">
+                            <div class="sim-pane-header">
+                                <span><i class="bi bi-server"></i> EMQX BROKER</span>
+                                <span class="sim-badge sim-status-idle" id="mqtt-brk-st">LISTENING</span>
+                            </div>
+                            <div class="sim-log" id="mqtt-brk-log">Broker aktif pada port 1883/TCP...</div>
+                        </div>
+
+                        <div class="sim-pane">
+                            <div class="sim-pane-header">
+                                <span><i class="bi bi-display"></i> SUBSCRIBER WEB</span>
+                                <span class="sim-badge sim-status-idle" id="mqtt-sub-st">IDLE</span>
+                            </div>
+                            <div class="sim-log" id="mqtt-sub-log">Berlangganan: <code>itera/lab/#</code></div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">Jalankan berurutan dari QoS 0, QoS 1, sampai QoS 2. Tunjukkan bahwa makin tinggi
+                    level QoS, pengiriman makin terjamin namun pertukaran pesan konfirmasinya juga makin banyak.</aside>
+            </section>
+
+            <!-- SLIDE 12: PARADIGMA EDGE COMPUTING -->
+            <section data-topic="Edge Computing: Mengatasi Batasan Cloud">
+                <h3>Edge Computing: Mengatasi Batasan Cloud</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact">
+                            <div class="sec-bar sec-bar-red"><i class="bi bi-layers-fill"></i> Mengapa Butuh Edge?
+                                Batasan Pure Cloud</div>
+                            <p>Mengirim seluruh data sensor langsung ke Cloud menimbulkan 3 kendala utama di lapangan:
+                            </p>
+                            <ul>
+                                <li><strong>Waktu Respon (Latency):</strong> Bolak-balik ke server Cloud butuh 80–200
+                                    ms. Kendaraan otonom atau rem darurat robot pabrik membutuhkan respon <strong>&lt; 5
+                                        ms</strong>.</li>
+                                <li><strong>Beban Bandwidth:</strong> Ratusan kamera CCTV 4K yang mengunggah video
+                                    mentah terus-menerus akan memenuhi koneksi internet lokal.</li>
+                                <li><strong>Privasi Data:</strong> Rekam medis rumah sakit atau data produksi pabrik
+                                    lebih aman diproses secara lokal terlebih dahulu.</li>
+                                <li><strong>Pemrosesan Bertingkat:</strong> Beban olah data dibagi sesuai kedekatannya:
+                                    <em>Sensor &rarr; Edge Gateway &rarr; Fog &rarr; Cloud</em>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="images/week15/edge_cloud_fog_continuum.jpg"
+                            alt="Pembagian Komputasi: Edge Gateway, Fog Computing, dan Cloud Data Center">
+                        <div class="img-caption">Pembagian Kerja Komputasi: Cloud Data Center &rarr; Fog Node &rarr;
+                            Edge Gateway &rarr; Sensor</div>
+                    </div>
+                </div>
+                <aside class="notes">Tegaskan bahwa Edge dan Cloud bekerja berdampingan: keputusan cepat dilakukan dekat
+                    sensor, sedangkan penyimpanan dan analisis jangka panjang tetap di Cloud.</aside>
+            </section>
+
+            <!-- SLIDE 13: PERANGKAT EDGE & EDGE AI -->
+            <section data-topic="Perangkat Edge &amp; Edge AI">
+                <h3>Perangkat Edge &amp; Edge AI</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact">
+                            <div class="sec-bar sec-bar-purple"><i class="bi bi-cpu-fill"></i> Industrial IoT Gateway
+                                &amp; Edge AI</div>
+                            <p>Perangkat <strong>Edge Gateway</strong> dibuat khusus agar tahan panas, debu, dan getaran
+                                di pabrik atau lapangan:</p>
+                            <ul>
+                                <li><strong>Port Industri:</strong> Menyediakan port serial RS-485 Modbus, CAN Bus
+                                    (otomotif), GPIO, Ethernet, dan modem 5G cadangan.</li>
+                                <li><strong>Chip AI Lokal:</strong> Dilengkapi NPU, Google Coral TPU, atau NVIDIA Jetson
+                                    untuk menjalankan model AI langsung di perangkat.</li>
+                                <li><strong>Deteksi Cepat (&lt; 3 ms):</strong> Kerusakan mesin atau indikasi api bisa
+                                    dideteksi di lokasi walau internet sedang putus.</li>
+                                <li><strong>Pembagian Tugas AI:</strong> <em>Training</em> model dijalankan di server
+                                    GPU Cloud, sedangkan <em>Inference</em> (prediksi cepat) dijalankan di Edge.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="images/week15/edge_ai_gateway_npu.jpg"
+                            alt="Arsitektur Hardware Industrial Edge Gateway dan Mesin Inferensi NPU Edge AI">
+                        <div class="img-caption">Hardware Edge Gateway: Input Sensor Industri, Chip AI (NPU), &amp;
+                            Koneksi Cadangan 5G</div>
+                    </div>
+                </div>
+                <aside class="notes">Beri contoh pemakaian di pabrik: sensor getaran dan chip AI lokal mendeteksi
+                    kerusakan bearing mesin dalam hitungan milidetik dan langsung menghentikan motor sebelum rusak
+                    berat.</aside>
+            </section>
+
+            <!-- SLIDE 14: PEMISAH BAB 3 -->
+            <section class="section-slide" data-topic="Bagian 3: Software-Defined Networking (SDN) &amp; NFV">
+                <div class="section-part-label">Bagian 3</div>
+                <h2>3. Software-Defined Networking (SDN) &amp; NFV</h2>
+                <p class="text-small" style="color: #64748b; margin-top: 10px;">Pisah Control &amp; Data Plane, REST
+                    API, Aturan OpenFlow, &amp; Virtualisasi NFV</p>
+                <aside class="notes">Bagian 3 membahas cara kerja jaringan modern yang diatur terpusat lewat software
+                    (SDN dan NFV), tidak lagi disetting manual satu per satu router.</aside>
+            </section>
+
+            <!-- SLIDE 15: APA ITU SDN & KENAPA JADI TREN JARINGAN MODERN? -->
+            <section data-topic="Apa Itu SDN &amp; Tren Jaringan Modern">
+                <h3>Apa Itu SDN &amp; Kenapa Jadi Tren Modern?</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact">
+                            <div class="sec-bar sec-bar-green"><i class="bi bi-shuffle"></i> Masalah Cara Lama, Ide SDN
+                                &amp; Trennya</div>
+                            <ul>
+                                <li><strong>Masalah Jaringan Lama:</strong> Di router biasa, "otak" pengatur rute
+                                    (<em>Control Plane</em>) dan "otot" pengirim paket (<em>Data Plane</em>) menyatu di
+                                    tiap alat. Jika ada 100 switch, admin harus setting manual satu per satu lewat CLI.
+                                </li>
+                                <li><strong>Ide Sederhana SDN:</strong> Pisahkan otak dan ototnya, mirip <strong>pusat
+                                        kendali lampu lalu lintas</strong>:
+                                    <br>&bull; <em>Otak Pusat (SDN Controller):</em> Satu server software yang melihat
+                                    seluruh peta jaringan dan menentukan semua rute.
+                                    <br>&bull; <em>Pengirim di Lapangan (Switch):</em> Switch tinggal mengikuti perintah
+                                    dari pusat, sehingga lebih sederhana dan murah.
+                                </li>
+                                <li><strong>Tren SDN Saat Ini:</strong> Dipakai luas di <strong>Cloud Data Center</strong>
+                                    (AWS, Google, Azure) dan <strong>SD-WAN</strong> untuk mengatur ratusan cabang atau
+                                    server secara otomatis lewat satu dasbor tanpa setting alat satu per satu.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="images/week15/sdn_decoupling_control_data.jpg"
+                            alt="Perbandingan Router Tradisional vs Arsitektur SDN Control &amp; Data Plane">
+                        <div class="img-caption">Cara Lama (Tiap Router Punya Otak Sendiri) vs SDN (Satu Otak Pusat
+                            Mengatur Semua Switch)</div>
+                    </div>
+                </div>
+                <aside class="notes">Analogi mudah di kelas: bayangkan 50 persimpangan jalan. Cara lama berarti petugas
+                    harus datang mengatur tiap lampu merah satu per satu. SDN berarti semua lampu merah dikendalikan dari
+                    satu ruang kontrol pusat lewat komputer. Tren nyatanya sekarang adalah SD-WAN dan jaringan Cloud.</aside>
+            </section>
+
+            <!-- SLIDE 16: CARA KERJA SDN: 3 LAPISAN UTAMA -->
+            <section data-topic="Cara Kerja SDN: 3 Lapisan Utama">
+                <h3>Cara Kerja SDN: 3 Lapisan Utama</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact">
+                            <div class="sec-bar sec-bar-blue"><i class="bi bi-layers-half"></i> Seperti Tim Kerja:
+                                Aplikasi &rarr; Controller &rarr; Switch</div>
+                            <ul>
+                                <li><strong>1. Lapisan Aplikasi (Pembuat Kebijakan):</strong> Program pengatur tujuan
+                                    jaringan, misalnya blokir serangan (Firewall), bagi beban (Load Balancer), atau pilih
+                                    jalur tercepat.</li>
+                                <li><strong>2. Lapisan Kontrol (Otak Pusat):</strong> <em>SDN Controller</em> (contoh:
+                                    ONOS, OpenDaylight) yang melihat seluruh jaringan (<em>Global View</em>) dan mengubah
+                                    keinginan aplikasi menjadi aturan rute.</li>
+                                <li><strong>3. Lapisan Data (Kurir Paket):</strong> Switch fisik atau virtual di bawah
+                                    yang fokus meneruskan paket secepat mungkin sesuai perintah.</li>
+                                <li><strong>Cara Mereka Bicara:</strong> Aplikasi melapor ke Controller lewat
+                                    <strong>Northbound API</strong> (REST API), lalu Controller mengirim aturan ke switch
+                                    lewat <strong>Southbound</strong> (protokol <strong>OpenFlow</strong>).</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="images/week15/sdn_three_layers_api.jpg"
+                            alt="Arsitektur Tiga Lapisan SDN: Application, Control Layer Global View, dan Data Layer">
+                        <div class="img-caption">Alur Perintah 3 Lapisan SDN: Aplikasi &harr; Northbound API &harr;
+                            Controller &harr; OpenFlow &harr; Switch</div>
+                    </div>
+                </div>
+                <aside class="notes">Cara gampang membantu mahasiswa mengingat arah API: Northbound (Utara) mengarah ke
+                    atas menuju aplikasi/admin, sedangkan Southbound (Selatan) mengarah ke bawah menuju switch.</aside>
+            </section>
+
+            <!-- SLIDE 17: ATURAN OPENFLOW: LOGIKA JIKA-MAKA DI SWITCH -->
+            <section data-topic="Aturan OpenFlow: Logika Jika-Maka di Switch">
+                <h3>Aturan OpenFlow: Logika "Jika-Maka" di Switch</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact">
+                            <div class="sec-bar sec-bar-teal"><i class="bi bi-table"></i> Tabel Match-Action &amp; Saat
+                                Paket Belum Dikenal</div>
+                            <p>Pada OpenFlow, switch bekerja memakai daftar aturan sederhana <strong>"Jika cocok (Match),
+                                    lakukan ini (Action)"</strong>:</p>
+                            <ul>
+                                <li><strong>Match (Syarat "Jika"):</strong> Switch mengecek identitas paket, mulai dari
+                                    alamat MAC, VLAN, IP asal/tujuan, sampai nomor Port aplikasi.</li>
+                                <li><strong>Action (Tindakan "Maka"):</strong> Switch bisa <strong>meneruskan</strong>
+                                    ke port tertentu (<em>Forward</em>), <strong>memblokir</strong> paket (<em>Drop</em>
+                                    seperti Firewall), atau <strong>mengubah alamat</strong> (<em>Modify</em> seperti
+                                    NAT).</li>
+                                <li><strong>Jika Paket Baru Belum Ada Aturannya (<em>Table-Miss</em>):</strong>
+                                    <br>&bull; Switch bertanya ke Controller (<code>OFPT_PACKET_IN</code>): paket ini
+                                    diapakan?
+                                    <br>&bull; Controller mengirim aturan baru ke switch (<code>OFPT_FLOW_MOD</code>).
+                                    <br>&bull; Paket sejenis berikutnya langsung diteruskan switch tanpa bertanya lagi.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="images/week15/openflow_match_action_tablemiss.jpg"
+                            alt="Logika Match-Action OpenFlow dan Penanganan Table-Miss PACKET_IN ke FLOW_MOD">
+                        <div class="img-caption">Cara Kerja OpenFlow: Cek Syarat Paket (Match) &rarr; Jalankan Tindakan
+                            (Action)</div>
+                    </div>
+                </div>
+                <aside class="notes">Tekankan ke mahasiswa: karena aturan Jika-Maka ini bisa diubah kapan saja lewat
+                    software dari pusat, satu switch OpenFlow bisa merangkap tugas Switch, Router, Firewall, atau NAT
+                    tanpa membeli alat baru.</aside>
+            </section>
+
+            <!-- SLIDE 18: SIMULASI INTERAKTIF SDN OPENFLOW -->
+            <section data-topic="Simulasi Interaktif: SDN OpenFlow Injection">
+                <h3>Simulasi Interaktif: SDN OpenFlow Injection</h3>
+                <div class="sim-container">
+                    <p style="text-align:center; margin-bottom:6px; color:#475569; font-size: 0.85em;">
+                        Bandingkan cara kerja Switch OpenFlow saat paket belum punya aturan
+                        (<strong>Table-Miss</strong>) dengan saat aturan sudah terpasang (<strong>Flow-Hit</strong>).
+                    </p>
+                    <div class="sim-controls">
+                        <button class="sim-btn sim-btn-primary" onclick="runW15SdnSim(false)"><i
+                                class="bi bi-question-circle"></i> Paket 1: Belum Ada Aturan (Table-Miss)</button>
+                        <button class="sim-btn sim-btn-secondary" onclick="runW15SdnSim(true)"><i
+                                class="bi bi-lightning-fill"></i> Paket 2: Aturan Terpasang (Flow-Hit)</button>
+                        <button class="sim-btn sim-btn-reset" onclick="resetW15SdnSim()"><i
+                                class="bi bi-arrow-counterclockwise"></i> Reset Switch</button>
+                    </div>
+
+                    <div class="sim-grid">
+                        <div class="sim-pane">
+                            <div class="sim-pane-header">
+                                <span><i class="bi bi-laptop"></i> HOST A (PENGIRIM)</span>
+                                <span class="sim-badge sim-status-idle" id="sdn-host-st">IDLE</span>
+                            </div>
+                            <div class="sim-log" id="sdn-host-log">Siap kirim paket IP ke Host B (10.0.0.2)...</div>
+                        </div>
+
+                        <div class="sim-pane">
+                            <div class="sim-pane-header">
+                                <span><i class="bi bi-hdd-network"></i> OPENFLOW SWITCH</span>
+                                <span class="sim-badge sim-status-idle" id="sdn-sw-st">FLOW TABLE</span>
+                            </div>
+                            <div class="sim-log" id="sdn-sw-log">Tabel TCAM siap memproses paket...</div>
+                        </div>
+
+                        <div class="sim-pane">
+                            <div class="sim-pane-header">
+                                <span><i class="bi bi-cpu-fill"></i> SDN CONTROLLER</span>
+                                <span class="sim-badge sim-status-idle" id="sdn-ctrl-st">GLOBAL VIEW</span>
+                            </div>
+                            <div class="sim-log" id="sdn-ctrl-log">Topologi aktif. Menunggu Packet-In...</div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">Klik Paket 1 terlebih dulu: switch bertanya ke Controller karena tabel kosong. Lalu
+                    klik Paket 2: karena aturan sudah terpasang, paket langsung diteruskan oleh hardware switch tanpa
+                    membebani Controller.</aside>
+            </section>
+
+            <!-- SLIDE 19: APA ITU NFV & TREN VIRTUALISASI JARINGAN? -->
+            <section data-topic="Apa Itu NFV &amp; Tren Virtualisasi Jaringan">
+                <h3>Apa Itu NFV? (Virtualisasi Perangkat Jaringan)</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact">
+                            <div class="sec-bar sec-bar-purple"><i class="bi bi-cloud-arrow-up-fill"></i> Dari Banyak
+                                Kotak Fisik Jadi Aplikasi Virtual (VNF)</div>
+                            <ul>
+                                <li><strong>Masalah Cara Lama:</strong> Dulu, jika kantor butuh Firewall, NAT, dan IDS,
+                                    admin harus membeli 3 perangkat fisik terpisah yang mahal, memakan rak server, dan
+                                    sulit diperbarui.</li>
+                                <li><strong>Ide Sederhana NFV:</strong> Ubah kotak perangkat itu menjadi
+                                    <strong>aplikasi virtual (VNF)</strong> di satu server biasa memakai VM atau
+                                    container (Docker/Kubernetes), mirip satu <em>smartphone</em> yang menggantikan
+                                    kamera, kalkulator, dan GPS.</li>
+                                <li><strong>Alur Berantai (SFC):</strong> Paket otomatis diarahkan melewati aplikasi
+                                    virtual secara berurutan tanpa menarik kabel baru:
+                                    <br><code>Internet &rarr; vFirewall &rarr; vNAT &rarr; vDPI &rarr; Web Server</code>
+                                </li>
+                                <li><strong>Tren NFV &amp; Bedanya dengan SDN:</strong> Kini dipakai luas di jaringan
+                                    <strong>5G</strong> dan <strong>Cloud</strong> agar layanan baru bisa aktif dalam
+                                    hitungan menit. Singkatnya: <strong>SDN</strong> mengatur jalannya paket, sedangkan
+                                    <strong>NFV</strong> menyediakan pos pemeriksaan virtualnya.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="images/week15/nfv_hardware_vs_service_chain.jpg"
+                            alt="Evolusi NFV: Appliance Hardware Khusus vs Virtual Service Chaining">
+                        <div class="img-caption">Evolusi NFV: Dari Banyak Alat Fisik Terpisah Menjadi Aplikasi Virtual
+                            (VNF) di Satu Server</div>
+                    </div>
+                </div>
+                <aside class="notes">Analogi paling gampang di kelas: NFV itu seperti smartphone yang menggantikan
+                    banyak alat terpisah (kamera, radio, kalkulator) jadi aplikasi. Bedakan tegas dengan SDN: SDN
+                    mengatur rute lalu lintasnya, sedangkan NFV mengubah kotak fisik Firewall, NAT, dan IDS menjadi
+                    software virtual di server.</aside>
+            </section>
+
+            <!-- SLIDE 20: PEMISAH BAB 4 -->
+            <section class="section-slide" data-topic="Bagian 4: Keamanan Modern &amp; Etika Digital">
+                <div class="section-part-label">Bagian 4</div>
+                <h2>4. Keamanan Modern &amp; Etika Digital</h2>
+                <p class="text-small" style="color: #64748b; margin-top: 10px;">Arsitektur Zero Trust, Kasus Botnet
+                    Mirai, AIOps vs Adversarial AI, UU PDP, &amp; Net Neutrality</p>
+                <aside class="notes">Bagian 4 membahas tren keamanan jaringan masa kini beserta aturan etika dan hukum
+                    perlindungan data.</aside>
+            </section>
+
+            <!-- SLIDE 21: PARADIGMA ZERO TRUST ARCHITECTURE (ZTA) -->
+            <section data-topic="Zero Trust: Never Trust, Always Verify">
+                <h3>Arsitektur Zero Trust: Never Trust, Always Verify</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact">
+                            <div class="sec-bar sec-bar-green"><i class="bi bi-shield-check"></i> Prinsip Zero Trust
+                                (NIST SP 800-207)</div>
+                            <p>Model lama (<em>Castle-and-Moat</em>) menganggap semua perangkat di dalam LAN kantor
+                                aman. Jika satu PC berhasil diretas, penyerang bisa leluasa berpindah ke komputer lain
+                                (<em>Lateral Movement</em>).</p>
+                            <ul>
+                                <li><strong>1. Never Trust, Always Verify:</strong> Setiap permintaan akses harus selalu
+                                    diverifikasi ulang identitas dan kondisi perangkatnya, walau berasal dari dalam
+                                    kantor.</li>
+                                <li><strong>2. Least Privilege:</strong> Hak akses dibatasi seminimal mungkin, hanya ke
+                                    data yang dibutuhkan (<em>Micro-segmentation</em>).</li>
+                                <li><strong>3. Assume Breach:</strong> Rancang sistem dengan asumsi jaringan sudah bisa
+                                    disusupi, sehingga enkripsi end-to-end selalu aktif.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="images/week15/zero_trust_vs_castle_moat.jpg"
+                            alt="Model Lama Castle-and-Moat vs Arsitektur Zero Trust NIST 800-207">
+                        <div class="img-caption">Zero Trust: Setiap Akses Diperiksa oleh Policy Decision Point (PDP)
+                            &amp; Policy Enforcement Point (PEP)</div>
+                    </div>
+                </div>
+                <aside class="notes">Inti Zero Trust adalah lokasi jaringan tidak lagi menjamin kepercayaan. Baik akses
+                    dari rumah maupun dari dalam LAN kantor tetap harus melewati verifikasi identitas dan hak akses.
+                </aside>
+            </section>
+
+            <!-- SLIDE 22: STUDI KASUS KEAMANAN: BOTNET IOT MIRAI -->
+            <section data-topic="Studi Kasus Keamanan: Botnet IoT Mirai">
+                <h3>Studi Kasus Keamanan: Botnet IoT Mirai</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact">
+                            <div class="sec-bar sec-bar-red"><i class="bi bi-bug-fill"></i> Serangan Botnet IoT Mirai
+                                (2016)</div>
+                            <p>Serangan DDoS melebihi <strong>1 Tbps</strong> ini melumpuhkan layanan DNS Dyn, membuat
+                                Twitter, Netflix, Spotify, GitHub, dan Reddit tidak dapat diakses di banyak negara.</p>
+                            <ul>
+                                <li><strong>Celah Masuk:</strong> Mirai memindai alamat IP publik untuk mencari IP
+                                    Camera dan DVR CCTV yang membuka <strong>Port 23 (Telnet)</strong>.</li>
+                                <li><strong>Daftar 60 Password Bawaan:</strong> Malware masuk otomatis menggunakan akun
+                                    pabrik yang belum diganti pemiliknya (seperti <code>admin:admin</code> atau
+                                    <code>root:xc3511</code>).</li>
+                                <li><strong>Tindakan Pencegahan:</strong> Ganti password bawaan, matikan port Telnet
+                                    yang tidak terenkripsi, dan pisahkan perangkat IoT ke VLAN sendiri.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="images/week15/mirai_iot_botnet_lifecycle.jpg"
+                            alt="Siklus Serangan Botnet IoT Mirai (Scan Port 23, Default Password, Banjir DDoS)">
+                        <div class="img-caption">Alur Botnet Mirai: Scan Port 23 Telnet &rarr; Tebak Password Bawaan
+                            &rarr; Serangan DDoS Massal</div>
+                    </div>
+                </div>
+                <aside class="notes">Ceritakan kasus nyata tahun 2016 ini: ratusan ribu CCTV rumahan diretas diam-diam
+                    karena password pabrik tidak diganti, lalu dipakai bersamaan untuk membanjiri server DNS Dyn.
+                </aside>
+            </section>
+
+            <!-- SLIDE 23: AI DALAM JARINGAN: AIOPS VS ADVERSARIAL AI -->
+            <section data-topic="AI dalam Jaringan: AIOps vs Adversarial AI">
+                <h3>AI dalam Jaringan: AIOps vs Adversarial AI</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact">
+                            <div class="sec-bar sec-bar-blue"><i class="bi bi-robot"></i> AIOps (Pertahanan) vs
+                                Adversarial AI (Serangan)</div>
+                            <ul>
+                                <li><strong>AIOps (AI untuk Operasional Jaringan):</strong>
+                                    <br>&bull; Memantau jutaan log paket per detik untuk mendeteksi anomali lebih cepat.
+                                    <br>&bull; <em>Unsupervised Learning:</em> Mengenali serangan baru
+                                    (<em>Zero-Day</em>) dari pola tidak wajar tanpa bergantung pada daftar signature
+                                    lama.
+                                    <br>&bull; <em>Self-Healing Networks:</em> Mengalihkan jalur secara otomatis sebelum
+                                    switch mengalami gangguan hardware.
+                                </li>
+                                <li><strong>Adversarial AI (AI untuk Mengecoh Deteksi):</strong>
+                                    <br>&bull; Penyerang menyisipkan perubahan kecil pada pola paket (<em>Feature
+                                        Perturbation</em>).
+                                    <br>&bull; Model AI keamanan tertipu dan mengklasifikasikan paket berbahaya sebagai
+                                    trafik browsing normal.
+                                </li>
+                                <li><strong>Kondisi Saat Ini:</strong> Baik tim pertahanan maupun penyerang kini
+                                    sama-sama memanfaatkan otomatisasi machine learning.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="images/week15/aiops_defender_vs_adversarial_ai.jpg"
+                            alt="Perbandingan AIOps Defender Otomatis vs Serangan Adversarial AI Feature Perturbation">
+                        <div class="img-caption">AI dalam Keamanan Jaringan: Deteksi Anomali AIOps vs Manipulasi Paket
+                            Adversarial AI</div>
+                    </div>
+                </div>
+                <aside class="notes">Jelaskan dua sisi penggunaan AI di jaringan: admin memakai AIOps karena volume log
+                    terlalu besar untuk dicek manual, sementara penyerang memakai Adversarial AI untuk mengecoh sistem
+                    deteksi.</aside>
+            </section>
+
+            <!-- SLIDE 24: KEAMANAN SIBER MODERN & TATA KELOLA PRIVASI DATA -->
+            <section data-topic="Keamanan Siber Modern &amp; Tata Kelola Privasi Data">
+                <h3>Keamanan Siber Modern &amp; Tata Kelola Privasi Data</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact">
+                            <div class="sec-bar sec-bar-purple"><i class="bi bi-shield-lock-fill"></i> 4 Pilar Keamanan
+                                Siber Modern</div>
+                            <ul>
+                                <li><strong>1. Perlindungan Data (<em>Data Protection</em>):</strong>
+                                    <br>Data dienkripsi saat dikirim (<em>in-transit</em>: TLS 1.3 / IPsec) maupun saat
+                                    disimpan (<em>at-rest</em>: AES-256) agar aman dari penyadapan.
+                                </li>
+                                <li><strong>2. Kontrol Identitas &amp; Akses:</strong>
+                                    <br>Menerapkan verifikasi ganda (<strong>MFA</strong>), manajemen kunci enkripsi,
+                                    dan hak akses berbasis peran (<strong>RBAC</strong>).
+                                </li>
+                                <li><strong>3. Deteksi Ancaman AI (SIEM / XDR):</strong>
+                                    <br>Menganalisis log insiden secara langsung agar upaya pembobolan akun segera
+                                    terdeteksi.
+                                </li>
+                                <li><strong>4. Kepatuhan Etika &amp; Privasi:</strong>
+                                    <br>Memastikan pemrosesan data jaringan mematuhi aturan hukum dan hak privasi
+                                    pengguna.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="images/week15/cybersecurity_four_pillars_id.jpg"
+                            alt="Empat Pilar Keamanan Siber Modern: Data Protection, Identity Governance, AI Threat Engine, dan Ethical Compliance">
+                        <div class="img-caption">4 Pilar Keamanan: Enkripsi Data, Verifikasi Identitas, Kepatuhan Etika,
+                            &amp; Deteksi AI</div>
+                    </div>
+                </div>
+                <aside class="notes">Tekankan bahwa keamanan jaringan mencakup empat sisi sekaligus: enkripsi data,
+                    pengaturan hak akses orangnya, pemantauan log serangan, dan kepatuhan terhadap privasi pengguna.
+                </aside>
+            </section>
+
+            <!-- SLIDE 25: ETIKA JARINGAN: DPI VS UU PDP -->
+            <section data-topic="Etika Jaringan &amp; Regulasi: DPI vs UU PDP">
+                <h3>Etika Jaringan &amp; Regulasi: DPI vs UU PDP</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact">
+                            <div class="sec-bar sec-bar-amber"><i class="bi bi-search"></i> Deep Packet Inspection (DPI)
+                                &amp; UU PDP</div>
+                            <p><strong>DPI</strong> memungkinkan ISP atau admin memeriksa sampai <strong>isi paket di
+                                    Layer 7</strong>, tidak sebatas alamat IP pada header:</p>
+                            <ul>
+                                <li><strong>Dua Sisi Penggunaan DPI:</strong>
+                                    <br>&bull; <em>Manfaat:</em> Memblokir malware/trojan dan mencegah kebocoran dokumen
+                                    rahasia kantor (DLP).
+                                    <br>&bull; <em>Risiko Privasi:</em> Bisa disalahgunakan untuk memantau riwayat
+                                    browsing, mengambil data pribadi tanpa izin, atau menyensor konten sepihak.
+                                </li>
+                                <li><strong>UU No. 27/2022 (UU PDP):</strong> Di Indonesia, penyelenggara jaringan
+                                    dilarang membuka atau mengolah data pribadi tanpa dasar hukum yang sah atau
+                                    persetujuan jelas pengguna (<em>Explicit Consent</em>).</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="images/week15/dpi_inspection_vs_uu_pdp.jpg"
+                            alt="Perbandingan Firewall Header vs Deep Packet Inspection dan Kepatuhan UU PDP No. 27/2022">
+                        <div class="img-caption">Firewall Biasa (Cek Header) vs DPI (Baca Isi Paket Layer 7) &amp; Batas
+                            Hukum UU PDP</div>
+                    </div>
+                </div>
+                <aside class="notes">Bedakan firewall biasa yang hanya memeriksa header IP/port dengan DPI yang membuka
+                    isi paket. Karena kemampuannya besar, penggunaannya dibatasi hukum melalui UU PDP No. 27/2022.
+                </aside>
+            </section>
+
+            <!-- SLIDE 26: PRINSIP NETRALITAS INTERNET (NET NEUTRALITY) -->
+            <section data-topic="Prinsip Netralitas Internet (Net Neutrality)">
+                <h3>Prinsip Netralitas Internet (Net Neutrality)</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact">
+                            <div class="sec-bar sec-bar-teal"><i class="bi bi-globe2"></i> Netralitas Internet vs Jalur
+                                Berbayar</div>
+                            <p><strong>Net Neutrality</strong> adalah prinsip bahwa ISP wajib memperlakukan semua lalu
+                                lintas internet secara setara, tanpa memperlambat (<em>throttling</em>) atau memblokir
+                                layanan tertentu secara sepihak.</p>
+                            <ul>
+                                <li><strong>Risiko Jalur Cepat Berbayar (<em>Paid Prioritization</em>):</strong>
+                                    <br>&bull; ISP menjual jalur prioritas <strong>"Fast Lane"</strong> kepada
+                                    perusahaan besar yang sanggup membayar mahal.
+                                    <br>&bull; Startup kecil, situs pendidikan kampus, dan portal nirlaba terdorong ke
+                                    <strong>"Slow Lane"</strong> yang lambat.
+                                </li>
+                                <li><strong>Konsekuensi:</strong> Persaingan sehat dan inovasi pengembang kecil
+                                    terhambat, serta akses informasi masyarakat menjadi timpang.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="images/week15/net_neutrality_vs_fast_lane.jpg"
+                            alt="Prinsip Netralitas Internet Setara vs Diskriminasi Jalur Berbayar">
+                        <div class="img-caption">Netralitas Internet: Semua Layanan Setara vs Jalur Cepat Khusus yang
+                            Berbayar</div>
+                    </div>
+                </div>
+                <aside class="notes">Diskusikan contoh singkat: jika aplikasi buatan mahasiswa sengaja diperlambat ISP
+                    karena tidak membayar jalur khusus, inovasi baru akan sulit bersaing dengan perusahaan besar.
+                </aside>
+            </section>
+
+            <!-- SLIDE 27: PEMISAH BAB 5 -->
+            <section class="section-slide" data-topic="Bagian 5: Evaluasi Akhir &amp; Penutup Perkuliahan">
+                <div class="section-part-label">Bagian 5</div>
+                <h2>5. Evaluasi Akhir &amp; Penutup Perkuliahan</h2>
+                <p class="text-small" style="color: #64748b; margin-top: 10px;">Rangkuman 1 Semester, Pelaksanaan KUIS 2
+                    (Tanpa Tugas), &amp; Kisi-Kisi UAS</p>
+                <aside class="notes">Bagian terakhir merangkum perjalanan materi selama 15 minggu, diikuti Kuis 2 dan
+                    kisi-kisi UAS.</aside>
+            </section>
+
+            <!-- SLIDE 28: SINTESIS SEMESTER: PETA PERJALANAN JARINGAN KOMPUTER -->
+            <section data-topic="Rangkuman Semester: Peta Belajar Jaringan Komputer">
+                <h3>Rangkuman Semester: Peta Belajar Jaringan Komputer</h3>
+                <div
+                    style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 15px; text-align: left; width: 100%;">
+                    <div class="card card-compact" style="border-top: 4px solid #3b82f6; min-width: 0;">
+                        <div style="font-weight: 700; color: #1d4ed8; margin-bottom: 4px;">1. Fisik &amp; Link</div>
+                        <div style="font-size: 0.88em; color: #475569;">
+                            &bull; Media kabel &amp; nirkabel<br>
+                            &bull; Ethernet CSMA/CD<br>
+                            &bull; Wi-Fi 802.11 CSMA/CA<br>
+                            &bull; MAC Address &amp; Switch
+                        </div>
+                    </div>
+                    <div class="card card-compact" style="border-top: 4px solid #0d9488; min-width: 0;">
+                        <div style="font-weight: 700; color: #0f766e; margin-bottom: 4px;">2. Network Layer</div>
+                        <div style="font-size: 0.88em; color: #475569;">
+                            &bull; Alamat IPv4 &amp; IPv6<br>
+                            &bull; Subnetting &amp; VLSM<br>
+                            &bull; Routing: OSPF &amp; BGP<br>
+                            &bull; NAT &amp; DHCP Gateway
+                        </div>
+                    </div>
+                    <div class="card card-compact" style="border-top: 4px solid #d97706; min-width: 0;">
+                        <div style="font-weight: 700; color: #92400e; margin-bottom: 4px;">3. Transport Layer</div>
+                        <div style="font-size: 0.88em; color: #475569;">
+                            &bull; Nomor Port<br>
+                            &bull; UDP: cepat tanpa koneksi<br>
+                            &bull; TCP 3-Way Handshake<br>
+                            &bull; Flow &amp; Congestion Control
+                        </div>
+                    </div>
+                    <div class="card card-compact" style="border-top: 4px solid #7c3aed; min-width: 0;">
+                        <div style="font-weight: 700; color: #6b21a8; margin-bottom: 4px;">4. Aplikasi &amp; Tren</div>
+                        <div style="font-size: 0.88em; color: #475569;">
+                            &bull; DNS, HTTP/3, TLS 1.3<br>
+                            &bull; Enkripsi RSA &amp; AES<br>
+                            &bull; IoT MQTT &amp; Edge AI<br>
+                            &bull; SDN, NFV, &amp; Zero Trust
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-compact"
+                    style="margin-top: 15px; text-align: left; background: #f0fdf4; border-color: #86efac;">
+                    <div style="font-weight: 700; color: #166534;"><i class="bi bi-award-fill"></i> Ringkasan Satu
+                        Semester</div>
+                    <p style="margin: 0; font-size: 0.95em; color: #1e293b;">
+                        Keempat lapisan di atas bekerja bersama setiap kali kita mengakses internet: dari pengiriman bit
+                        di kabel/udara, perutean antar-router, pengamanan enkripsi, sampai tampil sebagai aplikasi di
+                        perangkat pengguna.
+                    </p>
+                </div>
+                <aside class="notes">Ulas singkat bagaimana keempat lapisan dari pertemuan 1 sampai 15 saling terhubung
+                    sebelum mulai Kuis 2.</aside>
+            </section>
+
+            <!-- SLIDE 29: PELAKSANAAN KUIS 2 (TIMER COUNTDOWN INTERAKTIF) -->
+            <section data-topic="Pelaksanaan Kuis 2 Jaringan Komputer">
+                <h3>Pelaksanaan Kuis 2 Jaringan Komputer</h3>
+                <div class="card"
+                    style="max-width: 720px; margin: 15px auto 0; text-align: center; padding: 20px 24px;">
+                    <!-- Setting durasi -->
+                    <div
+                        style="display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;">
+                        <span style="font-size: 0.85em; font-weight: 700; color: #334155;"><i
+                                class="bi bi-hourglass-split"></i> Atur Waktu Kuis:</span>
+                        <input type="number" id="quiz-min-input" value="30" min="1" max="180"
+                            onchange="resetQuizTimer()"
+                            style="width: 70px; padding: 5px 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.95em; font-weight: 700; text-align: center; color: #1e293b;">
+                        <span style="font-size: 0.85em; color: #475569; font-weight: 600;">Menit</span>
+
+                        <!-- Tombol Preset Cepat -->
+                        <div style="display: flex; gap: 5px; margin-left: 8px;">
+                            <button type="button" class="sim-btn sim-btn-secondary"
+                                style="padding: 3px 8px; font-size: 0.72em;" onclick="setQuizPreset(15)">15m</button>
+                            <button type="button" class="sim-btn sim-btn-secondary"
+                                style="padding: 3px 8px; font-size: 0.72em;" onclick="setQuizPreset(30)">30m</button>
+                            <button type="button" class="sim-btn sim-btn-secondary"
+                                style="padding: 3px 8px; font-size: 0.72em;" onclick="setQuizPreset(45)">45m</button>
+                            <button type="button" class="sim-btn sim-btn-secondary"
+                                style="padding: 3px 8px; font-size: 0.72em;" onclick="setQuizPreset(60)">60m</button>
+                        </div>
+                    </div>
+
+                    <!-- Display Angka Countdown Raksasa -->
+                    <div id="quiz-timer-display"
+                        style="font-family: 'Courier New', Courier, monospace; font-size: 4.0em; font-weight: 900; color: #1e40af; letter-spacing: 3px; line-height: 1.1; margin: 8px 0;">
+                        30:00
+                    </div>
+
+                    <!-- Progress bar -->
+                    <div
+                        style="width: 100%; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; margin: 8px auto 14px; max-width: 500px;">
+                        <div id="quiz-progress-bar"
+                            style="width: 100%; height: 100%; background: #2563eb; transition: width 0.3s;"></div>
+                    </div>
+
+                    <!-- Status Text -->
+                    <div id="quiz-timer-status"
+                        style="font-size: 0.82em; font-weight: 600; color: #64748b; margin-bottom: 14px;">
+                        Timer siap dimulai (30 Menit)
+                    </div>
+
+                    <!-- Kontrol Tombol -->
+                    <div style="display: flex; justify-content: center; gap: 10px;">
+                        <button type="button" class="sim-btn sim-btn-primary"
+                            style="padding: 8px 18px; font-size: 0.9em;" onclick="startQuizTimer()">
+                            <i class="bi bi-play-fill"></i> Mulai
+                        </button>
+                        <button type="button" class="sim-btn sim-btn-warn" style="padding: 8px 18px; font-size: 0.9em;"
+                            onclick="pauseQuizTimer()">
+                            <i class="bi bi-pause-fill"></i> Jeda
+                        </button>
+                        <button type="button" class="sim-btn sim-btn-reset" style="padding: 8px 18px; font-size: 0.9em;"
+                            onclick="resetQuizTimer()">
+                            <i class="bi bi-arrow-counterclockwise"></i> Reset
+                        </button>
+                    </div>
+
+                    <!-- Petunjuk Singkat -->
+                    <p
+                        style="font-size: 0.68em; color: #64748b; margin: 16px auto 0; line-height: 1.4; max-width: 580px;">
+                        Silakan kerjakan soal melalui portal <strong>Kuliah Daring ITERA / LMS</strong>. Pastikan
+                        jawaban disubmit sebelum hitungan waktu berakhir.
+                    </p>
+                </div>
+                <aside class="notes">Halaman ini difungsikan khusus sebagai layar hitung mundur (countdown timer)
+                    interaktif untuk Kuis 2 di kelas. Dosen dapat mengisi durasi menit sesuai kebutuhan (misal 30, 40,
+                    atau 45 menit) atau menekan tombol preset, lalu klik tombol Mulai saat mahasiswa siap mengerjakan.
+                </aside>
+            </section>
+
+            <!-- SLIDE 30: PENUTUP PERKULIAHAN & PENGARAHAN UAS -->
+            <section data-topic="Penutup Perkuliahan &amp; Pengarahan UAS">
+                <div class="title-box">
+                    <h2>Terima Kasih &amp; Selamat Menempuh UAS</h2>
+                    <h4 class="subtitle">IF25-21008 Jaringan Komputer &bull; Institut Teknologi Sumatera</h4>
+                </div>
+                <div class="layout-2col" style="max-width: 860px; margin: 20px auto 0; text-align: left;">
+                    <div class="card card-compact">
+                        <div class="sec-bar sec-bar-purple"><i class="bi bi-calendar-check-fill"></i> Kisi-Kisi Ujian
+                            Akhir Semester (UAS)</div>
+                        <ul style="font-size: 0.92em; color: #475569;">
+                            <li><strong>Subnetting / VLSM &amp; Routing:</strong> Membagi alamat IP dan membaca tabel
+                                rute.</li>
+                            <li><strong>Cara Kerja TCP:</strong> 3-Way Handshake, sequence number, dan pengatur
+                                kepadatan (congestion).</li>
+                            <li><strong>Keamanan Jaringan:</strong> Beda enkripsi simetris vs asimetris, tanda tangan
+                                digital, &amp; PKI.</li>
+                            <li><strong>Nirkabel &amp; Tren Modern:</strong> SNR Wi-Fi, handoff seluler, IoT MQTT, &amp;
+                                konsep SDN.</li>
+                        </ul>
+                    </div>
+                    <div class="card card-compact">
+                        <div class="sec-bar sec-bar-green"><i class="bi bi-mortarboard-fill"></i> Pesan Dosen</div>
+                        <p style="font-size: 0.92em; color: #475569; margin: 0; line-height: 1.5;">
+                            Pahami alur kerja jaringan dari bawah ke atas, jangan hanya menghafal istilah dan nomor
+                            port. Dengan memahami alurnya, masalah jaringan apa pun lebih mudah dianalisis.
+                        </p>
+                        <div style="margin-top: 10px; font-weight: 700; color: #166534; font-size: 0.95em;">
+                            Sampai jumpa di UAS (Minggu XVI). Jaga kesehatan dan persiapkan diri dengan baik.
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">Tutup kelas dengan singkat, beri semangat persiapan UAS, dan ingatkan mahasiswa
+                    menjaga kesehatan serta kejujuran saat ujian.</aside>
+            </section>
+
+        </div><!-- /slides -->
+    </div><!-- /reveal -->
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/plugin/notes/notes.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/plugin/math/math.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: 'c/t',
+            transition: 'slide',
+            autoAnimateDuration: 0.75,
+            autoAnimateEasing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            plugins: [RevealNotes, RevealMath.KaTeX]
+        });
+    </script>
+
+
+    <script>
+        let w15Timers = [];
+
+        function clearW15Timers() {
+            w15Timers.forEach(t => clearTimeout(t));
+            w15Timers = [];
+        }
+
+        function appendW15Log(elemId, htmlContent) {
+            const el = document.getElementById(elemId);
+            if (!el) return;
+            const item = document.createElement('div');
+            item.className = 'sim-log-item';
+            item.innerHTML = htmlContent;
+            el.appendChild(item);
+            el.scrollTop = el.scrollHeight;
+        }
+
+        function setW15PaneActive(badgeId, text = 'ACTIVE', statusClass = 'sim-status-active') {
+            const badge = document.getElementById(badgeId);
+            if (badge) {
+                badge.className = 'sim-badge ' + statusClass;
+                badge.textContent = text;
+            }
+        }
+
+        /* MQTT SIMULATION */
+        function resetW15MqttSim() {
+            clearW15Timers();
+            document.getElementById('mqtt-pub-log').innerHTML = 'Menunggu pemicu sensor...';
+            document.getElementById('mqtt-brk-log').innerHTML = 'Broker aktif pada port 1883/TCP...';
+            document.getElementById('mqtt-sub-log').innerHTML = 'Berlangganan topik: <code>itera/lab/#</code>';
+            setW15PaneActive('mqtt-pub-st', 'IDLE', 'sim-status-idle');
+            setW15PaneActive('mqtt-brk-st', 'LISTENING', 'sim-status-idle');
+            setW15PaneActive('mqtt-sub-st', 'IDLE', 'sim-status-idle');
+        }
+
+        function runW15MqttSim(qosLevel) {
+            resetW15MqttSim();
+            const delay = 650;
+
+            if (qosLevel === 0) {
+                setW15PaneActive('mqtt-pub-st', 'PUBLISHING (QoS 0)');
+                appendW15Log('mqtt-pub-log', '<span class="sim-tag-req">PUBLISH</span> Topik: <code>itera/lab/temp</code> (Nilai: 27.8&deg;C). Tanpa ACK.');
+                w15Timers.push(setTimeout(() => {
+                    setW15PaneActive('mqtt-brk-st', 'FORWARDING');
+                    appendW15Log('mqtt-brk-log', '<span class="sim-tag-cache">BROKER</span> Paket diterima. Teruskan ke subscriber topik <code>itera/lab/#</code>.');
+                    w15Timers.push(setTimeout(() => {
+                        setW15PaneActive('mqtt-sub-st', 'RECEIVED');
+                        appendW15Log('mqtt-sub-log', '<span class="sim-tag-res">DATA IN</span> Suhu: 27.8&deg;C ditampilkan di dashboard.');
+                        setW15PaneActive('mqtt-pub-st', 'IDLE', 'sim-status-idle');
+                    }, delay));
+                }, delay));
+            } else if (qosLevel === 1) {
+                setW15PaneActive('mqtt-pub-st', 'PUBLISHING (QoS 1)');
+                appendW15Log('mqtt-pub-log', '<span class="sim-tag-req">PUBLISH</span> Sensor Kritis (Tekanan Gas). Menunggu PUBACK.');
+                w15Timers.push(setTimeout(() => {
+                    setW15PaneActive('mqtt-brk-st', 'ACK & DISPATCH');
+                    appendW15Log('mqtt-brk-log', '<span class="sim-tag-res">PUBACK</span> Kirim ACK ke Publisher (PacketID: #1042).');
+                    appendW15Log('mqtt-brk-log', '<span class="sim-tag-cache">ROUTE</span> Teruskan pesan ke Subscriber terdaftar.');
+                    w15Timers.push(setTimeout(() => {
+                        setW15PaneActive('mqtt-pub-st', 'ACKED (TERKIRIM)');
+                        appendW15Log('mqtt-pub-log', '<span class="sim-tag-res">PUBACK IN</span> Sensor menerima bukti kirim.');
+                        setW15PaneActive('mqtt-sub-st', 'RECEIVED');
+                        appendW15Log('mqtt-sub-log', '<span class="sim-tag-res">ALERT IN</span> Tekanan: 4.2 Bar (Tercatat pasti).');
+                    }, delay));
+                }, delay));
+            } else if (qosLevel === 2) {
+                setW15PaneActive('mqtt-pub-st', 'PUBLISH (QoS 2: 4-WAY)');
+                appendW15Log('mqtt-pub-log', '<span class="sim-tag-req">1. PUBLISH</span> Perintah Darurat Pintu Lab. Menunggu PUBREC.');
+                w15Timers.push(setTimeout(() => {
+                    setW15PaneActive('mqtt-brk-st', 'PUBREC');
+                    appendW15Log('mqtt-brk-log', '<span class="sim-tag-cache">2. PUBREC</span> Broker simpan PacketID & kirim balasan.');
+                    w15Timers.push(setTimeout(() => {
+                        setW15PaneActive('mqtt-pub-st', 'PUBREL');
+                        appendW15Log('mqtt-pub-log', '<span class="sim-tag-req">3. PUBREL</span> Publisher rilis kunci antrean.');
+                        w15Timers.push(setTimeout(() => {
+                            setW15PaneActive('mqtt-brk-st', 'PUBCOMP');
+                            appendW15Log('mqtt-brk-log', '<span class="sim-tag-res">4. PUBCOMP</span> Selesai! Tidak mungkin duplikat.');
+                            setW15PaneActive('mqtt-sub-st', 'EXACTLY ONCE');
+                            appendW15Log('mqtt-sub-log', '<span class="sim-tag-res">EXEC</span> Perintah Pintu Darurat dieksekusi 1x.');
+                        }, delay));
+                    }, delay));
+                }, delay));
+            }
+        }
+
+        /* SDN SIMULATION */
+        function resetW15SdnSim() {
+            clearW15Timers();
+            document.getElementById('sdn-host-log').innerHTML = 'Siap kirim paket IP ke Host B (10.0.0.2)...';
+            document.getElementById('sdn-sw-log').innerHTML = 'Tabel TCAM siap memproses paket...';
+            document.getElementById('sdn-ctrl-log').innerHTML = 'Topologi aktif. Menunggu Packet-In...';
+            setW15PaneActive('sdn-host-st', 'IDLE', 'sim-status-idle');
+            setW15PaneActive('sdn-sw-st', 'FLOW TABLE', 'sim-status-idle');
+            setW15PaneActive('sdn-ctrl-st', 'GLOBAL VIEW', 'sim-status-idle');
+        }
+
+        function runW15SdnSim(hasFlowRule) {
+            resetW15SdnSim();
+            const delay = 650;
+
+            if (!hasFlowRule) {
+                setW15PaneActive('sdn-host-st', 'TX PACKET');
+                appendW15Log('sdn-host-log', '<span class="sim-tag-req">FRAME</span> Kirim IPv4: Src=10.0.0.1 -> Dst=10.0.0.2');
+                w15Timers.push(setTimeout(() => {
+                    setW15PaneActive('sdn-sw-st', 'TABLE-MISS!');
+                    appendW15Log('sdn-sw-log', '<span class="sim-tag-err">MISS</span> Tidak ada aturan cocok di Flow Table!');
+                    appendW15Log('sdn-sw-log', '<span class="sim-tag-req">OFPT_PACKET_IN</span> Kirim paket ke Controller via OpenFlow.');
+                    w15Timers.push(setTimeout(() => {
+                        setW15PaneActive('sdn-ctrl-st', 'COMPUTING PATH');
+                        appendW15Log('sdn-ctrl-log', '<span class="sim-tag-cache">ALGORITMA DIJKSTRA</span> Jalur terpendek ditemukan: Port 3.');
+                        appendW15Log('sdn-ctrl-log', '<span class="sim-tag-res">OFPT_FLOW_MOD</span> Pasang aturan baru ke Switch!');
+                        w15Timers.push(setTimeout(() => {
+                            setW15PaneActive('sdn-sw-st', 'RULE INSTALLED');
+                            appendW15Log('sdn-sw-log', '<span class="sim-tag-res">INSTALLED</span> Aturan terpasang: [Match: Dst 10.0.0.2 -> Output: Port 3].');
+                            appendW15Log('sdn-sw-log', '<span class="sim-tag-cache">FORWARD</span> Paket pertama diteruskan ke Host B.');
+                        }, delay));
+                    }, delay));
+                }, delay));
+            } else {
+                setW15PaneActive('sdn-host-st', 'TX PACKET 2');
+                appendW15Log('sdn-host-log', '<span class="sim-tag-req">FRAME 2</span> Kirim IPv4 kedua: Src=10.0.0.1 -> Dst=10.0.0.2');
+                w15Timers.push(setTimeout(() => {
+                    setW15PaneActive('sdn-sw-st', 'FLOW HIT (FAST PATH)');
+                    appendW15Log('sdn-sw-log', '<span class="sim-tag-res">HIT</span> Aturan cocok di TCAM! Forward langsung ke Port 3.');
+                    appendW15Log('sdn-sw-log', '<span class="sim-tag-cache">SPEED</span> Diproses hardware (latensi < 100 ns, 0% CPU beban).');
+                    setW15PaneActive('sdn-ctrl-st', 'IDLE (BYPASSED)');
+                    appendW15Log('sdn-ctrl-log', '<span class="sim-tag-cache">CONTROLLER</span> Tidak terbebani (Data Plane berjalan otomatis pada kecepatan kabel).');
+                }, delay));
+            }
+        }
+
+        /* QUIZ COUNTDOWN TIMER */
+        let quizTimerInterval = null;
+        let quizTotalSeconds = 30 * 60;
+        let quizRemainingSeconds = 30 * 60;
+        let quizIsRunning = false;
+
+        function setQuizPreset(minutes) {
+            const input = document.getElementById('quiz-min-input');
+            if (input) {
+                input.value = minutes;
+                resetQuizTimer();
+            }
+        }
+
+        function formatQuizTime(totalSeconds) {
+            const hrs = Math.floor(totalSeconds / 3600);
+            const mins = Math.floor((totalSeconds % 3600) / 60);
+            const secs = totalSeconds % 60;
+            if (hrs > 0) {
+                return String(hrs).padStart(2, '0') + ':' + String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+            }
+            return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+        }
+
+        function updateQuizTimerDisplay() {
+            const display = document.getElementById('quiz-timer-display');
+            const pbar = document.getElementById('quiz-progress-bar');
+            const statusEl = document.getElementById('quiz-timer-status');
+            if (!display) return;
+
+            display.textContent = formatQuizTime(quizRemainingSeconds);
+
+            if (pbar && quizTotalSeconds > 0) {
+                const pct = Math.max(0, (quizRemainingSeconds / quizTotalSeconds) * 100);
+                pbar.style.width = pct + '%';
+            }
+
+            if (quizRemainingSeconds > 300) {
+                display.style.color = '#1e40af';
+                if (pbar) pbar.style.background = '#2563eb';
+            } else if (quizRemainingSeconds > 60) {
+                display.style.color = '#d97706';
+                if (pbar) pbar.style.background = '#d97706';
+            } else {
+                display.style.color = '#dc2626';
+                if (pbar) pbar.style.background = '#dc2626';
+            }
+        }
+
+        function playQuizBeep() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                for (let i = 0; i < 3; i++) {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(880, ctx.currentTime + i * 0.25);
+                    gain.gain.setValueAtTime(0.2, ctx.currentTime + i * 0.25);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.25 + 0.2);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + i * 0.25);
+                    osc.stop(ctx.currentTime + i * 0.25 + 0.2);
+                }
+            } catch (e) {
+                // AudioContext blocked or unsupported, silently ignore
+            }
+        }
+
+        function startQuizTimer() {
+            if (quizIsRunning) return;
+            const input = document.getElementById('quiz-min-input');
+            const statusEl = document.getElementById('quiz-timer-status');
+
+            if (quizRemainingSeconds <= 0 && input) {
+                const mins = Math.max(1, parseInt(input.value, 10) || 30);
+                quizTotalSeconds = mins * 60;
+                quizRemainingSeconds = quizTotalSeconds;
+            }
+
+            quizIsRunning = true;
+            if (statusEl) {
+                statusEl.innerHTML = '<span style="color:#16a34a;"><i class="bi bi-clock-history"></i> Kuis sedang berlangsung...</span>';
+            }
+
+            quizTimerInterval = setInterval(() => {
+                if (quizRemainingSeconds > 0) {
+                    quizRemainingSeconds--;
+                    updateQuizTimerDisplay();
+                } else {
+                    clearInterval(quizTimerInterval);
+                    quizIsRunning = false;
+                    const status = document.getElementById('quiz-timer-status');
+                    if (status) {
+                        status.innerHTML = '<span style="color:#dc2626; font-size:1.15em; font-weight:800;"><i class="bi bi-alarm-fill"></i> WAKTU PENGERJAAN KUIS TELAH SELESAI! Silakan submit jawaban Anda.</span>';
+                    }
+                    playQuizBeep();
+                }
+            }, 1000);
+        }
+
+        function pauseQuizTimer() {
+            if (!quizIsRunning) return;
+            clearInterval(quizTimerInterval);
+            quizIsRunning = false;
+            const statusEl = document.getElementById('quiz-timer-status');
+            if (statusEl) {
+                statusEl.innerHTML = '<span style="color:#d97706;"><i class="bi bi-pause-circle-fill"></i> Timer dijeda (Pause)</span>';
+            }
+        }
+
+        function resetQuizTimer() {
+            clearInterval(quizTimerInterval);
+            quizIsRunning = false;
+            const input = document.getElementById('quiz-min-input');
+            const mins = input ? Math.max(1, parseInt(input.value, 10) || 30) : 30;
+            quizTotalSeconds = mins * 60;
+            quizRemainingSeconds = quizTotalSeconds;
+            updateQuizTimerDisplay();
+
+            const statusEl = document.getElementById('quiz-timer-status');
+            if (statusEl) {
+                statusEl.innerHTML = '<span style="color:#64748b;">Timer siap dimulai (' + mins + ' Menit)</span>';
+            }
+        }
+    </script>
+
+
+    <!-- Theme Toggle -->
+    <button id="theme-toggle"
+        style="position: fixed; bottom: 20px; left: 20px; z-index: 1000; padding: 10px; border-radius: 50%; background: #333; color: #fff; border: none; cursor: pointer; font-size: 16px; width: 40px; height: 40px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+        <i class="bi bi-moon-fill" id="theme-icon"></i>
+    </button>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const toggleBtn = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            if (!toggleBtn) return;
+
+            const currentTheme = localStorage.getItem('reveal-theme') || 'light';
+            if (currentTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeIcon.classList.replace('bi-moon-fill', 'bi-sun-fill');
+                toggleBtn.style.background = '#f1f1f1';
+                toggleBtn.style.color = '#333';
+            }
+
+            toggleBtn.addEventListener('click', () => {
+                if (document.documentElement.getAttribute('data-theme') === 'dark') {
+                    document.documentElement.removeAttribute('data-theme');
+                    localStorage.setItem('reveal-theme', 'light');
+                    themeIcon.classList.replace('bi-sun-fill', 'bi-moon-fill');
+                    toggleBtn.style.background = '#333';
+                    toggleBtn.style.color = '#fff';
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('reveal-theme', 'dark');
+                    themeIcon.classList.replace('bi-moon-fill', 'bi-sun-fill');
+                    toggleBtn.style.background = '#f1f1f1';
+                    toggleBtn.style.color = '#333';
+                }
+            });
+        });
+    </script>
+
+    <!-- Interactive Abbreviation Tooltip Engine (Pertemuan 15) -->
+    <script>
+        (function () {
+            const GLOSSARY = {
+                'SOHO': ['Small Office / Home Office', 'Jaringan skala rumah atau kantor kecil yang umumnya memakai satu router gabungan untuk akses internet dan Wi-Fi.'],
+                'NAT': ['Network Address Translation', 'Mekanisme penerjemahan alamat IP privat lokal menjadi IP publik agar banyak perangkat bisa mengakses internet bersamaan.'],
+                'PAT': ['Port Address Translation', 'Varian NAT yang memakai nomor port unik untuk membedakan koneksi banyak perangkat yang berbagi satu IP publik.'],
+                'NAPT': ['Network Address and Port Translation', 'Nama resmi untuk teknik NAT berbasis port (PAT) yang paling umum dipakai pada router rumah dan kantor.'],
+                'VLAN': ['Virtual Local Area Network', 'Pembagian satu jaringan fisik menjadi beberapa jaringan logis terpisah agar perangkat tamu, kerja, dan IoT tidak saling mengganggu.'],
+                'SSID': ['Service Set Identifier', 'Nama jaringan Wi-Fi yang dipancarkan Access Point agar pengguna bisa memilih jaringan yang sesuai.'],
+                'NAS': ['Network-Attached Storage', 'Perangkat penyimpanan berkas khusus yang terhubung ke jaringan lokal sehingga bisa diakses banyak perangkat sekaligus.'],
+                'DHCP': ['Dynamic Host Configuration Protocol', 'Protokol yang secara otomatis memberikan alamat IP, gateway, dan DNS kepada setiap perangkat yang bergabung ke jaringan.'],
+                'ISP': ['Internet Service Provider', 'Perusahaan penyedia layanan sambungan internet, seperti penyedia fiber optik rumah atau operator seluler.'],
+                'LAN': ['Local Area Network', 'Jaringan komputer lokal dalam satu area terbatas, misalnya di dalam rumah, laboratorium, atau gedung kantor.'],
+                'WAN': ['Wide Area Network', 'Jaringan berskala luas yang menghubungkan berbagai lokasi lintas kota atau negara, termasuk sambungan menuju internet.'],
+                'SQM': ['Smart Queue Management', 'Pengaturan antrean paket cerdas di router untuk mencegah lonjakan latensi (bufferbloat) saat jalur internet penuh.'],
+                'FIFO': ['First-In, First-Out', 'Antrean sederhana di mana paket yang datang lebih dulu selalu dikirim lebih dulu tanpa melihat prioritas.'],
+                'FQ-CoDel': ['Flow Queue Controlled Delay', 'Algoritma antrean modern yang memisahkan tiap aliran data dan membuang paket lama agar koneksi interaktif tetap responsif.'],
+                'CAKE': ['Common Applications Kept Enhanced', 'Algoritma manajemen antrean penerus FQ-CoDel yang membagi bandwidth secara adil antar perangkat di jaringan rumah.'],
+                'DNS': ['Domain Name System', 'Sistem buku telepon internet yang menerjemahkan nama domain (seperti itera.ac.id) menjadi alamat IP.'],
+                'VPN': ['Virtual Private Network', 'Terowongan terenkripsi melalui jaringan publik yang memungkinkan akses aman ke jaringan lokal dari jarak jauh.'],
+                'TLS': ['Transport Layer Security', 'Protokol enkripsi yang mengamankan pertukaran data di internet, misalnya pada halaman web HTTPS.'],
+                'IoT': ['Internet of Things', 'Kumpulan perangkat fisik ber-sensor dan mikrokontroler yang terhubung ke jaringan untuk mengirim data atau dikendalikan otomatis.'],
+                'MCU': ['Microcontroller Unit', 'Chip komputer mini berdaya rendah (seperti ESP32 atau Arduino) yang menjadi otak perangkat IoT.'],
+                'BLE': ['Bluetooth Low Energy', 'Varian Bluetooth hemat daya untuk komunikasi jarak dekat antara sensor IoT dan ponsel atau gateway.'],
+                'LPWAN': ['Low-Power Wide-Area Network', 'Kategori jaringan nirkabel jarak jauh (hingga beberapa kilometer) dengan konsumsi baterai sangat kecil untuk data sensor ringan.'],
+                'LoRaWAN': ['Long Range Wide Area Network', 'Protokol LPWAN terbuka yang memungkinkan sensor mengirim paket kecil sejauh beberapa kilometer dengan baterai tahan bertahun-tahun.'],
+                'CSS': ['Chirp Spread Spectrum', 'Teknik modulasi radio pada LoRa yang memakai sinyal sapuan frekuensi agar tetap terbaca meski sangat lemah.'],
+                'NB-IoT': ['Narrowband IoT', 'Teknologi LPWAN berbasis jaringan menara seluler operator yang cocok untuk sensor statis seperti meteran air atau listrik pintar.'],
+                'QoS': ['Quality of Service', 'Pengaturan tingkat prioritas dan jaminan pengiriman paket agar lalu lintas penting atau kritis tetap terjaga.'],
+                'MQTT': ['Message Queuing Telemetry Transport', 'Protokol pesan ringan berbasis publish-subscribe yang sangat populer untuk mengirim data sensor IoT melalui broker pusat.'],
+                'PUBACK': ['Publish Acknowledgement', 'Pesan konfirmasi pada MQTT QoS 1 yang menandakan paket data sudah diterima oleh broker atau penerima.'],
+                'CoAP': ['Constrained Application Protocol', 'Protokol ringan mirip HTTP yang berjalan di atas UDP, dirancang khusus untuk perangkat IoT dengan memori dan daya terbatas.'],
+                'RESTful': ['Representational State Transfer', 'Gaya komunikasi web yang memakai perintah standar seperti GET, POST, PUT, dan DELETE untuk membaca atau mengubah data.'],
+                'GPIO': ['General-Purpose Input/Output', 'Pin serbaguna pada mikrokontroler yang dapat diprogram untuk membaca sensor atau mengendalikan aktuator seperti relay dan LED.'],
+                'RS-485': ['Recommended Standard 485', 'Standar komunikasi kabel serial industri yang tahan gangguan listrik dan mampu menjangkau ratusan meter.'],
+                'CAN Bus': ['Controller Area Network Bus', 'Protokol jaringan kabel tangguh yang dipakai di kendaraan dan mesin industri agar antar unit kontrol bisa bertukar data tanpa komputer pusat.'],
+                'NPU': ['Neural Processing Unit', 'Chip pemroses khusus untuk menjalankan model kecerdasan buatan (AI) secara cepat dan hemat daya di perangkat tepi (edge).'],
+                'TPU': ['Tensor Processing Unit', 'Prosesor akselerator AI buatan Google yang dirancang khusus untuk perhitungan matriks pembelajaran mesin.'],
+                'GPU': ['Graphics Processing Unit', 'Prosesor dengan ribuan inti paralel yang awalnya untuk grafis, kini banyak dipakai untuk melatih dan menjalankan model AI.'],
+                'SDN': ['Software-Defined Networking', 'Arsitektur jaringan yang memisahkan otak pengendali (Control Plane) dari perangkat penerus paket (Data Plane) agar bisa diprogram terpusat.'],
+                'NFV': ['Network Functions Virtualization', 'Penggantian perangkat jaringan fisik (seperti firewall atau load balancer) menjadi perangkat lunak yang berjalan di server biasa.'],
+                'VNF': ['Virtual Network Function', 'Satu fungsi jaringan berbentuk perangkat lunak (misalnya router virtual atau firewall virtual) yang berjalan di atas infrastruktur NFV.'],
+                'SFC': ['Service Function Chaining', 'Pengaturan urutan jalur paket agar melewati rangkaian fungsi jaringan tertentu secara berurutan, misalnya dari firewall lalu ke IDS.'],
+                'API': ['Application Programming Interface', 'Antarmuka standar yang memungkinkan satu aplikasi berkomunikasi atau memberi perintah ke sistem lain secara otomatis.'],
+                'CLI': ['Command-Line Interface', 'Antarmuka berbasis teks tempat administrator mengetik perintah konfigurasi langsung ke router atau switch.'],
+                'TCAM': ['Ternary Content-Addressable Memory', 'Memori berkecepatan sangat tinggi di dalam switch untuk mencocokkan aturan paket (flow table) dalam satu siklus kerja.'],
+                'OFPT_PACKET_IN': ['OpenFlow Packet-In Message', 'Pesan yang dikirim switch ke controller SDN ketika menerima paket baru yang belum ada aturannya di flow table.'],
+                'OFPT_FLOW_MOD': ['OpenFlow Flow Modification Message', 'Perintah dari controller SDN ke switch untuk menambahkan, mengubah, atau menghapus aturan penerusan paket.'],
+                'VM': ['Virtual Machine', 'Komputer virtual berbasis perangkat lunak yang berjalan di atas satu server fisik dengan sistem operasi sendiri.'],
+                'IDS': ['Intrusion Detection System', 'Sistem pemantau lalu lintas jaringan yang memberi peringatan jika mendeteksi pola serangan atau aktivitas mencurigakan.'],
+                'NIST': ['National Institute of Standards and Technology', 'Lembaga standar teknologi Amerika Serikat yang menerbitkan panduan keamanan siber rujukan internasional, termasuk Zero Trust.'],
+                'PDP': ['Policy Decision Point', 'Komponen otak di arsitektur Zero Trust yang menilai identitas dan kondisi perangkat lalu memutuskan akses diizinkan atau ditolak.'],
+                'PEP': ['Policy Enforcement Point', 'Gerbang pelaksana di arsitektur Zero Trust yang langsung membuka atau memblokir koneksi sesuai keputusan PDP.'],
+                'DDoS': ['Distributed Denial of Service', 'Serangan yang membanjiri server atau jaringan memakai ribuan perangkat sekaligus agar layanan menjadi macet.'],
+                'DVR': ['Digital Video Recorder', 'Perangkat perekam video kamera CCTV yang sering menjadi target serangan jika kata sandi bawaannya tidak diganti.'],
+                'AIOps': ['Artificial Intelligence for IT Operations', 'Pemanfaatan kecerdasan buatan untuk memantau log jaringan, mendeteksi anomali, dan membantu perbaikan gangguan secara otomatis.'],
+                'IPsec': ['Internet Protocol Security', 'Kumpulan protokol yang mengenkripsi dan mengautentikasi paket IP langsung di lapisan jaringan, umum dipakai untuk VPN antar kantor.'],
+                'AES-256': ['Advanced Encryption Standard 256-bit', 'Standar enkripsi tingkat tinggi memakai kunci 256-bit yang sangat kuat untuk melindungi data rahasia.'],
+                'MFA': ['Multi-Factor Authentication', 'Verifikasi login memakai lebih dari satu bukti, misalnya kata sandi ditambah kode OTP dari ponsel.'],
+                'RBAC': ['Role-Based Access Control', 'Pengaturan hak akses berdasarkan peran jabatan pengguna agar tiap orang hanya bisa membuka bagian yang memang dibutuhkannya.'],
+                'SIEM': ['Security Information and Event Management', 'Sistem pengumpul dan penganalisis log keamanan dari seluruh perangkat jaringan di satu dasbor terpusat.'],
+                'XDR': ['Extended Detection and Response', 'Platform keamanan terpadu yang menghubungkan deteksi ancaman di jaringan, server, dan perangkat pengguna untuk respon cepat.'],
+                'DPI': ['Deep Packet Inspection', 'Pemeriksaan isi paket data hingga lapisan aplikasi untuk mengenali jenis trafik atau mendeteksi ancaman tersembunyi.'],
+                'DLP': ['Data Loss Prevention', 'Sistem pengawas yang mencegah data sensitif perusahaan keluar atau bocor dari jaringan tanpa izin.'],
+                'UU PDP': ['Undang-Undang Pelindungan Data Pribadi', 'Undang-undang di Indonesia (UU No. 27 Tahun 2022) yang mewajibkan organisasi menjaga keamanan dan kerahasiaan data pribadi pengguna.'],
+                'VLSM': ['Variable Length Subnet Mask', 'Teknik pembagian subnet IP dengan ukuran berbeda-beda sesuai kebutuhan jumlah host agar alamat IP tidak terbuang.'],
+                'OSPF': ['Open Shortest Path First', 'Protokol routing dinamis di dalam satu organisasi yang menghitung jalur tercepat berdasarkan bobot (cost) tautan.'],
+                'BGP': ['Border Gateway Protocol', 'Protokol routing antar penyedia layanan internet (ISP) yang menentukan rute paket di jaringan global.'],
+                'PKI': ['Public Key Infrastructure', 'Sistem sertifikat digital dan kunci kriptografi untuk membuktikan keaslian identitas server serta mengamankan enkripsi.'],
+                'RSA': ['Rivest-Shamir-Adleman', 'Algoritma kriptografi kunci publik klasik yang dipakai untuk tanda tangan digital dan pertukaran kunci aman.'],
+                'OpenWrt': ['Open Wireless Router', 'Sistem operasi berbasis Linux bersifat terbuka untuk router, memungkinkan pengaturan lanjutan seperti SQM, VLAN, dan VPN.'],
+                'OpenWRT': ['Open Wireless Router', 'Sistem operasi berbasis Linux bersifat terbuka untuk router, memungkinkan pengaturan lanjutan seperti SQM, VLAN, dan VPN.'],
+                'LoRa': ['Long Range', 'Teknologi modulasi radio nirkabel jarak jauh berdaya sangat rendah untuk mengirim data sensor kecil hingga beberapa kilometer.'],
+                'Zigbee': ['Standar IEEE 802.15.4 Mesh', 'Protokol nirkabel jarak pendek hemat daya yang membentuk jaringan mesh antar perangkat rumah pintar seperti lampu dan sensor.'],
+                'Kafka': ['Apache Kafka', 'Platform pengaliran data (event streaming) berkecepatan tinggi yang menampung dan menyalurkan jutaan pesan sensor IoT secara real-time.'],
+                'ESP32': ['Espressif 32-bit MCU', 'Mikrokontroler populer berbiaya terjangkau yang sudah dilengkapi Wi-Fi dan Bluetooth bawaan, banyak dipakai untuk proyek IoT.'],
+                'STM32': ['STMicroelectronics 32-bit MCU', 'Keluarga mikrokontroler 32-bit berbasis ARM Cortex-M yang tangguh dan hemat daya untuk sistem tertanam dan industri.'],
+                'SD-WAN': ['Software-Defined Wide Area Network', 'Penerapan SDN untuk menghubungkan banyak kantor cabang lewat berbagai jalur internet dan mengaturnya otomatis dari satu dasbor pusat.'],
+                'OpenFlow': ['Protokol Southbound SDN', 'Bahasa perintah standar yang dipakai SDN Controller untuk memasang aturan penerusan paket (Match-Action) ke dalam switch.'],
+                'Internet': ['Interconnected Network', 'Jaringan komputer global yang saling terhubung di seluruh dunia memakai protokol standar TCP/IP.'],
+                'vFirewall': ['Virtual Firewall', 'Firewall berbasis perangkat lunak (VNF) yang menyaring lalu lintas masuk dan keluar di server virtual tanpa butuh alat fisik khusus.'],
+                'vNAT': ['Virtual Network Address Translation', 'Fungsi penerjemahan alamat IP privat ke publik yang dijalankan sebagai aplikasi virtual di dalam server NFV.'],
+                'vDPI': ['Virtual Deep Packet Inspection', 'Layanan pemeriksaan isi paket secara mendalam berbentuk software virtual untuk mengenali jenis trafik atau ancaman tersembunyi.'],
+                'Web Server': ['Server Layanan Web', 'Komputer atau perangkat lunak yang menyimpan halaman situs dan melayani permintaan HTTP/HTTPS dari browser pengguna.'],
+                'Lateral Movement': ['Pergerakan Menyamping (Keamanan Siber)', 'Teknik peretas berpindah diam-diam dari satu komputer ke komputer lain di dalam jaringan lokal setelah berhasil membobol satu titik masuk.'],
+                'Mirai': ['Botnet IoT Mirai (2016)', 'Malware terkenal yang membajak ratusan ribu kamera CCTV dan router ber-password bawaan untuk melancarkan serangan DDoS massal.']
+            };
+
+            let initialized = false;
+            const SKIP_SELECTOR = 'aside.notes, script, style, button, select, input, textarea, .title-box, .footer-branding, .sim-log, .formula-box, .katex, abbr.glos-term, h1, h2, svg';
+
+            function escapeRe(s) {
+                return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            }
+
+            function initGlossaryTooltips() {
+                if (initialized) return;
+                initialized = true;
+
+                const keys = Object.keys(GLOSSARY).sort((a, b) => b.length - a.length);
+                const re = new RegExp('(^|[^A-Za-z0-9_-])(' + keys.map(escapeRe).join('|') + ')(?=$|[^A-Za-z0-9_-])', 'g');
+
+                const sections = document.querySelectorAll('.reveal .slides section');
+                sections.forEach(sec => {
+                    const walker = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, {
+                        acceptNode(node) {
+                            const val = node.nodeValue;
+                            if (!val || !val.trim() || val.indexOf('$') !== -1) return NodeFilter.FILTER_REJECT;
+                            const parent = node.parentElement;
+                            if (!parent || parent.closest(SKIP_SELECTOR)) return NodeFilter.FILTER_REJECT;
+                            return NodeFilter.FILTER_ACCEPT;
+                        }
+                    });
+
+                    const nodes = [];
+                    let cur;
+                    while ((cur = walker.nextNode())) nodes.push(cur);
+
+                    nodes.forEach(node => {
+                        const text = node.nodeValue;
+                        re.lastIndex = 0;
+                        if (!re.test(text)) return;
+
+                        re.lastIndex = 0;
+                        const frag = document.createDocumentFragment();
+                        let lastIdx = 0;
+                        let m;
+                        while ((m = re.exec(text)) !== null) {
+                            const prefix = m[1];
+                            const term = m[2];
+                            const termStart = m.index + prefix.length;
+                            if (termStart > lastIdx) {
+                                frag.appendChild(document.createTextNode(text.slice(lastIdx, termStart)));
+                            }
+                            const abbr = document.createElement('abbr');
+                            abbr.className = 'glos-term';
+                            abbr.setAttribute('tabindex', '0');
+                            abbr.setAttribute('data-glos', term);
+                            abbr.textContent = term;
+                            frag.appendChild(abbr);
+                            lastIdx = termStart + term.length;
+                        }
+                        if (lastIdx < text.length) {
+                            frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+                        }
+                        node.parentNode.replaceChild(frag, node);
+                    });
+                });
+
+                const tip = document.createElement('div');
+                tip.id = 'glos-tooltip';
+                tip.setAttribute('role', 'tooltip');
+                tip.innerHTML = '<div class="glos-tip-head"><span class="glos-tip-key"></span><span class="glos-tip-full"></span></div><div class="glos-tip-desc"></div>';
+                document.body.appendChild(tip);
+
+                const tipKey = tip.querySelector('.glos-tip-key');
+                const tipFull = tip.querySelector('.glos-tip-full');
+                const tipDesc = tip.querySelector('.glos-tip-desc');
+                let pinnedEl = null;
+                let activeEl = null;
+
+                function positionTip(target) {
+                    const rect = target.getBoundingClientRect();
+                    const tipRect = tip.getBoundingClientRect();
+                    const margin = 12;
+                    let top = rect.top - tipRect.height - 10;
+                    if (top < margin) {
+                        top = rect.bottom + 10;
+                    }
+                    let left = rect.left + (rect.width / 2) - (tipRect.width / 2);
+                    left = Math.max(margin, Math.min(left, window.innerWidth - tipRect.width - margin));
+                    tip.style.top = Math.round(top) + 'px';
+                    tip.style.left = Math.round(left) + 'px';
+                }
+
+                function showTip(el) {
+                    const key = el.getAttribute('data-glos');
+                    const entry = GLOSSARY[key];
+                    if (!entry) return;
+                    activeEl = el;
+                    tipKey.textContent = key;
+                    tipFull.textContent = entry[0];
+                    tipDesc.textContent = entry[1];
+                    tip.classList.add('is-visible');
+                    positionTip(el);
+                }
+
+                function hideTip(force) {
+                    if (!force && pinnedEl) return;
+                    if (pinnedEl) {
+                        pinnedEl.classList.remove('is-pinned');
+                        pinnedEl = null;
+                    }
+                    activeEl = null;
+                    tip.classList.remove('is-visible');
+                }
+
+                document.addEventListener('mouseover', e => {
+                    const el = e.target.closest && e.target.closest('.glos-term');
+                    if (el && !pinnedEl) showTip(el);
+                });
+
+                document.addEventListener('mouseout', e => {
+                    const el = e.target.closest && e.target.closest('.glos-term');
+                    if (el && !pinnedEl && activeEl === el) hideTip(false);
+                });
+
+                document.addEventListener('focusin', e => {
+                    const el = e.target.closest && e.target.closest('.glos-term');
+                    if (el && !pinnedEl) showTip(el);
+                });
+
+                document.addEventListener('focusout', e => {
+                    const el = e.target.closest && e.target.closest('.glos-term');
+                    if (el && !pinnedEl && activeEl === el) hideTip(false);
+                });
+
+                document.addEventListener('click', e => {
+                    const el = e.target.closest && e.target.closest('.glos-term');
+                    if (el) {
+                        e.stopPropagation();
+                        if (pinnedEl === el) {
+                            hideTip(true);
+                        } else {
+                            if (pinnedEl) pinnedEl.classList.remove('is-pinned');
+                            pinnedEl = el;
+                            el.classList.add('is-pinned');
+                            showTip(el);
+                        }
+                    } else if (pinnedEl) {
+                        hideTip(true);
+                    }
+                });
+
+                document.addEventListener('keydown', e => {
+                    if (e.key === 'Escape') hideTip(true);
+                });
+
+                window.addEventListener('resize', () => {
+                    if (activeEl) positionTip(activeEl);
+                });
+
+                if (typeof Reveal !== 'undefined' && typeof Reveal.on === 'function') {
+                    Reveal.on('slidechanged', () => hideTip(true));
+                }
+            }
+
+            if (typeof Reveal !== 'undefined') {
+                if (typeof Reveal.isReady === 'function' && Reveal.isReady()) {
+                    initGlossaryTooltips();
+                } else if (typeof Reveal.on === 'function') {
+                    Reveal.on('ready', initGlossaryTooltips);
+                } else {
+                    document.addEventListener('DOMContentLoaded', initGlossaryTooltips);
+                }
+            } else {
+                document.addEventListener('DOMContentLoaded', initGlossaryTooltips);
+            }
+        })();
+    </script>
+
+</body>
+
+</html>

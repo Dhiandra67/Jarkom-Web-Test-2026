@@ -1,0 +1,1611 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Jaringan Komputer - Pertemuan 9: Routing Statis &amp; Dinamis</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/reset.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/theme/simple.css" id="theme">
+    <link rel="stylesheet" href="css/pkom-theme.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <style>
+        @media screen {
+            .reveal .slides section {
+                max-height: 100%;
+                overflow-y: auto;
+                padding-bottom: 20px;
+            }
+
+            .reveal img {
+                max-height: 45vh;
+                object-fit: contain;
+            }
+        }
+
+        @media print {
+            .reveal .slides section {
+                max-height: none !important;
+                height: auto !important;
+                overflow: visible !important;
+            }
+
+            .reveal img,
+            .card {
+                page-break-inside: avoid;
+            }
+        }
+
+        .reveal .card {
+            margin-bottom: 10px;
+        }
+
+        /* images */
+        .slide-img {
+            width: 100%;
+            height: auto;
+            max-height: 44vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, .14);
+            display: block;
+            margin: 0 auto;
+        }
+
+        .slide-img-sm {
+            width: 100%;
+            height: auto;
+            max-height: 28vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, .14);
+            display: block;
+            margin: 0 auto;
+        }
+
+        .layout-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            align-items: start;
+            width: 100%;
+        }
+
+        .layout-text-img {
+            display: grid;
+            grid-template-columns: 50% 1fr;
+            gap: 16px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .layout-3col {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .img-caption {
+            font-size: .55em;
+            color: #777;
+            text-align: center;
+            margin-top: .2em;
+            font-style: italic;
+        }
+
+        /* Section bars & headers */
+        .sec-bar {
+            border-radius: 8px 8px 0 0;
+            padding: 8px 16px;
+            font-size: .75em;
+            font-weight: 700;
+            letter-spacing: .04em;
+        }
+
+        .sec-body {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 0 0 8px 8px;
+            padding: 12px 16px;
+            font-size: .68em;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
+        }
+
+        .card .sec-bar {
+            font-size: .88em;
+        }
+
+        .card .sec-body {
+            font-size: .82em;
+        }
+
+        .sec-bar-blue {
+            background: #1565c0;
+            color: #fff;
+        }
+
+        .sec-bar-orange {
+            background: #e65100;
+            color: #fff;
+        }
+
+        .sec-bar-green {
+            background: #1b5e20;
+            color: #fff;
+        }
+
+        .sec-bar-purple {
+            background: #4a148c;
+            color: #fff;
+        }
+
+        .sec-bar-red {
+            background: #b71c1c;
+            color: #fff;
+        }
+
+        /* Info boxes */
+        .info-box {
+            border-left: 4px solid #1565c0;
+            background: #e8f0fe;
+            border-radius: 0 8px 8px 0;
+            padding: 10px 14px;
+            font-size: .68em;
+            margin-top: .5em;
+            line-height: 1.5;
+        }
+
+        .info-box-warn {
+            border-left: 4px solid #e65100;
+            background: #fff3e0;
+            border-radius: 0 8px 8px 0;
+            padding: 10px 14px;
+            font-size: .68em;
+            margin-top: .5em;
+            line-height: 1.5;
+        }
+
+        .info-box-green {
+            border-left: 4px solid #1b5e20;
+            background: #e8f5e9;
+            border-radius: 0 8px 8px 0;
+            padding: 10px 14px;
+            font-size: .68em;
+            margin-top: .5em;
+            line-height: 1.5;
+        }
+
+        .info-box-red {
+            border-left: 4px solid #b71c1c;
+            background: #ffebee;
+            border-radius: 0 8px 8px 0;
+            padding: 10px 14px;
+            font-size: .68em;
+            margin-top: .5em;
+            line-height: 1.5;
+        }
+
+        .card .info-box,
+        .card .info-box-warn,
+        .card .info-box-green,
+        .card .info-box-red {
+            font-size: .88em;
+        }
+
+        .reveal h3 {
+            font-size: 1.35em;
+            margin-bottom: 12px;
+        }
+
+        .reveal table {
+            font-size: .55em;
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .reveal table th,
+        .reveal table td {
+            border: 1px solid #dee2e6;
+            padding: 6px 10px;
+            text-align: left;
+        }
+
+        .reveal table th {
+            background: #1565c0;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .reveal table tr:nth-child(even) td {
+            background: #f8f9fa;
+        }
+
+        .code-block {
+            background: #282c34;
+            color: #abb2bf;
+            font-family: monospace;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: .62em;
+            text-align: left;
+            overflow-x: auto;
+            line-height: 1.45;
+        }
+
+        .tugas-box {
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+            border-radius: 14px;
+            padding: 22px 28px;
+            color: #fff;
+            text-align: left;
+        }
+
+        .tugas-box h3 {
+            color: #fff !important;
+            margin-top: 0;
+            font-size: 1.2em;
+        }
+
+        .tugas-soal {
+            background: rgba(255, 255, 255, .15);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin: 10px 0;
+        }
+
+        .tugas-soal p {
+            font-size: .6em;
+            line-height: 1.6;
+            margin: 0;
+            color: #e8f5e9;
+        }
+
+        .tugas-soal .num {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #ffeb3b;
+        }
+
+        .tugas-info {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        .tugas-chip {
+            background: rgba(255, 255, 255, .2);
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-size: .6em;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Dark mode overrides for custom components */
+        [data-theme="dark"] .sec-body {
+            background: #2a2a2a !important;
+            color: #eee !important;
+            border-color: #444 !important;
+        }
+
+        [data-theme="dark"] .code-block {
+            background: #1e1e1e !important;
+            color: #d4d4d4 !important;
+            border: 1px solid #444;
+        }
+
+        [data-theme="dark"] .reveal table th {
+            background: #1a365d !important;
+        }
+
+        [data-theme="dark"] .reveal table td {
+            border-color: #444 !important;
+        }
+
+        [data-theme="dark"] .reveal table tr:nth-child(even) td {
+            background: #222 !important;
+        }
+        /* Standardized Outline & Section Divider Styles (P14 Match) */
+        .section-part-label {
+            display: inline-block;
+            background: #e8f0fe;
+            color: #1565c0;
+            font-size: .5em;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        [data-theme="dark"] .section-part-label {
+            background: #1e3a8a;
+            color: #bfdbfe;
+        }
+
+        .layout-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            align-items: stretch;
+            width: 100%;
+        }
+
+        .layout-2col > div {
+            min-width: 0;
+        }
+
+        .card-compact {
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 100%;
+            font-size: .45em;
+            line-height: 1.48;
+            padding: 14px 18px;
+        }
+
+        .card-compact p,
+        .card-compact li {
+            font-size: 1em;
+            margin-bottom: 5px;
+            box-sizing: border-box;
+            overflow-wrap: break-word;
+            word-break: normal;
+        }
+
+        .card-compact ul {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding-left: 1.2em;
+            margin-bottom: 6px;
+        }
+
+        .reveal section[data-topic="Outline Materi"] h3 {
+            font-size: 1.25em;
+            margin-bottom: 12px;
+        }
+
+        .card-compact .info-box {
+            border-left: 4px solid #1565c0;
+            background: #e8f0fe;
+            color: #1e3a8a;
+            border-radius: 0 8px 8px 0;
+            padding: 8px 12px;
+            font-size: .92em;
+            margin-top: 6px;
+            line-height: 1.45;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="footer-branding">
+            <div class="footer-logos"></div>
+            <div class="footer-copyright">&copy; 2026 IF25-21008 Jaringan Komputer - ITERA</div>
+        </div>
+
+        <div class="slides">
+
+            <!-- ━━━━━━━━━━━━━━ INTRO ━━━━━━━━━━━━━━ -->
+            <section>
+                <div class="title-box">
+                    <h1>Routing Statis &amp; Dinamis</h1>
+                    <h3 class="subtitle">Pertemuan 9</h3>
+                </div>
+                <p>Materi: Konsep Routing, Routing Statis, RIP, OSPF, BGP &amp; Simulasi Packet Tracer</p>
+                <p class="text-small">Referensi Utama: Kurose &amp; Ross — <em>Computer Networking (8th Ed)</em> &amp;
+                    Cisco Networking Academy</p>
+                <p class="text-small"><em>Dosen Pengampu:</em></p>
+                <div
+                    style="display:flex; justify-content:center; gap:15px; margin-top:10px; font-size:.5em; color:#777; flex-wrap:wrap;">
+                    <div><i class="bi bi-person-fill"></i> Rajif Agung Yunmar, S.Kom., M.Cs.</div>
+                    <div><i class="bi bi-person-fill"></i> I Wayan Wiprayoga Wisesa, S.Kom., M.Kom.</div>
+                    <div><i class="bi bi-person-fill"></i> Hartanto Tantriawan, S.Kom., M.Kom.</div>
+                    <div><i class="bi bi-person-fill"></i> Ilham Firman Ashari, S.Kom., M.T.</div>
+                </div>
+                <aside class="notes">Selamat datang di Pertemuan 9. Hari ini kita akan membahas tuntas implementasi
+                    Routing Statis dan Protokol Routing Dinamis (RIP, OSPF, BGP) serta praktiknya pada Cisco Packet
+                    Tracer.</aside>
+            </section>
+
+            <!-- ━━━━━━━━━━━━━━ OUTLINE ━━━━━━━━━━━━━━ -->
+            <section data-topic="Outline Materi">
+                <h3>Outline Materi</h3>
+                <div class="layout-2col">
+                    <div class="card card-compact text-left">
+                        <p style="font-weight:700; color:#1565c0; margin:0 0 4px 0;">
+                            <i class="bi bi-router-fill"></i> 1. Konsep Routing &amp; 2. Routing Statis
+                        </p>
+                        <ul style="margin-bottom:8px;">
+                            <li>Fungsi Router, Tabel Routing, AD, &amp; <em>Longest Prefix Match</em></li>
+                            <li>Sintaks <code>ip route</code>, Default Route, &amp; Floating Static</li>
+                        </ul>
+
+                        <p style="font-weight:700; color:#1b5e20; margin:0 0 4px 0;">
+                            <i class="bi bi-signpost-split-fill"></i> 3. Dynamic Routing: RIP (Distance Vector)
+                        </p>
+                        <ul style="margin-bottom:8px;">
+                            <li>Taksonomi IGP vs EGP, Konsep AS, &amp; Simulator Bellman-Ford</li>
+                        </ul>
+
+                        <p style="font-weight:700; color:#0277bd; margin:0 0 4px 0;">
+                            <i class="bi bi-diagram-3-fill"></i> 4. OSPF (Link-State Protocol)
+                        </p>
+                        <ul style="margin-bottom:0;">
+                            <li>Prinsip LSDB, Metrik Cost, Simulasi Dijkstra, Multi-Area &amp; DR/BDR</li>
+                        </ul>
+                    </div>
+                    <div class="card card-compact text-left">
+                        <p style="font-weight:700; color:#e65100; margin:0 0 4px 0;">
+                            <i class="bi bi-globe"></i> 5. BGP (Border Gateway Protocol)
+                        </p>
+                        <ul style="margin-bottom:8px;">
+                            <li>Perutean Inter-AS (eBGP vs iBGP), Path Attributes, &amp; Policy</li>
+                        </ul>
+
+                        <p style="font-weight:700; color:#6a1b9a; margin:0 0 4px 0;">
+                            <i class="bi bi-table"></i> 6. Komparasi &amp; 7. Tugas Praktikum
+                        </p>
+                        <ul style="margin-bottom:8px;">
+                            <li>Matriks Evaluasi Protokol Routing &amp; Simulasi Cisco Packet Tracer</li>
+                        </ul>
+
+                        <div class="info-box" style="margin-top:6px;">
+                            <strong>Capaian Pembelajaran:</strong> Mahasiswa mampu menganalisis cara kerja tabel routing, mengonfigurasi Static Routing, serta membandingkan protokol dinamik RIP, OSPF, dan BGP sesuai kebutuhan topologi.
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">Jelaskan roadmap materi dari fondasi routing table, rute statis, dinamika protokol interior (RIP, OSPF) dan eksterior (BGP), evaluasi komparatif, hingga tugas simulasi Cisco Packet Tracer.</aside>
+            </section>
+
+            <!-- ━━━━━━━━━━━━━━ SECTION 1: KONSEP DASAR ROUTING ━━━━━━━━━━━━━━ -->
+            <section class="section-slide" data-topic="Bagian 1: Konsep Dasar Routing">
+                <div class="section-part-label">Bagian 1</div>
+                <h2>1. Konsep Dasar Routing &amp; Forwarding</h2>
+                <p class="text-small" style="color: #64748b; margin-top: 10px;">Peran Router, Control Plane vs Data Plane, Struktur Routing Table, &amp; Longest Prefix Match</p>
+                <aside class="notes">Bangun pemahaman membaca isi tabel routing serta aturan pemilihan prefix terpanjang.</aside>
+            </section>
+
+            <!-- Slide 1.1 -->
+            <section>
+                <h3>Anatomi Router &amp; Forwarding Paket</h3>
+                <div class="layout-text-img">
+                    <div class="card text-left text-smaller">
+                        <p><strong>Router</strong> adalah perangkat Layer 3 (Network Layer) yang menghubungkan dua atau
+                            lebih subnet/jaringan yang berbeda.</p>
+                        <div class="info-box">
+                            <strong>Dua Fungsi Kunci Network Layer:</strong><br>
+                            1. <strong>Routing (Control Plane):</strong> Proses menentukan rute/jalur terbaik dari
+                            sumber ke tujuan.<br>
+                            2. <strong>Forwarding (Data Plane):</strong> Proses fisik memindahkan paket dari interface
+                            input ke interface output yang tepat.
+                        </div>
+                        <p class="text-smaller" style="margin-top:10px;">Router mengambil keputusan penerusan
+                            berdasarkan informasi yang tercantum dalam <strong>Routing Table</strong> (Tabel Penerusan).
+                        </p>
+                    </div>
+                    <div>
+                        <img src="images/week9/packet_forwarding.png" alt="Proses Paket Forwarding pada Router"
+                            class="slide-img">
+                        <div class="img-caption">Ilustrasi keputusan forwarding paket di dalam router</div>
+                    </div>
+                </div>
+                <aside class="notes">Jelaskan perbedaan mendasar: Routing itu membuat petanya (control plane), sedangkan
+                    forwarding adalah tindakan fisik belok kiri/kanan berdasarkan peta tersebut (data plane).</aside>
+            </section>
+
+            <!-- Slide 1.2 -->
+            <section>
+                <h3>Struktur Routing Table</h3>
+                <div class="card text-left text-smaller">
+                    <p>Routing Table berisi daftar jaringan tujuan yang diketahui oleh router beserta jalur untuk
+                        mencapainya. Contoh tampilan routing table pada Cisco IOS (<code>show ip route</code>):</p>
+                    <div class="code-block">
+                        Gateway of last resort is 192.168.1.1 to network 0.0.0.0
+
+                        C 192.168.1.0/24 is directly connected, GigabitEthernet0/0
+                        L 192.168.1.254/32 is directly connected, GigabitEthernet0/0
+                        S 10.10.0.0/16 [1/0] via 192.168.1.2
+                        O 172.16.0.0/16 [110/2] via 192.168.1.3, GigabitEthernet0/0
+                        S* 0.0.0.0/0 [1/0] via 192.168.1.1
+                    </div>
+                    <div class="layout-2col" style="margin-top:10px;">
+                        <div class="info-box" style="margin:0;">
+                            <strong>Arti Kode Protokol:</strong><br>
+                            &bull; <code>C</code> = Connected (Terhubung langsung)<br>
+                            &bull; <code>S</code> = Static Route (Rute manual)<br>
+                            &bull; <code>O</code> = OSPF, <code>R</code> = RIP, <code>B</code> = BGP
+                        </div>
+                        <div class="info-box-warn" style="margin:0;">
+                            <strong>Format Nilai dalam Kurung [AD / Metrik]:</strong><br>
+                            &bull; Nilai pertama = <strong>Administrative Distance (AD)</strong><br>
+                            &bull; Nilai kedua = <strong>Metric</strong> (biaya/jarak ke tujuan)
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">Ajak mahasiswa membaca output 'show ip route'. Tekankan arti angka di dalam tanda
+                    kurung kurawal siku [110/2] yang sering kali membingungkan pemula.</aside>
+            </section>
+
+            <!-- Slide 1.3 -->
+            <section>
+                <h3>Administrative Distance (AD) &amp; Metrik</h3>
+                <div class="layout-2col">
+                    <div class="card text-left text-small">
+                        <h4 style="color:#1565c0; font-size:.9em; margin-top:0;">Administrative Distance (AD)</h4>
+                        <p class="text-smaller">Tingkat kepercayaan (<strong>trustworthiness</strong>) dari sumber rute.
+                            Jika router
+                            menerima informasi tujuan yang sama dari protokol berbeda, <strong>nilai AD
+                                terkecil</strong> yang dipilih masuk ke routing table.</p>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Sumber Rute</th>
+                                    <th>Nilai AD</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Connected Interface</td>
+                                    <td><strong>0</strong> (Paling Dipercaya)</td>
+                                </tr>
+                                <tr>
+                                    <td>Static Route</td>
+                                    <td><strong>1</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>eBGP (External BGP)</td>
+                                    <td><strong>20</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>OSPF</td>
+                                    <td><strong>110</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>RIP</td>
+                                    <td><strong>120</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>iBGP (Internal BGP)</td>
+                                    <td><strong>200</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="card text-left text-smaller">
+                        <h4 style="color:#e65100; font-size:.9em; margin-top:0;">Metric (Metrik Rute)</h4>
+                        <p class="text-smaller">Nilai kuantitatif yang digunakan oleh protokol yang
+                            <strong>sama</strong> untuk memilih jalur terbaik jika terdapat beberapa jalur alternatif.
+                        </p>
+                        <div class="info-box" style="font-size:.8em;">
+                            <strong>Metrik per Protokol:</strong><br>
+                            &bull; <strong>RIP:</strong> Hop count (jumlah router perantara).<br>
+                            &bull; <strong>OSPF:</strong> Cost (berdasarkan bandwidth link).<br>
+                            &bull; <strong>BGP:</strong> BGP Path Attributes (AS-Path, Local Pref, MED).
+                        </div>
+                        <div class="info-box-warn" style="font-size:.8em; margin-top:8px;">
+                            <strong>Prinsip:</strong> AD menentukan protokol mana yang menang, sedangkan Metrik
+                            menentukan jalur mana yang menang di dalam satu protokol.
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">Tekankan: AD membandingkan antar protokol (Static vs OSPF vs RIP). Metrik
+                    membandingkan jalur di dalam satu protokol yang sama (OSPF jalur A vs OSPF jalur B).</aside>
+            </section>
+
+            <!-- Slide 1.4 -->
+            <section>
+                <h3>Prinsip Longest Prefix Match (LPM)</h3>
+                <div class="card text-left text-small">
+                    <p>Ketika router menerima paket IP, router akan mencocokkan IP tujuan paket dengan semua rute di
+                        Routing Table. Aturan pemilihannya: <strong>Rute dengan subnet mask paling panjang (paling
+                            spesifik) yang akan dipilih</strong>.</p>
+                    <div class="info-box-green">
+                        <strong>Studi Kasus:</strong> Paket datang dengan alamat IP tujuan:
+                        <code>192.168.1.150</code>.<br>
+                        Terdapat 3 rute yang cocok di Routing Table:
+                    </div>
+                    <table style="margin-top:10px;">
+                        <thead>
+                            <tr>
+                                <th>Rute di Routing Table</th>
+                                <th>Prefix Length</th>
+                                <th>Next Hop</th>
+                                <th>Keputusan Router</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>0.0.0.0/0</code> (Default Route)</td>
+                                <td>0 bit</td>
+                                <td>10.0.0.1</td>
+                                <td>Cocok (tetapi paling umum)</td>
+                            </tr>
+                            <tr>
+                                <td><code>192.168.0.0/16</code></td>
+                                <td>16 bit</td>
+                                <td>10.0.0.2</td>
+                                <td>Cocok (lebih spesifik)</td>
+                            </tr>
+                            <tr style="background:#e8f5e9; font-weight:bold;">
+                                <td><code>192.168.1.128/25</code></td>
+                                <td>25 bit</td>
+                                <td>10.0.0.3</td>
+                                <td><strong>DIPILIH (Longest Match / Paling Spesifik)</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-smaller" style="margin-top:8px; color:#555;">Karena <code>/25</code> memiliki bit
+                        paling panjang yang cocok dengan <code>192.168.1.150</code>, paket diteruskan ke
+                        <code>10.0.0.3</code>, mengabaikan rute <code>/16</code> dan <code>/0</code>.
+                    </p>
+                </div>
+                <aside class="notes">Longest Prefix Match adalah algoritma perangkat keras inti router. Ingatkan
+                    mahasiswa bahwa /32 adalah host route (paling spesifik), sedangkan /0 adalah default route (paling
+                    umum).</aside>
+            </section>
+
+            <!-- ━━━━━━━━━━━━━━ SECTION 2: ROUTING STATIS ━━━━━━━━━━━━━━ -->
+            <section class="section-slide" data-topic="Bagian 2: Routing Statis">
+                <div class="section-part-label">Bagian 2</div>
+                <h2>2. Routing Statis (Static Routing)</h2>
+                <p class="text-small" style="color: #64748b; margin-top: 10px;">Rute Manual via Sintaks ip route, Gateway of Last Resort, dan Floating Static Backup</p>
+                <aside class="notes">Jelaskan kapan rute statis unggul (jaringan stub/SOHO) serta cara membuat jalur cadangan.</aside>
+            </section>
+
+            <!-- Slide 2.1 -->
+            <section>
+                <h3>Karakteristik Routing Statis</h3>
+                <div class="layout-2col">
+                    <div class="card text-left text-smaller">
+                        <div class="sec-bar sec-bar-blue">Kelebihan Routing Statis</div>
+                        <div class="sec-body">
+                            <ul>
+                                <li><strong>Efisiensi Sumber Daya:</strong> Tidak membebani CPU dan RAM router karena
+                                    tidak ada proses kalkulasi algoritma.</li>
+                                <li><strong>Bebas Overhead Bandwidth:</strong> Tidak ada pertukaran paket update rute di
+                                    jaringan.</li>
+                                <li><strong>Keamanan Terjamin:</strong> Administrator memegang kendali penuh. Tidak ada
+                                    risiko pemalsuan rute (<strong>route spoofing</strong>).</li>
+                                <li><strong>Prediktabilitas Tinggi:</strong> Rute selalu pasti dan tidak berubah-ubah.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card text-left text-smaller">
+                        <div class="sec-bar sec-bar-orange">Kekurangan Routing Statis</div>
+                        <div class="sec-body">
+                            <ul>
+                                <li><strong>Konfigurasi Manual:</strong> Sangat melelahkan pada jaringan berskala
+                                    menengah hingga besar (<strong>N &times; (N-1)</strong> entri).</li>
+                                <li><strong>Tidak Adaptif (Tidak Ada Failover Otomatis):</strong> Jika kabel atau router
+                                    perantara putus, router tidak dapat mengalihkan rute secara otomatis.</li>
+                                <li><strong>Rentan Human Error:</strong> Kesalahan ketik satu digit IP atau netmask
+                                    menyebabkan paket terputus (<strong>blackhole</strong>).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="info-box" style="margin-top:10px; font-size: 0.4em">
+                    <strong>Use Case Terbaik:</strong> Jaringan kecil (SOHO), <strong>Stub Network</strong> (jaringan
+                    dengan hanya satu jalur keluar/masuk), rute cadangan (Floating Static), dan rute default menuju ISP.
+                </div>
+                <aside class="notes">Tekankan bahwa routing statis sangat baik untuk jaringan berskala kecil atau ujung
+                    (stub), namun menjadi mimpi buruk operasional jika diterapkan pada ISP atau enterprise besar.
+                </aside>
+            </section>
+
+            <!-- Slide 2.2 -->
+            <section>
+                <h3>Konfigurasi Routing Statis</h3>
+                <h4>(Cisco IOS)</h4>
+                <div class="card text-left text-small">
+                    <p>Perintah dasar konfigurasi Static Route pada Cisco IOS:</p>
+                    <div class="code-block">
+                        Router(config)# ip route &lt;network-tujuan&gt; &lt;subnet-mask&gt; {&lt;next-hop-ip&gt; |
+                        &lt;exit-interface&gt;} [distance]
+                    </div>
+                    <div class="layout-2col" style="margin-top:10px;">
+                        <div>
+                            <p style="font-weight:700; color:#1565c0; font-size:.85em; margin:0;">1. Menggunakan
+                                Next-Hop IP (Rekursif):</p>
+                            <div class="code-block">
+                                Router(config)# ip route 192.168.2.0 255.255.255.0 10.0.0.2
+                            </div>
+                            <p class="text-smaller">Router harus mencari interface keluar (*exit interface*) berdasarkan
+                                alamat IP 10.0.0.2 (proses *recursive lookup*).</p>
+                        </div>
+                        <div>
+                            <p style="font-weight:700; color:#1b5e20; font-size:.85em; margin:0;">2. Menggunakan Exit
+                                Interface (Directly Attached):</p>
+                            <div class="code-block">
+                                Router(config)# ip route 192.168.2.0 255.255.255.0 Serial0/0/0
+                            </div>
+                            <p class="text-smaller">Sangat cocok untuk link point-to-point (Serial).
+                                <strong>Hindari</strong> pada interface Ethernet karena router akan membroadcast request
+                                ARP untuk setiap host tujuan!
+                            </p>
+                        </div>
+                    </div>
+                    <div class="info-box-green" style="margin-top:8px; font-size: 0.6em">
+                        <strong>Best Practice (Fully Specified):</strong> Cantumkan Exit Interface <em>dan</em> Next-Hop
+                        IP sekaligus pada jaringan Ethernet: <br>
+                        <code>Router(config)# ip route 192.168.2.0 255.255.255.0 GigabitEthernet0/1 10.0.0.2</code>
+                    </div>
+                </div>
+                <aside class="notes">Jelaskan mengapa menggunakan exit interface di interface Ethernet berbahaya: router
+                    menganggap seluruh subnet terhubung langsung, sehingga mengirim ARP request untuk setiap paket
+                    (menguras memori ARP table).</aside>
+            </section>
+
+            <!-- Slide 2.3 -->
+            <section>
+                <h3>Default Route</h3>
+                <h4>(Gateway of Last Resort / Cisco IOS)</h4>
+                <div class="card text-left text-smaller">
+                    <p><strong>Default Route</strong> adalah jenis rute statis khusus yang mencakup <em>seluruh</em>
+                        alamat tujuan yang tidak tercantum secara spesifik di routing table.</p>
+                    <div class="code-block">
+                        Router(config)# ip route 0.0.0.0 0.0.0.0 &lt;next-hop-ip / exit-interface&gt;
+                    </div>
+                    <div class="layout-2col" style="margin-top:10px;">
+                        <div>
+                            <div class="info-box" style="margin:0;">
+                                <strong>Makna 0.0.0.0 0.0.0.0:</strong><br>
+                                &bull; IP <code>0.0.0.0</code> = Alamat jaringan apa pun.<br>
+                                &bull; Netmask <code>0.0.0.0</code> = Nilai prefix 0 bit (cocok dengan alamat IPv4 mana
+                                pun).
+                            </div>
+                        </div>
+                        <div>
+                            <div class="info-box-warn" style="margin:0;">
+                                <strong>Fungsi Utama:</strong><br>
+                                Menjadi <em>Gateway of Last Resort</em> pada router cabang/perusahaan untuk meneruskan
+                                lalu lintas internet publik menuju router ISP.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info-box-green" style="margin-top:10px;">
+                        <strong>Contoh Implementasi:</strong><br>
+                        Router ITERA mengarahkan semua lalu lintas di luar kampus ITERA ke Gateway Telkom / Indosat:<br>
+                        <code>Router-ITERA(config)# ip route 0.0.0.0 0.0.0.0 202.10.1.1</code>
+                    </div>
+                </div>
+                <aside class="notes">Analogi Default Route: Seperti tanda 'Keluar / All Other Destinations' di
+                    persimpangan jalan tol jika kota yang dituju tidak tertulis di plang penunjuk jalan.</aside>
+            </section>
+
+            <!-- Slide 2.4 -->
+            <section>
+                <h3>Floating Static Route</h3>
+                <h4>(Rute Cadangan)</h4>
+                <div class="card text-left text-smaller">
+                    <p><strong>Floating Static Route</strong> adalah rute statis yang dikonfigurasikan dengan nilai
+                        Administrative Distance (AD) yang sengaja dibuat <strong>lebih tinggi</strong> daripada rute
+                        utama, sehingga berfungsi sebagai jalur cadangan otomatis (*backup link*).</p>
+                    <div class="code-block">
+                        ! Jalur Utama (Kabel Fiber Optic 1 Gbps) - AD Default = 1
+                        Router(config)# ip route 192.168.10.0 255.255.255.0 10.1.1.2
+
+                        ! Jalur Cadangan (Wireless / 4G Modem) - AD Dibuat Menjadi 10
+                        Router(config)# ip route 192.168.10.0 255.255.255.0 10.2.2.2 10
+                    </div>
+                    <div class="layout-2col" style="margin-top:10px;">
+                        <div class="info-box-green" style="margin:0;">
+                            <strong>Kondisi Normal (Link Fiber Hidup):</strong><br>
+                            Router memilih jalur AD 1 (10.1.1.2). Jalur AD 10 tidak muncul di routing table
+                            ("mengambang/floating").
+                        </div>
+                        <div class="info-box-red" style="margin:0;">
+                            <strong>Kondisi Gangguan (Link Fiber Putus):</strong><br>
+                            Interface 10.1.1.2 down &rarr; Rute AD 1 dihapus dari tabel &rarr; Rute cadangan AD 10
+                            seketika aktif meneruskan paket!
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">Floating Static Route adalah trik cerdas yang sangat populer di industri untuk
+                    failover link internet tanpa perlu menyalakan protokol dynamic routing yang rumit.</aside>
+            </section>
+
+            <!-- ━━━━━━━━━━━━━━ SECTION 3: DYNAMIC ROUTING & RIP ━━━━━━━━━━━━━━ -->
+            <section class="section-slide" data-topic="Bagian 3: Dynamic Routing &amp; RIP">
+                <div class="section-part-label">Bagian 3</div>
+                <h2>3. Dynamic Routing &amp; RIP (Distance Vector)</h2>
+                <p class="text-small" style="color: #64748b; margin-top: 10px;">Otomasi Pembaruan Rute, Taksonomi IGP/EGP, Masalah Count-to-Infinity, &amp; Bellman-Ford</p>
+                <aside class="notes">Tunjukkan kelebihan routing dinamis dan keterbatasan metrik hop count pada protokol RIP.</aside>
+            </section>
+
+            <!-- Slide 3.1 -->
+            <section>
+                <h3>Taksonomi Protokol</h3>
+                <h4>Dynamic Routing</h4>
+                <div class="card text-left text-smaller" style="padding: 12px 16px;">
+                    <p style="margin: 0 0 6px 0;">Dynamic Routing Protocol memungkinkan router untuk <strong>saling
+                            bertukar informasi rute secara otomatis</strong> dan memperbarui routing table ketika
+                        topologi berubah.</p>
+                    <div class="info-box" style="margin: 0 0 8px 0; font-size: 0.75em; padding: 5px 10px;">
+                        <strong>Konsep Kunci:</strong> <strong>Autonomous System (AS)</strong> adalah domain jaringan di
+                        bawah satu kendali administrasi tunggal (misal: jaringan kampus ITERA, Google, atau Telkom).
+                    </div>
+                    <div class="layout-2col" style="margin-top:6px; align-items: stretch;">
+                        <div style="display: flex; flex-direction: column;">
+                            <div class="sec-bar sec-bar-blue" style="padding: 4px 10px; font-size: 0.85em;">Interior
+                                Gateway Protocol (IGP)</div>
+                            <div class="sec-body" style="flex: 1; padding: 8px 12px; font-size: 0.88em;">
+                                <p style="margin: 0 0 6px 0;">Routing <strong>di dalam satu Autonomous System
+                                        (AS)</strong> / satu organisasi.</p>
+                                <ul style="margin: 0; padding-left: 18px;">
+                                    <li><strong>Distance Vector:</strong> RIPv1, RIPv2, EIGRP. Mengetahui arah
+                                        (<strong>vector</strong>) dan jarak (<strong>distance</strong>).</li>
+                                    <li><strong>Link State:</strong> OSPF, IS-IS. Mengetahui peta topologi graf utuh
+                                        seluruh jaringan.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div style="display: flex; flex-direction: column;">
+                            <div class="sec-bar sec-bar-orange" style="padding: 4px 10px; font-size: 0.85em;">Exterior
+                                Gateway Protocol (EGP)</div>
+                            <div class="sec-body" style="flex: 1; padding: 8px 12px; font-size: 0.88em;">
+                                <p style="margin: 0 0 6px 0;">Routing <strong>antar Autonomous System (AS) yang
+                                        berbeda</strong> di internet publik.</p>
+                                <ul style="margin: 0; padding-left: 18px;">
+                                    <li><strong>Path Vector:</strong> BGP (Border Gateway Protocol v4).</li>
+                                    <li>Mempertimbangkan atribut jalur (<em>AS-Path</em>) dan kebijakan bisnis
+                                        (<em>routing policies</em>).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">Ingatkan mahasiswa: AS adalah wilayah kedaulatan satu institusi. IGP adalah lalu
+                    lintas internal di dalam satu kampus/perusahaan. EGP (BGP) adalah jaringan jalan raya nasional yang
+                    menghubungkan antar kampus/kota di seluruh dunia.</aside>
+            </section>
+
+            <!-- Slide 3.2 -->
+            <section>
+                <h3>RIP (Routing Information Protocol)</h3>
+                <div class="layout-text-img">
+                    <div class="card text-left text-smaller">
+                        <p><strong>RIP</strong> adalah salah satu protokol routing dinamis tertua (didefinisikan dalam
+                            RFC 1058).</p>
+                        <div class="info-box">
+                            <strong>Karakteristik Kunci RIP:</strong><br>
+                            <ul>
+                                <li> <strong>Tipe:</strong> IGP Distance Vector (Algoritma Bellman-Ford).<br></li>
+                                <li> <strong>Metrik:</strong> Hop Count (jumlah router yang dilewati).<br></li>
+                                <li> <strong>Batas Hop:</strong> Maksimal <strong>15 Hop</strong>. Hop ke-16 dianggap
+                                    <em>Unreachable</em>.<br>
+                                </li>
+                                <li> <strong>Mekanisme Update:</strong> Mengirim seluruh isi routing table ke tetangga
+                                    secara periodik setiap 30 detik via UDP Port 520.<br></li>
+                                <li> <strong>Administrative Distance:</strong> 120.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div>
+                        <img src="images/week9/rip_topology.png?v=2" alt="Diagram Mekanisme & Karakteristik RIP"
+                            class="slide-img">
+                        <div class="img-caption">Mekanisme Kerja RIP: Pemilihan Jalur Berbasis Hop Count &amp; Kelemahan
+                            Bandwidth Blindness</div>
+                    </div>
+                </div>
+                <aside class="notes">Soroti kelemahan utama RIP: RIP buta terhadap bandwidth. 1 hop link lambat 64 kbps
+                    akan dipilih mengalahkan 2 hop link cepat 1 Gbps karena hop count-nya lebih sedikit!</aside>
+            </section>
+
+            <!-- Slide 3.3 -->
+            <section>
+                <h3>Perbandingan: RIPv1 vs RIPv2</h3>
+                <div class="card text-left text-small">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fitur</th>
+                                <th>RIPv1</th>
+                                <th>RIPv2</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Tipe Pengalamatan</strong></td>
+                                <td>Classful (Hanya Class A, B, C baku)</td>
+                                <td><strong>Classless</strong> (Mendukung VLSM &amp; CIDR)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Subnet Mask di Update</strong></td>
+                                <td>Tidak disertakan</td>
+                                <td><strong>Disertakan</strong> dalam paket update</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Metode Transmisi Update</strong></td>
+                                <td>Broadcast ke <code>255.255.255.255</code> (Semua host terganggu)</td>
+                                <td><strong>Multicast</strong> ke alamat khusus <code>224.0.0.9</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Autentikasi Keamanan</strong></td>
+                                <td>Tidak ada</td>
+                                <td>Mendukung <strong>Plain-text</strong> &amp; <strong>MD5 Hash</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ringkasan Rute</strong></td>
+                                <td>Otomatis dipaksa (Auto-summary)</td>
+                                <td><strong>Bisa dinonaktifkan</strong> (<code>no auto-summary</code>)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="code-block" style="margin-top:10px;">
+                        ! Konfigurasi RIPv2 pada Cisco Router:
+                        Router(config)# router rip
+                        Router(config-router)# version 2
+                        Router(config-router)# no auto-summary
+                        Router(config-router)# network 192.168.1.0
+                        Router(config-router)# network 10.0.0.0
+                    </div>
+                </div>
+                <aside class="notes">Jelaskan mengapa 'no auto-summary' wajib diketik saat mengaktifkan RIPv2 di Cisco:
+                    agar router tidak otomatis meringkas subnet ke batas kelas aslinya.</aside>
+            </section>
+
+            <!-- Slide 3.4 -->
+            <section>
+                <h3>Count-to-Infinity &amp;</h3>
+                <h3>Pencegah Loop RIP</h3>
+                <div class="card text-left text-smaller">
+                    <p>Pada Distance Vector, jika sebuah link mati, router tetangga mungkin tetap saling mengabarkan
+                        rute palsu secara berulang sehingga metrik bertambah terus menuju tak terhingga
+                        (<strong>Count-to-Infinity</strong>).</p>
+                    <div class="layout-3col" style="margin-top:10px;">
+                        <div class="info-box" style="margin:0;">
+                            <strong style="color:#1565c0;">1. Split Horizon</strong><br>
+                            Aturan: Router tidak boleh mengumumkan kembali informasi rute ke interface yang menjadi
+                            sumber informasi rute tersebut.
+                        </div>
+                        <div class="info-box-warn" style="margin:0;">
+                            <strong style="color:#e65100;">2. Poison Reverse</strong><br>
+                            Ketika rute putus, router sengaja mengiklankan rute tersebut dengan metrik <strong>16
+                                (Infinity)</strong> untuk segera membunuh rute mati.
+                        </div>
+                        <div class="info-box-green" style="margin:0;">
+                            <strong style="color:#1b5e20;">3. Holddown Timer</strong><br>
+                            Router menolak update rute baru untuk durasi tertentu (180 detik) setelah rute mati, guna
+                            memberi waktu konvergensi jaringan.
+                        </div>
+                    </div>
+                    <div class="info-box-red" style="margin-top:10px;">
+                        <strong>Kesimpulan Limitasi RIP:</strong> Karena konvergensinya lambat dan batas 15 hop, RIP
+                        saat ini hanya digunakan pada jaringan laboratorium kecil dan telah digantikan oleh OSPF di
+                        dunia industri.
+                    </div>
+                </div>
+                <aside class="notes">Mekanisme Split Horizon dan Poison Reverse adalah materi ujian klasik jaringan
+                    komputer. Pastikan mahasiswa paham konsep 'jangan ceritakan kembali gosip ke orang yang memberi tahu
+                    gosip tersebut'.</aside>
+            </section>
+
+            <!-- Slide 3.5 -->
+            <section>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <div>
+                        <h3 style="margin: 0; font-size: 1.05em;">Simulasi Interaktif: Distance Vector &amp;
+                            Bellman-Ford</h3>
+                        <div style="font-size: 0.48em; color: #666; margin-top: 2px;">
+                            Formula: <code>d_x(y) = min_v { c(x,v) + d_v(y) }</code> &bull; Simulator grid 3&times;3
+                            &bull; Visualisasi <em>Count-to-Infinity</em>
+                        </div>
+                    </div>
+                    <a href="visualisasi/dist/distance-vector.html" target="_blank"
+                        style="background: #e65100; color: #fff; padding: 5px 12px; border-radius: 6px; font-size: 0.52em; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
+                        <i class="bi bi-box-arrow-up-right"></i> Buka Layar Penuh
+                    </a>
+                </div>
+                <div class="card"
+                    style="padding: 2px; margin-bottom: 0; background: #fff; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <iframe src="visualisasi/dist/distance-vector.html"
+                        style="width: 100%; height: 480px; border: none; border-radius: 6px;" allow="fullscreen">
+                    </iframe>
+                </div>
+                <aside class="notes">Ajak mahasiswa mencoba simulator interaktif Distance Vector: perhatikan persamaan
+                    Bellman-Ford, kalkulator dinamis, pertukaran tabel jarak grid 3x3 per ronde (t=0,1,2), serta
+                    fenomena Count-to-Infinity vs Poisoned Reverse.</aside>
+            </section>
+
+            <!-- ━━━━━━━━━━━━━━ SECTION 4: OSPF ━━━━━━━━━━━━━━ -->
+            <section class="section-slide" data-topic="Bagian 4: OSPF Link-State">
+                <div class="section-part-label">Bagian 4</div>
+                <h2>4. OSPF (Open Shortest Path First)</h2>
+                <p class="text-small" style="color: #64748b; margin-top: 10px;">Protokol Link-State Berkecepatan Tinggi: LSDB, Metrik Cost, Multi-Area, dan DR/BDR</p>
+                <aside class="notes">Jelaskan mengapa OSPF jauh lebih cepat konvergen dan skalabel dibanding RIP di jaringan kampus/enterprise.</aside>
+            </section>
+
+            <!-- Slide 4.1 -->
+            <section>
+                <h3>Konsep Dasar OSPF (Link-State)</h3>
+                <div class="layout-text-img">
+                    <div class="card text-left text-smaller" style="padding: 12px 16px;">
+                        <p style="margin: 0 0 6px 0; font-size: 0.88em;"><strong>OSPF</strong> adalah protokol IGP
+                            Link-State standar terbuka (RFC 2328). Hadir menjawab kelemahan Distance Vector: router
+                            tidak lagi mengandalkan kabar tetangga, melainkan <strong>memetakan graf topologi utuh
+                                secara mandiri</strong>.</p>
+                        <div class="info-box" style="font-size: 0.76em; padding: 6px 10px; margin-bottom: 6px;">
+                            <strong>Prinsip Kerja Link-State:</strong><br>
+                            &bull; Kumpulkan status interface &rarr; Sebar via <strong>LSA (Link-State
+                                Advertisement)</strong>.<br>
+                            &bull; Bangun basis data topologi lengkap: <strong>LSDB (Link-State Database)</strong>.<br>
+                            &bull; Eksekusi <strong>Algoritma Dijkstra (SPF)</strong> membentuk pohon rute terpendek
+                            (<strong>Shortest Path Tree</strong>).
+                        </div>
+                        <p class="text-smaller" style="margin: 0; font-size: 0.78em; color: #444;">
+                            <strong>Administrative Distance:</strong> 110 &bull; <strong>Transport:</strong> IP Protocol
+                            89 (Multicast <code>224.0.0.5</code> &amp; <code>224.0.0.6</code>)
+                        </p>
+                    </div>
+                    <div>
+                        <img src="images/week9/ospf_topology.png?v=2"
+                            alt="Diagram Mekanisme & Konsep Dasar OSPF Link-State" class="slide-img">
+                        <div class="img-caption">Mekanisme Link-State OSPF: LSA Flooding, Sinkronisasi LSDB, dan
+                            Kalkulasi Dijkstra (SPF)</div>
+                    </div>
+                </div>
+                <aside class="notes">Tegaskan perbedaan filosofis: Pada Distance Vector, router 'mendengar kabar dari
+                    tetangga'. Pada Link State, router 'melihat seluruh peta topologi kota sendiri' lalu menghitung
+                    rutenya.</aside>
+            </section>
+
+            <!-- Slide 4.2 -->
+            <section>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <div>
+                        <h3 style="margin: 0; font-size: 1.05em;">Simulasi Interaktif: Algoritma Dijkstra (Link-State)
+                        </h3>
+                        <div style="font-size: 0.48em; color: #666; margin-top: 2px;">
+                            Relaksasi <code>D(v) = min(D(v), D(u) + c(u,v))</code> &bull; Stepper graf interaktif &bull;
+                            Pohon rute &amp; Forwarding Table
+                        </div>
+                    </div>
+                    <a href="visualisasi/dist/dijkstra.html" target="_blank"
+                        style="background: #1565c0; color: #fff; padding: 5px 12px; border-radius: 6px; font-size: 0.52em; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
+                        <i class="bi bi-box-arrow-up-right"></i> Buka Layar Penuh
+                    </a>
+                </div>
+                <div class="card"
+                    style="padding: 2px; margin-bottom: 0; background: #fff; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <iframe src="visualisasi/dist/dijkstra.html"
+                        style="width: 100%; height: 480px; border: none; border-radius: 6px;" allow="fullscreen">
+                    </iframe>
+                </div>
+                <aside class="notes">Eksplorasi simulator Dijkstra: mahasiswa dapat mencoba rute sendiri, melihat
+                    visualisasi air merambat, simulasi langkah demi langkah tabel relaksasi, hingga pembentukan Shortest
+                    Path Tree dan Forwarding Table.</aside>
+            </section>
+
+            <!-- Slide 4.3 -->
+            <section>
+                <h3>Metrik OSPF: Perhitungan Cost</h3>
+                <div class="card text-left text-smaller">
+                    <p>OSPF tidak menggunakan hop count. Metrik OSPF disebut <strong>Cost</strong>, yang berbanding
+                        terbalik dengan bandwidth interface:</p>
+                    <div class="code-block" style="text-align:center; font-size:.75em; padding:12px;">
+                        Cost = Reference Bandwidth / Interface Bandwidth (bps)
+                        Default Reference Bandwidth = 100 Mbps (10^8 bps)
+                    </div>
+                    <table style="margin-top:10px;">
+                        <thead>
+                            <tr>
+                                <th>Tipe Interface</th>
+                                <th>Bandwidth</th>
+                                <th>Formula Cost (Default)</th>
+                                <th>Nilai Cost</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Serial Cable (T1)</td>
+                                <td>1.544 Mbps</td>
+                                <td>$100.000.000 / 1.544.000$</td>
+                                <td><strong>64</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Ethernet</td>
+                                <td>10 Mbps</td>
+                                <td>$100.000.000 / 10.000.000$</td>
+                                <td><strong>10</strong></td>
+                            </tr>
+                            <tr>
+                                <td>FastEthernet</td>
+                                <td>100 Mbps</td>
+                                <td>$100.000.000 / 100.000.000$</td>
+                                <td><strong>1</strong></td>
+                            </tr>
+                            <tr style="background:#fff3e0;">
+                                <td>GigabitEthernet</td>
+                                <td>1 Gbps (1000 Mbps)</td>
+                                <td>$100.000.000 / 1.000.000.000$</td>
+                                <td><strong>1</strong> (Membulatkan ke 1)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="info-box-warn" style="margin-top:8px;">
+                        <strong>Catatan Desain Modern:</strong> Karena FastEthernet (100M) dan Gigabit (1G) menghasilkan
+                        Cost sama (1), pada jaringan modern kita wajib menaikkan Reference Bandwidth: <br>
+                        <code>Router(config-router)# auto-cost reference-bandwidth 10000</code> (menjadi 10 Gbps).
+                    </div>
+                </div>
+                <aside class="notes">Bahas jebakan OSPF default: Gigabit dan FastEthernet memiliki cost yang sama yaitu
+                    1 jika reference bandwidth tidak diubah. Tunjukkan perintah auto-cost reference-bandwidth.</aside>
+            </section>
+
+            <!-- Slide 4.4 -->
+            <section>
+                <h3>Hierarki Multi-Area &amp;</h3>
+                <h3>Peran Router OSPF</h3>
+                <div class="layout-2col">
+                    <div class="card text-left text-smaller">
+                        <div class="sec-bar sec-bar-blue">Konsep Pembagian Area</div>
+                        <div class="sec-body">
+                            <p>Membagi jaringan menjadi beberapa area bertujuan untuk <strong>membatasi banjir
+                                    LSA</strong> dan memperkecil ukuran LSDB pada router lokal.</p>
+                            <ul>
+                                <li><strong>Area 0 (Backbone Area):</strong> Area pusat inti. Seluruh area non-backbone
+                                    wajib terhubung langsung ke Area 0.</li>
+                                <li><strong>Regular Area (Area 1, 2, dst):</strong> Mengelompokkan subnet
+                                    departemen/gedung.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card text-left text-smaller">
+                        <div class="sec-bar sec-bar-green">Tipe Peran Router OSPF</div>
+                        <div class="sec-body">
+                            <ul>
+                                <li><strong>Internal Router:</strong> Semua interfacenya berada di dalam area yang sama.
+                                </li>
+                                <li><strong>ABR (Area Border Router):</strong> Router yang memiliki interface di Area 0
+                                    dan interface lain di area non-backbone.</li>
+                                <li><strong>ASBR (Autonomous System Boundary Router):</strong> Router yang menghubungkan
+                                    jaringan OSPF ke dunia luar (Static Route, BGP, atau RIP).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="code-block" style="margin-top:10px; font-size: 12px;">
+                    ! Contoh Konfigurasi OSPF Area 0:
+                    Router(config)# router ospf 1
+                    Router(config-router)# router-id 1.1.1.1
+                    Router(config-router)# network 192.168.1.0 0.0.0.255 area 0
+                    Router(config-router)# network 10.0.0.0 0.0.0.3 area 0
+                </div>
+                <aside class="notes">Perhatikan wildcard mask pada perintah OSPF: kebalikan dari subnet mask (misal /24
+                    subnet mask 255.255.255.0 menjadi wildcard 0.0.0.255).</aside>
+            </section>
+
+            <!-- Slide 4.5 -->
+            <section>
+                <h3>Paket OSPF, Adjacency &amp; DR/BDR</h3>
+                <div class="card text-left text-small">
+                    <div class="layout-2col">
+                        <div>
+                            <p style="font-weight:700; color:#1565c0; font-size:.85em; margin:0;">5 Tipe Paket OSPF:</p>
+                            <ul class="text-smaller">
+                                <li><strong>1. Hello:</strong> Menemukan dan menjaga tetangga (*keepalive* 10s).</li>
+                                <li><strong>2. DBD (Database Description):</strong> Ringkasan isi LSDB.</li>
+                                <li><strong>3. LSR (Link State Request):</strong> Meminta data LSA spesifik.</li>
+                                <li><strong>4. LSU (Link State Update):</strong> Mengirim data LSA lengkap.</li>
+                                <li><strong>5. LSAck:</strong> Konfirmasi penerimaan paket LSU.</li>
+                            </ul>
+                            <div class="info-box-green" style="font-size:.75em;">
+                                <strong>Tahapan Adjacency:</strong><br>
+                                <code>Down &rarr; Init &rarr; 2-Way &rarr; ExStart &rarr; Exchange &rarr; Loading &rarr; Full</code>
+                            </div>
+                        </div>
+                        <div>
+                            <p style="font-weight:700; color:#e65100; font-size:.85em; margin:0;">Peran DR &amp; BDR
+                                (Multi-Access Ethernet):</p>
+                            <p class="text-smaller">Jika 5 router terhubung pada satu switch, akan ada <strong>5 x
+                                    4 / 2 =
+                                    10</strong> koneksi bertetangga yang memicu ledakan LSA flooding. Solusinya:</p>
+                            <div class="info-box-warn" style="font-size:.75em;">
+                                &bull; <strong>DR (Designated Router):</strong> Router pusat pengumpul dan penyebar
+                                LSA.<br>
+                                &bull; <strong>BDR (Backup DR):</strong> Router cadangan jika DR gagal.<br>
+                                &bull; <strong>DROther:</strong> Router biasa, hanya berteman penuh (*Full Adjacency*)
+                                dengan DR dan BDR melalui multicast <code>224.0.0.6</code>.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">Status '2-Way' adalah normal antar sesama DROther. Status 'Full' hanya terjadi
+                    antara DROther dengan DR dan BDR.</aside>
+            </section>
+
+            <!-- ━━━━━━━━━━━━━━ SECTION 5: BGP ━━━━━━━━━━━━━━ -->
+            <section class="section-slide" data-topic="Bagian 5: BGP Inter-AS">
+                <div class="section-part-label">Bagian 5</div>
+                <h2>5. BGP (Border Gateway Protocol)</h2>
+                <p class="text-small" style="color: #64748b; margin-top: 10px;">Perutean Internet Global Inter-AS (eBGP vs iBGP), Path Attributes, &amp; Kebijakan Policy</p>
+                <aside class="notes">Tekankan bahwa BGP merutekan trafik antar-ISP berdasarkan kebijakan bisnis dan Path Attributes.</aside>
+            </section>
+
+            <!-- Slide 5.1 -->
+            <section>
+                <h3 style="font-size: 1.12em; white-space: nowrap; margin-bottom: 10px;">Pengantar BGP: Protokol
+                    Penggerak Internet</h3>
+                <div class="layout-text-img">
+                    <div class="card text-left text-smaller" style="padding: 10px 14px;">
+                        <p style="margin: 0 0 5px 0; font-size: 0.82em;"><strong>BGP</strong> adalah protokol
+                            <strong>Exterior Gateway Protocol (EGP)</strong> standar internet dunia. Jika OSPF bekerja
+                            di dalam kampus (Intra-AS), BGP menghubungkan kampus ke ratusan ribu jaringan internet
+                            global (Inter-AS).
+                        </p>
+                        <div class="info-box" style="font-size: 0.72em; padding: 4px 8px; margin-bottom: 5px;">
+                            <strong>Konsep Autonomous System (AS):</strong><br>
+                            Kumpulan jaringan di bawah satu kendali organisasi dengan nomor identitas global unik:
+                            <strong>ASN (Autonomous System Number)</strong> (misal: ITERA, Google, Telkom).
+                        </div>
+                        <div class="info-box-warn" style="font-size: 0.72em; padding: 4px 8px; margin: 0;">
+                            <strong>Karakteristik Kunci BGP:</strong><br>
+                            &bull; <strong>Tipe:</strong> Path-Vector (atribut AS-Path &amp; kebijakan bisnis).<br>
+                            &bull; <strong>Transport:</strong> TCP Port 179 &bull; <strong>Skala:</strong> &gt;950.000
+                            rute internet global!
+                        </div>
+                    </div>
+                    <div>
+                        <img src="images/week9/bgp_topology.png?v=2"
+                            alt="Diagram Arsitektur &amp; Mekanisme BGP Inter-AS" class="slide-img"
+                            style="max-height: 40vh;">
+                        <div class="img-caption" style="font-size: 0.58em; margin-top: 4px;">Topologi BGP Inter-AS: Sesi
+                            eBGP/iBGP, Pelacakan AS-Path &amp; Kebijakan Bisnis</div>
+                    </div>
+                </div>
+                <aside class="notes">Jelaskan bahwa BGP tidak mencari jalur tercepat dalam arti milidetik, melainkan
+                    jalur yang paling sesuai dengan kebijakan bisnis dan perjanjian kontrak antar penyedia internet.
+                </aside>
+            </section>
+
+            <!-- Slide 5.2 -->
+            <section>
+                <h3>Dua Mode Operasi: eBGP vs iBGP</h3>
+                <div class="layout-2col">
+                    <div class="card text-left text-smaller">
+                        <div class="sec-bar sec-bar-blue">eBGP (External BGP)</div>
+                        <div class="sec-body">
+                            <p>Sesi BGP yang dibangun antar router yang berada di <strong>Autonomous System yang
+                                    berbeda</strong>.</p>
+                            <ul>
+                                <li>Contoh: Koneksi antara Router Edge Telkom (AS 7713) dengan Router Edge Google (AS
+                                    15169).</li>
+                                <li>Secara default mengasumsikan router terhubung langsung secara fisik (IP TTL = 1).
+                                </li>
+                                <li>Mengubah nilai attribute <em>Next-Hop</em> ke IP dirinya sendiri saat mengumumkan
+                                    rute ke AS luar.</li>
+                                <li><strong>Administrative Distance:</strong> 20.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card text-left text-smaller">
+                        <div class="sec-bar sec-bar-orange">iBGP (Internal BGP)</div>
+                        <div class="sec-body">
+                            <p>Sesi BGP yang dibangun antar router yang berada di <strong>dalam Autonomous System yang
+                                    sama</strong>.</p>
+                            <ul>
+                                <li>Berfungsi menyinkronkan rute eksternal yang didapat dari luar ke seluruh router
+                                    border internal.</li>
+                                <li>Tidak memerlukan koneksi fisik langsung (bisa melewati beberapa hop router IGP).
+                                </li>
+                                <li>Membutuhkan topologi <strong>Full-Mesh</strong> atau menggunakan <strong>Route
+                                        Reflector</strong> untuk mencegah
+                                    loop internal.</li>
+                                <li><strong>Administrative Distance:</strong> 200.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">Bandingkan AD eBGP (20 - sangat dipercaya karena dari luar langsung) dengan iBGP
+                    (200 - kurang dipercaya dibanding OSPF 110).</aside>
+            </section>
+
+            <!-- Slide 5.3 -->
+            <section>
+                <h3>BGP Path Attributes &amp; Kebijakan Routing (Policy)</h3>
+                <div class="card text-left text-smaller">
+                    <p>BGP tidak menggunakan rumus metrik tunggal seperti RIP atau OSPF. Keputusan rute BGP ditentukan
+                        oleh urutan evaluasi <strong>Path Attributes</strong>:</p>
+                    <div class="layout-2col" style="margin-top:10px;">
+                        <div>
+                            <div class="info-box" style="margin:0; font-size:18px;">
+                                <strong style="color:#1565c0;">1. AS-PATH (Mencegah Loop &amp; Menghitung
+                                    Jarak)</strong><br>
+                                Daftar nomor ASN yang telah dilalui paket. <br>
+                                Contoh: <code>AS-PATH: 15169 7713 23700</code>.<br>
+                                &bull; Jalur dengan AS-PATH lebih pendek lebih diprioritaskan.<br>
+                                &bull; <strong>Pencegah Loop:</strong> Jika router melihat ASN miliknya sendiri ada di
+                                daftar AS-PATH yang diterima, rute seketika <strong>dibuang</strong>!
+                            </div>
+                        </div>
+                        <div>
+                            <div class="info-box-warn" style="margin:0; font-size:18px;">
+                                <strong style="color:#e65100;">2. LOCAL_PREF (Kebijakan Keluar AS)</strong><br>
+                                Nilai lokal di dalam AS untuk menentukan jalur keluar mana yang paling disukai (skala
+                                nilai lebih tinggi = lebih disukai). Digunakan untuk memilih ISP utama vs ISP backup.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="layout-2col" style="margin-top:10px; font-size:18px;">
+                        <div>
+                            <div class="info-box-green" style="margin:0; font-size:18px;">
+                                <strong style="color:#1b5e20;">3. NEXT-HOP</strong><br>
+                                Menentukan alamat IP gateway router perantara menuju AS tetangga berikutnya.
+                            </div>
+                        </div>
+                        <div>
+                            <div class="info-box-red" style="margin:0;font-size:18px;">
+                                <strong style="color:#b71c1c;">4. MED (Multi-Exit Discriminator)</strong><br>
+                                Saran yang diberikan ke AS tetangga mengenai titik masuk mana yang paling diharapkan ke
+                                dalam AS kita (nilai lebih kecil = lebih disukai).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">AS-PATH loop prevention adalah mekanisme tercerdas BGP: router AS 100 menolak rute
+                    yang mengandung nomor '100' di AS-PATH-nya karena rute tersebut pasti memutar balik.</aside>
+            </section>
+
+            <!-- ━━━━━━━━━━━━━━ SECTION 6: KOMPARASI MENYELURUH ━━━━━━━━━━━━━━ -->
+            <section class="section-slide" data-topic="Bagian 6: Komparasi Protokol Routing">
+                <div class="section-part-label">Bagian 6</div>
+                <h2>6. Komparasi Menyeluruh Protokol Routing</h2>
+                <p class="text-small" style="color: #64748b; margin-top: 10px;">Matriks Evaluasi Static vs RIP vs OSPF vs BGP, Trade-off Performa, &amp; Panduan Pemilihan</p>
+                <aside class="notes">Bantu mahasiswa merangkum kapan memilih masing-masing protokol berdasarkan skala topologi.</aside>
+            </section>
+
+            <!-- Slide 6.1 -->
+            <section>
+                <h3>Tabel Komparasi Menyeluruh</h3>
+                <div class="card text-left text-small">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Routing Statis</th>
+                                <th>RIPv2</th>
+                                <th>OSPF</th>
+                                <th>BGPv4</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Tipe Protokol</strong></td>
+                                <td>Manual</td>
+                                <td>IGP (Distance Vector)</td>
+                                <td>IGP (Link-State)</td>
+                                <td>EGP (Path-Vector)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Algoritma</strong></td>
+                                <td>Manusia (Manual)</td>
+                                <td>Bellman-Ford</td>
+                                <td>Dijkstra (SPF)</td>
+                                <td>Policy-based Best Path</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Metrik</strong></td>
+                                <td>Tidak ada</td>
+                                <td>Hop Count (Maks 15)</td>
+                                <td>Cost (Bandwidth link)</td>
+                                <td>BGP Attributes (AS-Path, dsb)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Admin Distance (AD)</strong></td>
+                                <td><strong>1</strong></td>
+                                <td><strong>120</strong></td>
+                                <td><strong>110</strong></td>
+                                <td><strong>20</strong> (eBGP) / <strong>200</strong> (iBGP)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Protokol Transport</strong></td>
+                                <td>Langsung di Kernel</td>
+                                <td>UDP Port 520</td>
+                                <td>IP Protocol 89</td>
+                                <td>TCP Port 179</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Waktu Konvergensi</strong></td>
+                                <td>Manual (Tidak adaptif)</td>
+                                <td>Lambat (30–180 detik)</td>
+                                <td><strong>Sangat Cepat</strong> (&lt; 2 detik)</td>
+                                <td>Moderat (Puluhan detik)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Beban CPU &amp; RAM</strong></td>
+                                <td>Sangat Rendah</td>
+                                <td>Rendah</td>
+                                <td>Tinggi (Kalkulasi graf)</td>
+                                <td>Sangat Tinggi (Jutaan tabel)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Penggunaan Ideal</strong></td>
+                                <td>SOHO, Stub, Default Route</td>
+                                <td>Lab praktikum kecil</td>
+                                <td>Kampus, Enterprise, Data Center</td>
+                                <td>Antar ISP, Internet Backbone</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <aside class="notes">Tabel ini adalah ringkasan super lengkap yang sering keluar di ujian sertifikasi
+                    jaringan (CCNA/MTCNA) maupun ujian semester.</aside>
+            </section>
+
+            <!-- Slide 6.2 -->
+            <section>
+                <h3>Panduan Memilih Solusi </h3>
+                <h3>Routing yang Tepat</h3>
+                <div class="layout-3col">
+                    <div class="card text-left text-smaller">
+                        <div class="sec-bar sec-bar-blue">Gunakan Routing Statis</div>
+                        <div class="sec-body">
+                            <ul>
+                                <li>Jaringan dengan jumlah router &le; 3 buah.</li>
+                                <li>Koneksi cabang ke kantor pusat (<strong>hub-and-spoke stub</strong>).</li>
+                                <li>Membuat <em>default route</em> keluar ke modem/ISP.</li>
+                                <li>Kebutuhan rute cadangan sederhana (<strong>floating static</strong>).</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card text-left text-smaller">
+                        <div class="sec-bar sec-bar-green">Gunakan OSPF</div>
+                        <div class="sec-body">
+                            <ul>
+                                <li>Jaringan perusahaan, kampus, atau ISP lokal.</li>
+                                <li>Topologi memiliki banyak jalur redundansi *mesh*.</li>
+                                <li>Perangkat multi-vendor (Cisco, MikroTik, Juniper).</li>
+                                <li>Butuh konvergensi cepat tanpa batas 15 hop.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card text-left text-smaller">
+                        <div class="sec-bar sec-bar-orange">Gunakan BGP</div>
+                        <div class="sec-body">
+                            <ul>
+                                <li>Memiliki nomor ASN resmi dan blok IP Public mandiri.</li>
+                                <li>Perusahaan terhubung ke 2 ISP berbeda (<strong>multi-homing</strong>).</li>
+                                <li>Penyedia layanan internet (ISP/Telco).</li>
+                                <li>Pertukaran rute di Internet Exchange Point (OpenIXP/IIX).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">Bimbing mahasiswa mengambil keputusan arsitektural: jangan gunakan BGP untuk
+                    jaringan internal kantor kecil, dan jangan gunakan RIP untuk jaringan kampus ITERA.</aside>
+            </section>
+
+            <!-- ━━━━━━━━━━━━━━ SECTION 7: PRAKTIKUM & TUGAS ━━━━━━━━━━━━━━ -->
+            <section class="section-slide" data-topic="Bagian 7: Tugas Mandiri &amp; Simulasi">
+                <div class="section-part-label">Bagian 7</div>
+                <h2>7. Tugas Mandiri &amp; Simulasi Praktikum</h2>
+                <p class="text-small" style="color: #64748b; margin-top: 10px;">Studi Kasus Perancangan &amp; Konfigurasi Jaringan Multi-Router pada Cisco Packet Tracer</p>
+                <aside class="notes">Berikan pengarahan langkah kerja tugas simulasi routing multi-router agar berjalan mulus.</aside>
+            </section>
+
+            <!-- Slide 7.1 -->
+            <section>
+                <div class="tugas-box" style="font-size: .9em">
+                    <h3>📝 Tugas Mandiri: Simulasi Cisco Packet Tracer</h3>
+                    <p style="font-size:.6em; color:#e8f5e9; margin-bottom:12px;">Rancang dan simulasikan arsitektur
+                        jaringan multi-router pada software <strong>Cisco Packet Tracer</strong> dengan spesifikasi
+                        berikut:</p>
+
+                    <div class="tugas-soal" style="font-size: .8em">
+                        <p><span class="num">1. Topologi Perangkat:</span> Minimal terdiri dari <strong>2 buah
+                                Router</strong>, <strong>2 buah Switch</strong>, <strong>1 buah Access Point
+                                (Wireless)</strong>, <strong>1 buah Server</strong> (difungsikan sebagai DHCP Server),
+                            serta minimal 4 client campuran (PC Kabel, Laptop Wireless, Smartphone).</p>
+                    </div>
+
+                    <div class="tugas-soal" style="font-size: .8em">
+                        <p><span class="num">2. Skema Subnetting &amp; DHCP:</span> Terapkan teknik
+                            <strong>VLSM</strong> untuk memisahkan subnet LAN Kabel, subnet LAN Nirkabel, dan subnet
+                            penghubung antar-Router (Point-to-Point /30). Pastikan seluruh client otomatis mendapatkan
+                            IP Address dari DHCP Server.
+                        </p>
+                    </div>
+
+                    <div class="tugas-soal" style="font-size: .8em">
+                        <p><span class="num">3. Konfigurasi Routing (Bandingkan 2 Kasus):</span><br>
+                            &bull; <strong>Kasus A:</strong> Hubungkan kedua router menggunakan <strong>Routing
+                                Statis</strong> dan <strong>Default Route</strong>.<br>
+                            &bull; <strong>Kasus B:</strong> Ganti routing statis dengan protokol <strong>OSPF Area
+                                0</strong>.<br>
+                            Lakukan uji konektivitas <code>PING</code> dan <code>traceroute</code> dari Laptop nirkabel
+                            ke PC kabel hingga berhasil 100% (Reply)!
+                        </p>
+                    </div>
+
+                    <div class="tugas-info">
+                        <div class="tugas-chip"><i class="bi bi-file-earmark-code"></i> File format .PKT (Packet Tracer)
+                        </div>
+                        <div class="tugas-chip"><i class="bi bi-file-earmark-pdf"></i> Laporan Analisis PDF</div>
+                        <div class="tugas-chip"><i class="bi bi-cloud-upload"></i> Unggah ke E-Learning ITERA</div>
+                    </div>
+                </div>
+                <aside class="notes">Jelaskan ekspektasi tugas: Mahasiswa harus melampirkan screenshot hasil konfigurasi
+                    CLI, tabel IP addressing, dan bukti verifikasi ping berhasil.</aside>
+            </section>
+
+            <!-- ━━━━━━━━━━━━━━ OUTRO ━━━━━━━━━━━━━━ -->
+            <section>
+                <h2>Tanya Jawab &amp; Diskusi</h2>
+                <p>Pertemuan berikutnya: <strong>Pertemuan 10: INTERVLAN Routing</strong></p>
+                <p class="text-small">Persiapkan konsep VLAN (Virtual Local Area Network), Trunking 802.1Q,
+                    Router-on-a-Stick, dan Switch Layer 3.</p>
+                <aside class="notes">Beri kesempatan mahasiswa bertanya mengenai konsep routing table, troubleshooting
+                    rute, dan skema pengerjaan tugas simulasi Cisco Packet Tracer.</aside>
+            </section>
+
+        </div><!-- /slides -->
+    </div><!-- /reveal -->
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/plugin/notes/notes.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: 'c/t',
+            transition: 'slide',
+            plugins: [RevealNotes]
+        });
+    </script>
+
+    <!-- Theme Toggle -->
+    <button id="theme-toggle"
+        style="position: fixed; bottom: 20px; left: 20px; z-index: 1000; padding: 10px; border-radius: 50%; background: #333; color: #fff; border: none; cursor: pointer; font-size: 16px; width: 40px; height: 40px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+        <i class="bi bi-moon-fill" id="theme-icon"></i>
+    </button>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const toggleBtn = document.getElementById('theme-toggle');
+            const themeLink = document.getElementById('theme');
+            const themeIcon = document.getElementById('theme-icon');
+            if (!toggleBtn || !themeLink) return;
+
+            const currentTheme = localStorage.getItem('reveal-theme') || 'simple';
+            if (currentTheme === 'night') {
+                themeLink.href = 'https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/theme/night.css';
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeIcon.classList.replace('bi-moon-fill', 'bi-sun-fill');
+                toggleBtn.style.background = '#f1f1f1';
+                toggleBtn.style.color = '#333';
+            }
+
+            toggleBtn.addEventListener('click', () => {
+                if (themeLink.href.includes('simple.css')) {
+                    themeLink.href = 'https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/theme/night.css';
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('reveal-theme', 'night');
+                    themeIcon.classList.replace('bi-moon-fill', 'bi-sun-fill');
+                    toggleBtn.style.background = '#f1f1f1';
+                    toggleBtn.style.color = '#333';
+                } else {
+                    themeLink.href = 'https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/theme/simple.css';
+                    document.documentElement.removeAttribute('data-theme');
+                    localStorage.setItem('reveal-theme', 'simple');
+                    themeIcon.classList.replace('bi-sun-fill', 'bi-moon-fill');
+                    toggleBtn.style.background = '#333';
+                    toggleBtn.style.color = '#fff';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

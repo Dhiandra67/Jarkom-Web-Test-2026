@@ -113,3 +113,21 @@ footer{position:relative;z-index:1;text-align:center;color:var(--mut);padding:0 
 @keyframes page-text-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes page-box-enter{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media (prefers-reduced-motion:reduce){#page{transition:none!important}#page.enter .hero .t > *,#page.enter footer,#page.enter main article > h2,#page.enter main article > .sub,#page.enter main > .tip,#page.enter main > article,#page.enter main > #list > article,#page.enter main article > .q,#page.enter main article > .ans,#page.enter main article > ul.mc,#page.enter main article > details{animation:none!important}}
+
+.mt{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.mt li{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:16px;padding:14px 12px 14px 16px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 28px rgba(0,10,40,.14);transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.mt li:hover,.mt li:focus-within{transform:translateY(-3px);box-shadow:0 16px 38px rgba(0,10,40,.24)}
+.mt .mh{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}
+.mt .tl{color:var(--acc);font-weight:700;line-height:1.3;text-decoration:none}
+.mt .tl:after{content:"";position:absolute;inset:0;border-radius:16px}
+.mt .tl:hover{text-decoration:underline}
+.mt .tl:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.mt .tp{margin:6px 0 0;color:var(--mut);font-size:.88rem}
+.mt .pdf{position:relative;z-index:1;flex:none;display:grid;place-items:center;width:34px;height:34px;margin:-4px -2px 0 0;border-radius:10px;color:#d6455a;transition:background .2s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.mt .pdf svg{width:20px;height:20px}
+.mt .pdf:hover{background:rgba(214,69,90,.16);transform:scale(1.1)}
+.mt .pdf:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mt .pdf{color:#ff93a3}}
+:root[data-theme="dark"] .mt .pdf{color:#ff93a3}
+#page.enter main > .mt > li{animation:page-box-enter .48s cubic-bezier(.2,.8,.2,1) var(--enter-delay,0ms) both}
+@media (prefers-reduced-motion:reduce){.mt li,.mt .pdf{transition:none}#page.enter main > .mt > li{animation:none}}

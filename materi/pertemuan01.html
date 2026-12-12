@@ -1,0 +1,1251 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Jaringan Komputer - Pertemuan 1: Pengantar Jaringan</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/reset.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/theme/simple.css" id="theme">
+    <link rel="stylesheet" href="css/pkom-theme.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <style>
+        @media screen {
+            .reveal .slides section {
+                max-height: 100%;
+                overflow-y: auto;
+                padding-bottom: 20px;
+            }
+
+            .reveal img {
+                max-height: 46vh;
+                object-fit: contain;
+            }
+        }
+
+        @media print {
+            .reveal .slides section {
+                max-height: none !important;
+                height: auto !important;
+                overflow: visible !important;
+            }
+
+            .reveal img,
+            .card {
+                page-break-inside: avoid;
+            }
+        }
+
+        .reveal .card {
+            margin-bottom: 10px;
+        }
+
+        .reveal h3 {
+            font-size: 1.25em;
+            margin-bottom: 12px;
+        }
+
+        .slide-img {
+            width: 100%;
+            height: auto;
+            max-height: 44vh;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, .14);
+            display: block;
+            margin: 0 auto;
+        }
+
+        .slide-img-diagram {
+            width: 100%;
+            height: auto;
+            max-height: 360px;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, .14);
+            display: block;
+            margin: 0 auto;
+            background: #fff;
+        }
+
+        .layout-3col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            align-items: stretch;
+            width: 100%;
+        }
+
+        .layout-3col > div {
+            min-width: 0;
+        }
+
+        .layout-text-img {
+            display: grid;
+            grid-template-columns: 48% 1fr;
+            gap: 16px;
+            align-items: center;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .layout-text-img > * {
+            min-width: 0;
+        }
+
+        .lcol-text {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+            box-sizing: border-box;
+        }
+
+        .lcol-text .card-compact {
+            font-size: .42em;
+            line-height: 1.44;
+            padding: 10px 14px;
+            margin-bottom: 0;
+        }
+
+        .lcol-text .card-compact p,
+        .lcol-text .card-compact li {
+            font-size: .96em;
+            margin-bottom: 4px;
+        }
+
+        .rcol-img {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            padding: 10px;
+            box-sizing: border-box;
+            overflow: hidden;
+            min-width: 0;
+        }
+
+        .rcol-img img {
+            max-width: 100%;
+            max-height: 440px;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, .08);
+            margin: auto;
+        }
+
+        .img-caption {
+            font-size: .40em;
+            color: #64748b;
+            text-align: center;
+            margin-top: 6px;
+            font-style: italic;
+        }
+
+        .sec-bar {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: 700;
+            font-size: .98em;
+            padding: 5px 9px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+        }
+
+        .sec-bar-blue { background: #eff6ff; color: #1d4ed8; border-left: 4px solid #2563eb; }
+        .sec-bar-purple { background: #faf5ff; color: #6b21a8; border-left: 4px solid #9333ea; }
+        .sec-bar-teal { background: #f0fdfa; color: #0f766e; border-left: 4px solid #0d9488; }
+        .sec-bar-amber { background: #fffbeb; color: #92400e; border-left: 4px solid #d97706; }
+        .sec-bar-red { background: #fef2f2; color: #991b1b; border-left: 4px solid #dc2626; }
+        .sec-bar-green { background: #f0fdf4; color: #166534; border-left: 4px solid #16a34a; }
+
+        html[data-theme="dark"] .rcol-img {
+            background: #0f172a;
+            border-color: #334155;
+        }
+
+        html[data-theme="dark"] .sec-bar-blue { background: #1e3a8a; color: #93c5fd; }
+        html[data-theme="dark"] .sec-bar-purple { background: #3b0764; color: #d8b4fe; }
+        html[data-theme="dark"] .sec-bar-teal { background: #042f2e; color: #5eead4; }
+        html[data-theme="dark"] .sec-bar-amber { background: #451a03; color: #fde68a; }
+        html[data-theme="dark"] .sec-bar-red { background: #450a0a; color: #fca5a5; }
+        html[data-theme="dark"] .sec-bar-green { background: #052e16; color: #86efac; }
+
+        .info-box-warn {
+            border-left: 4px solid #e65100;
+            background: #fff3e0;
+            color: #7c2d12;
+            border-radius: 0 8px 8px 0;
+            padding: 8px 12px;
+            font-size: .92em;
+            margin-top: 8px;
+        }
+
+        .info-box-green {
+            border-left: 4px solid #1b5e20;
+            background: #e8f5e9;
+            color: #14532d;
+            border-radius: 0 8px 8px 0;
+            padding: 8px 12px;
+            font-size: .92em;
+            margin-top: 8px;
+        }
+
+        .tugas-box {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            border-radius: 14px;
+            padding: 20px 26px;
+            color: #fff;
+        }
+
+        .tugas-box h3 {
+            color: #fff !important;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .tugas-soal {
+            background: rgba(255, 255, 255, .13);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin: 8px 0;
+        }
+
+        .tugas-soal p {
+            font-size: .58em;
+            line-height: 1.55;
+            margin: 0;
+            color: #e8eaf6;
+        }
+
+        .tugas-chip {
+            background: rgba(255, 255, 255, .2);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: .54em;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        [data-theme="dark"] .layer-col-title {
+            color: #f1f5f9 !important;
+        }
+        .tugas-soal {
+            background: rgba(255, 255, 255, .13);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin: 8px 0;
+        }
+
+        .tugas-soal p {
+            font-size: .58em;
+            line-height: 1.55;
+            margin: 0;
+            color: #e8eaf6;
+        }
+
+        .tugas-chip {
+            background: rgba(255, 255, 255, .2);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: .54em;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        [data-theme="dark"] .layer-col-title {
+            color: #f1f5f9 !important;
+        }
+        /* Standardized Outline & Section Divider Styles (P14 Match) */
+        .section-part-label {
+            display: inline-block;
+            background: #e8f0fe;
+            color: #1565c0;
+            font-size: .5em;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        [data-theme="dark"] .section-part-label {
+            background: #1e3a8a;
+            color: #bfdbfe;
+        }
+
+        .layout-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            align-items: stretch;
+            width: 100%;
+        }
+
+        .layout-2col > div {
+            min-width: 0;
+        }
+
+        .card-compact {
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 100%;
+            font-size: .45em;
+            line-height: 1.48;
+            padding: 14px 18px;
+        }
+
+        .card-compact p,
+        .card-compact li {
+            font-size: 1em;
+            margin-bottom: 5px;
+            box-sizing: border-box;
+            overflow-wrap: break-word;
+            word-break: normal;
+        }
+
+        .card-compact ul {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding-left: 1.2em;
+            margin-bottom: 6px;
+        }
+
+        .reveal section[data-topic="Outline Materi"] h3 {
+            font-size: 1.25em;
+            margin-bottom: 12px;
+        }
+
+        .card-compact .info-box {
+            border-left: 4px solid #1565c0;
+            background: #e8f0fe;
+            color: #1e3a8a;
+            border-radius: 0 8px 8px 0;
+            padding: 8px 12px;
+            font-size: .92em;
+            margin-top: 6px;
+            line-height: 1.45;
+        }
+
+        .info-box {
+            border-left: 4px solid #1565c0;
+            background: #e8f0fe;
+            color: #1e3a8a;
+            border-radius: 0 8px 8px 0;
+            padding: 8px 12px;
+            font-size: .95em;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="footer-branding">
+            <div class="footer-logos"></div>
+            <div class="footer-copyright">&copy; 2026 IF25-21008 Jaringan Komputer - ITERA</div>
+        </div>
+
+        <div class="slides">
+            <!-- INTRO -->
+            <section>
+                <div class="title-box">
+                    <h1>Pengantar Jarkom</h1>
+                    <h3 class="subtitle">Pertemuan 1</h3>
+                </div>
+                <div class="text-smaller" style="margin-bottom: 20px;">
+                    <strong>Referensi:</strong><br>
+                    1. Kurose &amp; Ross - <em>Computer Networking: A Top-Down Approach</em><br>
+                    2. Forouzan, B. A. - <em>Data Communications and Networking</em><br>
+                    3. Tanenbaum, A. S. - <em>Computer Networks</em>
+                </div>
+                <p class="text-smaller"><em>Dosen Pengampu:</em></p>
+                <div
+                    style="display:flex; justify-content:center; gap:15px; margin-top:10px; font-size:.5em; color:#777; flex-wrap:wrap;">
+                    <div><i class="bi bi-person-fill"></i> Rajif Agung Yunmar, S.Kom., M.Cs.</div>
+                    <div><i class="bi bi-person-fill"></i> I Wayan Wiprayoga Wisesa, S.Kom., M.Kom.</div>
+                    <div><i class="bi bi-person-fill"></i> Hartanto Tantriawan, S.Kom., M.Kom.</div>
+                    <div><i class="bi bi-person-fill"></i> Ilham Firman Ashari, S.Kom., M.T.</div>
+                </div>
+                <aside class="notes">
+                    Selamat pagi/siang semuanya. Selamat datang di mata kuliah Jaringan Komputer. Mari kita pelajari
+                    pondasi internet hari ini.
+                </aside>
+            </section>
+
+            <!-- OUTLINE MATERI -->
+            <section data-topic="Outline Materi">
+                <h3>Outline Materi</h3>
+                <div class="layout-2col">
+                    <div class="card card-compact text-left">
+                        <p style="font-weight:700; color:#1565c0; margin:0 0 4px 0;">
+                            <i class="bi bi-globe2"></i> 1. Pengantar &amp; Apa Itu Internet?
+                        </p>
+                        <ul style="margin-bottom:10px;">
+                            <li>Definisi, Manfaat, &amp; Klasifikasi Jaringan (LAN, MAN, WAN)</li>
+                            <li>Pendekatan <em>Nuts &amp; Bolts</em> vs <em>Services View</em> &amp; Arti Protokol</li>
+                        </ul>
+
+                        <p style="font-weight:700; color:#e65100; margin:0 0 4px 0;">
+                            <i class="bi bi-diagram-2-fill"></i> 2. The Network Edge &amp; Access Media
+                        </p>
+                        <ul style="margin-bottom:10px;">
+                            <li>End Systems, Access Networks (HFC, DSL, FTTH, Wireless)</li>
+                            <li>Media Fisik: Guided (Tembaga, Fiber Optik) vs Unguided (Radio/Satelit)</li>
+                        </ul>
+
+                        <p style="font-weight:700; color:#1b5e20; margin:0 0 4px 0;">
+                            <i class="bi bi-hdd-network-fill"></i> 3. The Network Core &amp; Switching
+                        </p>
+                        <ul style="margin-bottom:0;">
+                            <li>Routing vs Forwarding &amp; <em>Store-and-Forward Packet Switching</em></li>
+                            <li><em>Circuit Switching</em> (FDM/TDM) &amp; Hierarki <em>Network of Networks</em></li>
+                        </ul>
+                    </div>
+                    <div class="card card-compact text-left">
+                        <p style="font-weight:700; color:#6a1b9a; margin:0 0 4px 0;">
+                            <i class="bi bi-speedometer2"></i> 4. Quality of Service (QoS) &amp; Model Berlapis
+                        </p>
+                        <ul style="margin-bottom:10px;">
+                            <li>4 Sumber Delay (Processing, Queueing, Transmission, Propagation), Loss &amp; Throughput</li>
+                            <li>Arsitektur Berlapis: Model OSI vs TCP/IP &amp; Proses Enkapsulasi</li>
+                        </ul>
+
+                        <p style="font-weight:700; color:#c2185b; margin:0 0 4px 0;">
+                            <i class="bi bi-shield-exclamation"></i> 5. Keamanan Dasar, Sejarah &amp; Evaluasi
+                        </p>
+                        <ul style="margin-bottom:10px;">
+                            <li>Ancaman Malware, DoS/DDoS, Sniffing &amp; Spoofing</li>
+                            <li>Sejarah Perkembangan Internet, Rangkuman, &amp; Tugas Individu</li>
+                        </ul>
+
+                        <div class="info-box" style="margin-top:6px;">
+                            <strong>Capaian Pembelajaran:</strong> Mahasiswa mampu menjelaskan komponen fundamental Internet (Edge, Core, Protokol), menganalisis metrik QoS (delay, loss, throughput), serta membedakan arsitektur OSI dan TCP/IP.
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">Berikan gambaran besar peta perjalanan kuliah perdana: dari definisi Internet dan komponen pinggiran/inti jaringan, kinerja QoS, arsitektur berlapis, hingga pengantar keamanan dan sejarah Internet.</aside>
+            </section>
+
+            <!-- BAGIAN 1 -->
+            <section class="section-slide" data-topic="Bagian 1: Pengantar &amp; Apa Itu Internet?">
+                <div class="section-part-label">Bagian 1</div>
+                <h2>1. Pengantar &amp; Apa Itu Internet?</h2>
+                <p class="text-small" style="color: #64748b; margin-top: 10px;">Definisi &amp; Klasifikasi Jaringan, Pendekatan Nuts &amp; Bolts vs Services View, serta Protokol &amp; Standar</p>
+                <aside class="notes">Mulai dengan definisi jaringan komputer dan Internet, dua sudut pandang utama, serta konsep protokol komunikasi.</aside>
+            </section>
+
+            <section>
+                <h3>Pengertian &amp; Pentingnya Jaringan Komputer</h3>
+                <div class="layout-2col">
+                    <div class="card card-compact text-left">
+                        <p style="font-weight:700; color:#1565c0;"><i class="bi bi-book-fill"></i> Definisi Jaringan</p>
+                        <p><strong>Menurut KBBI:</strong> Sekelompok komputer dan perangkat terkait yang dihubungkan dengan fasilitas komunikasi.</p>
+                        <p>Secara umum, <strong>Jaringan Komputer</strong> adalah sekumpulan komputer yang saling terhubung sehingga memungkinkan komunikasi, pertukaran data, dan pemanfaatan sumber daya bersama.</p>
+                    </div>
+                    <div class="card card-compact text-left">
+                        <p style="font-weight:700; color:#e65100;"><i class="bi bi-lightning-charge-fill"></i> Mengapa Penting?</p>
+                        <ul>
+                            <li>Memudahkan berbagi data dan informasi secara instan.</li>
+                            <li>Memungkinkan komunikasi global masif (Email, Video Call, Chat).</li>
+                            <li>Menghubungkan pengguna dengan pasar luas (<em>E-Commerce</em>).</li>
+                            <li>Menopang sektor industri modern lewat infrastruktur digital yang andal.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3>Klasifikasi Jaringan Komputer</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact text-left">
+                            <div class="sec-bar sec-bar-blue"><i class="bi bi-geo-alt-fill"></i> Berdasarkan Cakupan Area</div>
+                            <ul style="margin-bottom:0;">
+                                <li><strong>LAN (Local Area Network):</strong> Area terbatas seperti rumah, lab, atau gedung kantor.</li>
+                                <li><strong>MAN (Metropolitan Area Network):</strong> Area tingkat kota atau kawasan kampus terintegrasi.</li>
+                                <li><strong>WAN (Wide Area Network):</strong> Area luas antar negara dan benua (contoh: Internet).</li>
+                            </ul>
+                        </div>
+                        <div class="card card-compact text-left">
+                            <div class="sec-bar sec-bar-amber"><i class="bi bi-people-fill"></i> Berdasarkan Metode Manajemen</div>
+                            <ul style="margin-bottom:0;">
+                                <li><strong>Client-Server:</strong> Komputer pusat (<em>server</em>) melayani permintaan perangkat pengguna (<em>client</em>).</li>
+                                <li><strong>Peer-to-Peer (P2P):</strong> Tiap node berkedudukan setara dan dapat saling berbagi langsung.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="img/week1/p01_s05_klasifikasi_jaringan.jpg" alt="Klasifikasi Jaringan LAN MAN WAN serta Client-Server dan P2P">
+                        <div class="img-caption">Taksonomi jaringan berdasarkan skala geografis dan model pengelolaan.</div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3>Dua Pendekatan Definisi Internet</h3>
+                <div class="layout-2col">
+                    <div class="card text-left text-small">
+                        <div style="text-align:center; font-size:2.4rem; color:#007bff; margin-bottom:6px;"><i class="bi bi-hdd-network"></i></div>
+                        <h4 class="highlight-blue" style="text-align:center; margin-top:0;">1. Nuts and Bolts View</h4>
+                        <p style="text-align:center;">Mendefinisikan internet berdasarkan <strong>infrastruktur perangkat keras</strong> (<em>hosts</em>, kabel, router/switch) beserta perangkat lunak pengendali jaringan.</p>
+                    </div>
+                    <div class="card text-left text-small">
+                        <div style="text-align:center; font-size:2.4rem; color:#fd7e14; margin-bottom:6px;"><i class="bi bi-globe2"></i></div>
+                        <h4 class="highlight-orange" style="text-align:center; margin-top:0;">2. Services View</h4>
+                        <p style="text-align:center;">Mendefinisikan internet sebagai infrastruktur yang menyediakan layanan bagi <strong>aplikasi terdistribusi</strong> (Web, Game, Email, Streaming).</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3>Nuts and Bolts: Gambaran Lengkap</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact text-left">
+                            <div class="sec-bar sec-bar-blue"><i class="bi bi-hdd-network-fill"></i> 4 Komponen Penyusun Internet</div>
+                            <ul>
+                                <li><strong>End Systems (Hosts):</strong> Miliaran perangkat komputasi di ujung jaringan (PC, HP, server, IoT) yang menjalankan aplikasi jaringan.</li>
+                                <li><strong>Packet Switches:</strong> Perangkat penerus potongan data/paket (<em>Router</em> &amp; <em>Link-Layer Switch</em>).</li>
+                                <li><strong>Communication Links:</strong> Media fisik (tembaga, fiber optik, radio, satelit) dengan kapasitas laju transmisi (<em>bandwidth</em>, bps).</li>
+                                <li><strong>Networks:</strong> Kumpulan perangkat, router, dan link yang dikelola organisasi/ISP dan terhubung global.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="img/week1/p01_s07_nuts_and_bolts.jpg" alt="Komponen Utama Internet Nuts and Bolts">
+                        <div class="img-caption">Peta infrastruktur perangkat keras pembentuk Internet global.</div>
+                    </div>
+                </div>
+                <aside class="notes">Ini adalah gambaran lengkap komponen Internet dari Kurose &amp; Ross: end systems, packet switches, communication links, dan networks.</aside>
+            </section>
+
+            <section>
+                <h3>Packet Switches: Router vs Link-Layer Switch</h3>
+                <div class="layout-2col">
+                    <div class="card card-compact text-center" style="border-top: 4px solid #1565c0;">
+                        <i class="bi bi-router-fill" style="font-size:2.4rem; color:#1565c0;"></i>
+                        <h4 class="highlight-blue" style="margin:6px 0;">Router</h4>
+                        <ul class="text-left" style="margin-bottom:0;">
+                            <li>Bekerja di <strong>Layer 3 (Network)</strong> menggunakan alamat IP.</li>
+                            <li>Merutekan paket antar jaringan yang berbeda.</li>
+                            <li>Berada di inti jaringan (<em>Network Core</em>).</li>
+                        </ul>
+                    </div>
+                    <div class="card card-compact text-center" style="border-top: 4px solid #e65100;">
+                        <i class="bi bi-hdd-network-fill" style="font-size:2.4rem; color:#e65100;"></i>
+                        <h4 class="highlight-orange" style="margin:6px 0;">Link-Layer Switch</h4>
+                        <ul class="text-left" style="margin-bottom:0;">
+                            <li>Bekerja di <strong>Layer 2 (Data Link)</strong> menggunakan alamat MAC.</li>
+                            <li>Meneruskan frame di dalam satu jaringan lokal (LAN).</li>
+                            <li>Berada di <em>Access Network</em> dengan pemrosesan cepat.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3>Services View: Aplikasi &amp; Socket Interface</h3>
+                <div class="layout-2col">
+                    <div class="card card-compact text-left">
+                        <p style="font-weight:700; color:#1565c0;"><i class="bi bi-app-indicator"></i> Infrastruktur Aplikasi Terdistribusi</p>
+                        <ul>
+                            <li>Aplikasi jaringan (Web, Email, Streaming, Game Online) berjalan di <em>End Systems</em> (PC, HP, Server), bukan di dalam router inti.</li>
+                            <li>Banyak program di lokasi berbeda saling bertukar data lewat jaringan.</li>
+                        </ul>
+                    </div>
+                    <div class="card card-compact text-left">
+                        <p style="font-weight:700; color:#1b5e20;"><i class="bi bi-plug-fill"></i> Socket Interface</p>
+                        <ul>
+                            <li>Antarmuka pemrograman standar (API) yang mengatur cara program mengirim &amp; menerima data lewat Internet.</li>
+                            <li><strong>Analogi:</strong> Memasukkan surat ke kotak pos mengikuti aturan pos agar pasti terkirim ke alamat tujuan.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3>Apa Itu Protokol? &amp; Analoginya</h3>
+                <div class="card card-compact text-left" style="margin-bottom:10px;">
+                    <div class="info-box" style="margin-top:0;">
+                        <strong>Definisi Protokol:</strong> Menentukan <strong>format</strong> dan <strong>urutan</strong> pesan yang dipertukarkan antar entitas jaringan, serta <strong>tindakan</strong> yang diambil saat mengirim maupun menerima pesan. Tanpa protokol, penerima hanya melihat deretan bit tanpa makna.
+                    </div>
+                </div>
+                <div class="layout-2col">
+                    <div class="card card-compact text-left">
+                        <h4 class="highlight-blue" style="margin-top:0;"><i class="bi bi-chat-dots-fill"></i> Protokol Manusia (Tanya Waktu)</h4>
+                        <ol style="margin-bottom:0; padding-left:1.3em;">
+                            <li>A menyapa: <em>"Halo"</em></li>
+                            <li>B membalas: <em>"Halo"</em></li>
+                            <li>A bertanya: <em>"Jam berapa?"</em></li>
+                            <li>B menjawab: <em>"Jam 2."</em></li>
+                        </ol>
+                    </div>
+                    <div class="card card-compact text-left">
+                        <h4 class="highlight-orange" style="margin-top:0;"><i class="bi bi-pc-display"></i> Protokol Komputer (Web Request)</h4>
+                        <ol style="margin-bottom:0; padding-left:1.3em;">
+                            <li>PC mengirim paket <code>TCP SYN</code></li>
+                            <li>Server membalas <code>TCP SYN-ACK</code></li>
+                            <li>PC meminta <code>GET index.html</code></li>
+                            <li>Server mengirimkan file HTML halaman web.</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3>Standar Internet</h3>
+                <div class="card text-left text-small">
+                    <ul>
+                        <li><strong>Tujuan Standarisasi:</strong> Memastikan perangkat dari vendor berbeda (Apple, Microsoft, Cisco, Mikrotik) dapat saling berkomunikasi tanpa hambatan (interoperabilitas).</li>
+                        <li><strong>IETF (Internet Engineering Task Force):</strong> Organisasi penyusun standar protokol Internet; dokumen standarnya disebut <strong>RFC (Request For Comments)</strong>.</li>
+                        <li><strong>IEEE:</strong> Organisasi standar lapisan fisik dan link (contoh: IEEE 802.3 untuk Ethernet dan IEEE 802.11 untuk Wi-Fi).</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- BAGIAN 2 -->
+            <section class="section-slide" data-topic="Bagian 2: The Network Edge &amp; Access Media">
+                <div class="section-part-label">Bagian 2</div>
+                <h2>2. The Network Edge &amp; Access Media</h2>
+                <p class="text-small" style="color: #64748b; margin-top: 10px;">End Systems, Access Networks (Home HFC/DSL/FTTH, Wireless, Enterprise), serta Media Fisik Guided &amp; Unguided</p>
+                <aside class="notes">Masuk ke bagian pinggiran jaringan tempat pengguna terhubung melalui beragam akses dan media transmisi fisik.</aside>
+            </section>
+
+            <section>
+                <h3>The Network Edge &amp; Tiga Jenis Access Network</h3>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 18px; margin: 10px 0 18px 0;">
+                    <div style="text-align: center;">
+                        <i class="bi bi-laptop" style="font-size: 2.5rem; color: #1565c0;"></i>
+                        <div class="text-smaller" style="font-weight: bold;">End System (Client)</div>
+                    </div>
+                    <div style="color: #6c757d;"><i class="bi bi-arrow-right-short" style="font-size: 2.4rem;"></i></div>
+                    <div class="card" style="text-align: center; padding: 12px 22px; border-radius: 999px; border: 2px dashed #e65100; margin-bottom:0;">
+                        <i class="bi bi-diagram-3-fill" style="font-size: 2.2rem; color: #e65100;"></i>
+                        <div class="text-smaller" style="font-weight: bold;">Access &amp; Network Core</div>
+                    </div>
+                    <div style="color: #6c757d;"><i class="bi bi-arrow-right-short" style="font-size: 2.4rem;"></i></div>
+                    <div style="text-align: center;">
+                        <i class="bi bi-server" style="font-size: 2.5rem; color: #1b5e20;"></i>
+                        <div class="text-smaller" style="font-weight: bold;">End System (Server)</div>
+                    </div>
+                </div>
+                <div class="card card-compact text-left">
+                    <p style="margin-top:0;"><strong>Access Network</strong> adalah jalur fisik penghubung antara perangkat ujung (<em>End System / Host</em>) ke <strong>Edge Router</strong> pertama milik ISP. Terbagi dalam tiga kategori utama:</p>
+                    <ol style="margin-bottom:0; padding-left:1.3em;">
+                        <li><strong>Home Access:</strong> Akses internet rumahan (DSL, Cable HFC, Fiber FTTH).</li>
+                        <li><strong>Enterprise / Institutional Access:</strong> Jaringan kantor, kampus, dan pusat data.</li>
+                        <li><strong>Wide-Area Wireless Access:</strong> Akses nirkabel bergerak via jaringan seluler 4G/5G.</li>
+                    </ol>
+                </div>
+            </section>
+
+            <section>
+                <h3>Home Access: Cable (HFC), DSL, &amp; FTTH</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact text-left">
+                            <div class="sec-bar sec-bar-amber"><i class="bi bi-broadcast"></i> Cable Internet (HFC)</div>
+                            <p style="margin-bottom:0;">Memakai infrastruktur TV kabel (<em>Hybrid Fiber Coax</em>). Data &amp; TV dipisah via FDM; bandwidth bersifat <strong>Shared</strong> bersama tetangga.</p>
+                        </div>
+                        <div class="card card-compact text-left">
+                            <div class="sec-bar sec-bar-blue"><i class="bi bi-telephone-fill"></i> DSL (Digital Subscriber Line)</div>
+                            <p style="margin-bottom:0;">Memakai kabel telepon tembaga ke sentral (DSLAM). Suara &amp; data terpisah frekuensi; koneksi bersifat <strong>Dedicated</strong> per rumah.</p>
+                        </div>
+                        <div class="card card-compact text-left">
+                            <div class="sec-bar sec-bar-green"><i class="bi bi-lightning-fill"></i> FTTH (Fiber To The Home)</div>
+                            <p style="margin-bottom:0;">Serat optik ditarik langsung ke rumah melalui <strong>Optical Splitter (PON)</strong>, menghadirkan kecepatan tertinggi (Mbps–Gbps).</p>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="img/week1/p01_s14_home_access.jpg" alt="Perbandingan Home Access Cable HFC DSL dan FTTH">
+                        <div class="img-caption">Perbandingan jalur akses Cable HFC (shared), DSL (dedicated), dan FTTH optik.</div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3>Home Network Layout</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact text-left">
+                            <div class="sec-bar sec-bar-teal">Komponen Gateway Rumah</div>
+                            <ul style="margin:4px 0 8px;">
+                                <li><strong>Modem / ONT:</strong> Mengubah sinyal akses ISP (fiber optik, kabel, atau DSL) menjadi paket data digital.</li>
+                                <li><strong>Router / Firewall / NAT:</strong> Menghubungkan LAN rumah ke Internet publik sekaligus berbagi satu IP publik.</li>
+                                <li><strong>Switch Ethernet &amp; Wi-Fi AP:</strong> Menyediakan koneksi kabel dan nirkabel ke seluruh perangkat lokal.</li>
+                            </ul>
+                            <div class="info-box" style="margin-top:0;">
+                                Pada jaringan rumah modern, fungsi modem, router/NAT, switch, dan Wi-Fi AP umumnya terintegrasi dalam satu kotak <em>home router</em> dari ISP.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="img/week1/p01_s15_home_network.jpg" alt="Arsitektur jaringan rumah terintegrasi">
+                        <div class="img-caption">Ilustrasi: Integrasi modem/ONT, router/NAT, switch Ethernet, dan Wi-Fi AP di jaringan rumah.</div>
+                    </div>
+                </div>
+                <aside class="notes">Dalam jaringan rumah (home network), biasanya terdapat modem (kabel/DSL/ONT), router/firewall/NAT, switch lokal, dan Wi-Fi access point dalam satu perangkat.</aside>
+            </section>
+
+            <section>
+                <h3>Wireless Access Networks (Wi-Fi vs 4G/5G)</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact text-left">
+                            <div class="sec-bar sec-bar-blue"><i class="bi bi-wifi"></i> Wireless LAN (Wi-Fi / IEEE 802.11)</div>
+                            <ul style="margin-bottom:0;">
+                                <li>Menghubungkan perangkat pengguna ke router ISP via <strong>Access Point (AP)</strong>.</li>
+                                <li>Cakupan lokal di dalam/sekitar gedung (puluhan meter) dengan throughput tinggi.</li>
+                            </ul>
+                        </div>
+                        <div class="card card-compact text-left">
+                            <div class="sec-bar sec-bar-teal"><i class="bi bi-reception-4"></i> Wide-Area Cellular (4G LTE / 5G)</div>
+                            <ul style="margin-bottom:0;">
+                                <li>Disediakan operator seluler melalui jaringan menara <strong>BTS (Base Station)</strong>.</li>
+                                <li>Cakupan luas (puluhan kilometer) dengan keunggulan <strong>mobilitas penuh</strong> saat bergerak.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="img/week1/p01_s16_wireless_access.jpg" alt="Perbandingan Wireless LAN Wi-Fi dan Wide-Area Cellular 4G 5G">
+                        <div class="img-caption">Perbedaan cakupan jarak dan mobilitas antara Wi-Fi LAN dan jaringan seluler 4G/5G.</div>
+                    </div>
+                </div>
+                <aside class="notes">Jaringan akses nirkabel terbagi dua: Wireless LANs (seperti Wi-Fi) dalam gedung, dan Wide-area cellular networks (4G/5G) dari operator seluler.</aside>
+            </section>
+
+            <section>
+                <h3>Enterprise LAN &amp; Data Center Networks</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact text-left">
+                            <div class="sec-bar sec-bar-blue">Enterprise LAN (Kampus / Kantor)</div>
+                            <p style="margin:4px 0 10px;">Menggabungkan kabel <strong>Ethernet</strong> dan titik akses <strong>Wi-Fi</strong> melalui switch <strong>1–10 Gbps</strong> menuju router institusi dan ISP, beserta server lokal (web/email).</p>
+                            <div class="sec-bar sec-bar-purple">Data Center Network (Cloud Scale)</div>
+                            <p style="margin:4px 0 0;">Menghubungkan ribuan server rak lewat hierarki switch berkecepatan <strong>10–100 Gbps</strong> guna menopang layanan komputasi besar (misal Google/AWS).</p>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="img/week1/p01_s17_enterprise_datacenter.jpg" alt="Perbandingan jaringan institusi dan data center">
+                        <div class="img-caption">Ilustrasi: Topologi Enterprise LAN kampus/kantor versus jaringan server Data Center berkecepatan tinggi.</div>
+                    </div>
+                </div>
+                <aside class="notes">Jaringan perusahaan atau kampus memakai gabungan Ethernet dan Wi-Fi yang terhubung ke switch dan router sebelum ke ISP, sedangkan data center menautkan ribuan server berkecepatan 10–100 Gbps.</aside>
+            </section>
+
+            <section>
+                <h3>Media Fisik: Guided Media (Tembaga &amp; Fiber Optik)</h3>
+                <div class="layout-2col">
+                    <div class="card card-compact text-left">
+                        <h4 class="highlight-blue" style="margin-top:0;">Kabel Tembaga (Sinyal Listrik)</h4>
+                        <ul>
+                            <li><strong>Twisted-Pair (UTP):</strong> Dua kabel tembaga dipilin spiral untuk mengurangi interferensi; murah &amp; populer untuk LAN.</li>
+                            <li><strong>Coaxial:</strong> Dua konduktor sepusat untuk frekuensi tinggi &amp; TV kabel.</li>
+                        </ul>
+                        <div style="display:flex; justify-content:space-around; gap:8px; background:#fff; padding:6px; border-radius:8px; margin-top:6px;">
+                            <div style="text-align:center;">
+                                <img src="img/chapter1/image78.jpeg" alt="Twisted-Pair UTP Kupas" style="max-height:90px; border-radius:4px;">
+                                <div style="font-size:.8em; color:#333; font-weight:bold;">UTP Kupas</div>
+                            </div>
+                            <div style="text-align:center;">
+                                <img src="img/chapter1/image79.jpeg" alt="UTP RJ45" style="max-height:90px; border-radius:4px;">
+                                <div style="font-size:.8em; color:#333; font-weight:bold;">UTP (RJ45)</div>
+                            </div>
+                            <div style="text-align:center;">
+                                <img src="img/chapter1/image80.png" alt="Coaxial Cable" style="max-height:90px; border-radius:4px;">
+                                <div style="font-size:.8em; color:#333; font-weight:bold;">Coaxial</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card card-compact text-left">
+                        <h4 class="highlight-green" style="margin-top:0;">Fiber Optik (Pulsa Cahaya)</h4>
+                        <ul>
+                            <li>Serat kaca fleksibel yang menghantarkan pulsa cahaya (1 pulsa = bit informasi).</li>
+                            <li>Kecepatan sangat tinggi, redaman kecil, serta <strong>kebal interferensi listrik</strong> (ideal untuk kabel bawah laut antar benua).</li>
+                        </ul>
+                        <div style="display:flex; justify-content:center; background:#fff; padding:6px; border-radius:8px; margin-top:6px;">
+                            <div style="text-align:center;">
+                                <img src="img/chapter1/image81.png" alt="Fiber Optik Multi-Core" style="max-height:90px; border-radius:4px;">
+                                <div style="font-size:.8em; color:#333; font-weight:bold;">Serat Fiber Optik</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-compact" style="padding: 4px 0 0 0;">
+                    <div class="info-box-green" style="margin-top:4px;"><strong>Catatan Kuliah:</strong> Detail struktur kabel, standar TIA/EIA-568B, dan pelemahan sinyal dibahas lengkap pada <strong>Pertemuan 3 (Lapisan Fisik &amp; Cabling)</strong>.</div>
+                </div>
+            </section>
+
+            <section>
+                <h3>Media Fisik: Unguided Media (Radio &amp; Satelit)</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact text-left">
+                            <div class="sec-bar sec-bar-blue">Terrestrial Radio (Wi-Fi, 4G/5G)</div>
+                            <p style="margin:4px 0 6px;">Gelombang elektromagnetik merambat bebas di udara tanpa kabel fisik (Wi-Fi, Bluetooth, 4G/5G, <em>microwave</em>).</p>
+                            <p style="margin:0 0 10px;"><strong>Tantangan:</strong> Rawan pantulan dinding (<em>multipath</em>), halangan fisik, interferensi, dan kondisi cuaca.</p>
+                            <div class="sec-bar sec-bar-amber">Satellite Radio: GEO vs LEO</div>
+                            <ul style="margin:4px 0 0;">
+                                <li><strong>GEO (~36.000 km):</strong> Cakupan sangat luas namun <em>propagation delay</em> besar (~280 ms).</li>
+                                <li><strong>LEO (&lt;2.000 km):</strong> Orbit dekat bumi → latensi rendah, butuh konstelasi satelit (misal Starlink).</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="img/week1/p01_s19_unguided_media.svg" alt="Media nirkabel radio terestrial dan satelit GEO vs LEO">
+                        <div class="img-caption">Ilustrasi: Propagasi radio terestrial (multipath &amp; cuaca) serta perbandingan orbit satelit GEO vs LEO.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BAGIAN 3 -->
+            <section class="section-slide" data-topic="Bagian 3: The Network Core &amp; Switching">
+                <div class="section-part-label">Bagian 3</div>
+                <h2>3. The Network Core &amp; Switching</h2>
+                <p class="text-small" style="color: #64748b; margin-top: 10px;">Routing vs Forwarding, Packet Switching (Store-and-Forward &amp; Queueing), Circuit Switching, dan Network of Networks</p>
+                <aside class="notes">Masuk ke inti jaringan: bagaimana miliaran paket data diarahkan melewati mesh router global.</aside>
+            </section>
+
+            <section>
+                <h3>Fungsi Inti Network Core: Routing vs Forwarding</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact text-left">
+                            <div class="sec-bar sec-bar-purple"><i class="bi bi-map-fill"></i> Routing (Global — Control Plane)</div>
+                            <ul style="margin-bottom:0;">
+                                <li>Aksi global yang menentukan jalur rute <em>end-to-end</em> dari sumber ke tujuan melintasi banyak router.</li>
+                                <li>Dijalankan oleh algoritma routing (misal OSPF/BGP) untuk mengisi peta tabel di setiap router.</li>
+                            </ul>
+                        </div>
+                        <div class="card card-compact text-left">
+                            <div class="sec-bar sec-bar-blue"><i class="bi bi-signpost-split-fill"></i> Forwarding (Lokal — Data Plane)</div>
+                            <ul style="margin-bottom:0;">
+                                <li>Aksi lokal cepat di satu router: membaca header alamat tujuan paket dan memindahkannya ke link keluar sesuai <strong>Forwarding Table</strong>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="img/week1/p01_s21_routing_vs_forwarding.jpg" alt="Perbedaan Routing Control Plane dan Forwarding Data Plane">
+                        <div class="img-caption">Routing menentukan rute global; Forwarding mengeksekusi pemilihan port keluar per paket.</div>
+                    </div>
+                </div>
+                <aside class="notes">Di dalam Network Core ada dua fungsi utama: Routing (aksi global menentukan peta jalan) dan Forwarding (aksi lokal memindahkan paket di tiap router berdasarkan Forwarding Table).</aside>
+            </section>
+
+            <section>
+                <h3>Packet Switching: Store-and-Forward</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact text-left">
+                            <div class="sec-bar sec-bar-blue"><i class="bi bi-box-seam-fill"></i> Cara Kerja Store-and-Forward</div>
+                            <ul>
+                                <li><strong>1. Store:</strong> Router wajib menerima dan menyimpan <strong>seluruh <em>L</em> bit paket secara utuh</strong> di memori buffer terlebih dahulu.</li>
+                                <li><strong>2. Forward:</strong> Setelah lengkap tanpa cacat, router meneruskan paket ke link keluar berkecepatan <em>R</em> bps.</li>
+                            </ul>
+                            <div class="info-box" style="margin-top:4px;">
+                                <strong>Delay Transmisi:</strong> Memerlukan waktu dorong ke kabel sebesar <strong><em>L</em> / <em>R</em> detik</strong> per hop router.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="img/week1/p01_s22_store_and_forward.jpg" alt="Mekanisme Store and Forward Packet Switching">
+                        <div class="img-caption">Seluruh L bit paket harus tiba utuh di router sebelum mulai dikirim ke hop berikutnya.</div>
+                    </div>
+                </div>
+                <aside class="notes">Packet-switching menggunakan prinsip store-and-forward: seluruh bit paket harus tiba di router terlebih dahulu sebelum diteruskan ke link berikutnya.</aside>
+            </section>
+
+            <section>
+                <h3>Queuing Delay &amp; Packet Loss</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact text-left">
+                            <div class="sec-bar sec-bar-amber"><i class="bi bi-hourglass-split"></i> Output Buffer &amp; Kemacetan</div>
+                            <ul>
+                                <li><strong>Queuing Delay:</strong> Terjadi ketika laju kedatangan paket dari link masuk (misal 100 Mbps) melebihi kapasitas link keluar (10 Mbps), sehingga paket mengantre di <em>output buffer</em>.</li>
+                                <li><strong>Packet Loss:</strong> Jika trafik terus membanjir hingga kapasitas memori buffer penuh, paket yang baru tiba terpaksa dibuang (<em>drop</em>).</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="img/week1/p01_s23_queuing_loss.jpg" alt="Ilustrasi Queuing Delay dan Packet Loss pada Router">
+                        <div class="img-caption">Penyempitan kapasitas keluar memicu antrean buffer hingga risiko paket terbuang.</div>
+                    </div>
+                </div>
+                <aside class="notes">Antrean terjadi saat kedatangan paket lebih cepat daripada laju kirim link keluar; jika buffer penuh maka terjadi packet loss.</aside>
+            </section>
+
+            <section>
+                <h3>Circuit Switching &amp; Multiplexing (FDM vs TDM)</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact text-left">
+                            <div class="sec-bar sec-bar-blue">Prinsip Circuit Switching</div>
+                            <p style="margin:4px 0 10px;">Jalur komunikasi dipesan eksklusif sepanjang sesi panggilan—kinerja terjamin tanpa antrean, namun boros kapasitas saat pengguna diam.</p>
+                            <div class="sec-bar sec-bar-purple">Pembagian Kapasitas Link</div>
+                            <ul style="margin:4px 0 0;">
+                                <li><strong>FDM (Frequency Division):</strong> Spektrum link dibagi menjadi pita frekuensi tetap bagi tiap pengguna secara paralel.</li>
+                                <li><strong>TDM (Time Division):</strong> Waktu dibagi menjadi <em>frame</em> periodik; pengguna bergiliran memakai seluruh spektrum di slotnya.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="img/week1/p01_s24_fdm_tdm.svg" alt="Perbandingan multiplexing FDM dan TDM pada circuit switching">
+                        <div class="img-caption">Ilustrasi: Pembagian pita frekuensi paralel (FDM) versus giliran slot waktu periodik (TDM).</div>
+                    </div>
+                </div>
+                <aside class="notes">Circuit switching memesan jalur eksklusif dari awal sampai akhir panggilan, umumnya dibagi via FDM (frekuensi) atau TDM (slot waktu).</aside>
+            </section>
+
+            <section>
+                <h3>Packet Switching vs Circuit Switching</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact text-left">
+                            <div class="sec-bar sec-bar-green"><i class="bi bi-check-circle-fill"></i> Mengapa Internet Memilih Packet Switching?</div>
+                            <ul>
+                                <li><strong>Resource Sharing:</strong> Trafik internet bersifat <em>bursty</em> (diam lama saat membaca, lalu tiba-tiba mengunduh). Kanal dapat dipakai bersama secara <em>on-demand</em> tanpa jatah idle yang terbuang.</li>
+                                <li><strong>Skalabilitas &amp; Biaya:</strong> Jauh lebih murah dan mampu melayani lebih banyak pengguna dibanding jalur eksklusif <em>Circuit Switching</em>.</li>
+                            </ul>
+                            <div class="info-box-warn" style="margin-top:4px;">
+                                <strong>Trade-off:</strong> Jika beban serentak melampaui kapasitas, tetap berisiko mengalami kemacetan (<em>congestion</em>) dan delay tak menentu.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="img/week1/p01_s25_packet_vs_circuit.jpg" alt="Perbandingan Circuit Switching dan Packet Switching">
+                        <div class="img-caption">Packet Switching memaksimalkan utilisasi link dibanding jalur terdedikasi Circuit Switching.</div>
+                    </div>
+                </div>
+                <aside class="notes">Packet switching jauh lebih efisien untuk trafik bursty karena kapasitas link dibagi bersama (on-demand), berbeda dengan circuit switching yang dedicated.</aside>
+            </section>
+
+            <section>
+                <h3>Struktur Internet: Network of Networks</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact text-left">
+                            <div class="sec-bar sec-bar-blue"><i class="bi bi-diagram-3-fill"></i> Hierarki Interkoneksi ISP Global</div>
+                            <ul style="margin-bottom:0;">
+                                <li><strong>Access ISP:</strong> Menghubungkan langsung jaringan rumah, kampus/enterprise, &amp; seluler.</li>
+                                <li><strong>Regional ISP &amp; IXP:</strong> ISP regional saling bertukar trafik lokal secara efisien di titik pertemuan fisik <strong>IXP (Internet Exchange Point)</strong>.</li>
+                                <li><strong>Tier-1 Global ISP:</strong> Tulang punggung (<em>backbone</em>) internasional yang menautkan antar-benua.</li>
+                                <li><strong>Content Provider Networks:</strong> Jaringan pribadi raksasa (Google, Meta, Microsoft) yang mem-<em>bypass</em> ISP perantara demi latensi rendah.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="img/week1/p01_s26_network_of_networks.jpg" alt="Hierarki Network of Networks Access ISP Regional Tier-1 dan IXP">
+                        <div class="img-caption">Struktur bertingkat ISP dari pengguna ujung hingga Tier-1 backbone dan Content Provider.</div>
+                    </div>
+                </div>
+                <aside class="notes">Internet tersusun secara hierarkis dari Access ISP, Regional ISP, Tier-1 Global ISP, IXP untuk peering, hingga jaringan Content Provider.</aside>
+            </section>
+
+            <!-- BAGIAN 4 -->
+            <section class="section-slide" data-topic="Bagian 4: Quality of Service (QoS) &amp; Model Berlapis">
+                <div class="section-part-label">Bagian 4</div>
+                <h2>4. Quality of Service (QoS) &amp; Model Berlapis</h2>
+                <p class="text-small" style="color: #64748b; margin-top: 10px;">Empat Sumber Delay, Analogi Karavan, Throughput, Arsitektur Berlapis (OSI vs TCP/IP), dan Enkapsulasi</p>
+                <aside class="notes">Bahas metrik kinerja jaringan (delay, loss, throughput) serta peta arsitektur berlapis sebelum pendalaman di Pertemuan 2.</aside>
+            </section>
+
+            <section>
+                <h3>4 Sumber Delay Keterlambatan (Nodal Delay)</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact text-left">
+                            <div class="sec-bar sec-bar-purple"><i class="bi bi-stopwatch-fill"></i> Total: <code>d_nodal = d_proc + d_queue + d_trans + d_prop</code></div>
+                            <ul style="margin-bottom:0;">
+                                <li><strong class="highlight-blue">1. Processing (<code>d_proc</code>):</strong> Waktu router memeriksa header &amp; error bit (mikrodetik).</li>
+                                <li><strong class="highlight-orange">2. Queuing (<code>d_queue</code>):</strong> Waktu antre di <em>output buffer</em>; bervariasi sesuai kemacetan.</li>
+                                <li><strong class="highlight-green">3. Transmission (<code>d_trans = L/R</code>):</strong> Waktu mendorong seluruh <em>L</em> bit masuk ke kabel berkecepatan <em>R</em> bps.</li>
+                                <li><strong class="highlight-red">4. Propagation (<code>d_prop = d/s</code>):</strong> Waktu rambat fisik sinyal sepanjang jarak kabel <em>d</em> pada laju cahaya <em>s</em>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="img/week1/p01_s28_four_delays.jpg" alt="Diagram Empat Sumber Nodal Delay pada Router Hop">
+                        <div class="img-caption">Posisi terjadinya keempat komponen delay dalam satu hop perjalanan paket.</div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3>Analogi Karavan Mobil (Transmission vs Propagation)</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact text-left">
+                            <div class="sec-bar sec-bar-green"><i class="bi bi-stoplights-fill"></i> Transmission Delay (Gerbang Tol)</div>
+                            <p style="margin-bottom:0;">Bayangkan 1 paket adalah <strong>rombongan 10 mobil</strong> yang harus melewati pintu tol satu per satu. Waktu melayani seluruh mobil hingga keluar gerbang tol bergantung pada kecepatan pintu (<em>Bandwidth R</em>) = <strong>Transmission Delay</strong>.</p>
+                        </div>
+                        <div class="card card-compact text-left">
+                            <div class="sec-bar sec-bar-red"><i class="bi bi-signpost-split-fill"></i> Propagation Delay (Jarak Jalan Tol)</div>
+                            <p style="margin-bottom:0;">Setelah masuk jalan tol dengan kecepatan melaju tetap (<em>s</em>), waktu tempuh fisik dari <strong>Jakarta ke Bandung</strong> bergantung pada jarak (<em>d</em>) = <strong>Propagation Delay</strong>.</p>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="img/week1/p01_s29_caravan_analogy.jpg" alt="Analogi Karavan Mobil Transmission vs Propagation Delay">
+                        <div class="img-caption">Gerbang tol merepresentasikan laju transmisi (L/R), jarak Jakarta–Bandung merepresentasikan propagasi (d/s).</div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3>Throughput &amp; Bottleneck Link</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact text-left">
+                            <div class="sec-bar sec-bar-teal">Definisi &amp; Ukuran Laju Data</div>
+                            <p style="margin:4px 0 6px;"><strong>Throughput</strong> adalah laju aktual bit data yang berhasil dipindahkan dari <em>sender</em> ke <em>receiver</em> per detik (bits/sec).</p>
+                            <ul style="margin:0 0 10px;">
+                                <li><strong>Instantaneous:</strong> Kecepatan transfer pada satu titik waktu sesaat.</li>
+                                <li><strong>Average:</strong> Rata-rata kecepatan transfer sepanjang satu sesi unduhan.</li>
+                            </ul>
+                            <div class="sec-bar sec-bar-red">Bottleneck Link</div>
+                            <p style="margin:4px 0 0;">Throughput ujung-ke-ujung dibatasi oleh link paling lambat di sepanjang rute: <code>min(R_s, R_c)</code>, atau <code>min(R_s, R_c, R/N)</code> pada backbone bersama.</p>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="img/week1/p01_s30_throughput_bottleneck.svg" alt="Analogi pipa bottleneck link dan pembagian link bersama">
+                        <div class="img-caption">Ilustrasi: Link tersempit (bottleneck) serta pembagian bandwidth backbone R/N membatasi throughput aktual.</div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3>Arsitektur Berlapis: Model OSI vs TCP/IP</h3>
+                <div class="layout-2col" style="align-items:center;">
+                    <div class="card card-compact text-left">
+                        <h4 class="highlight-blue" style="margin-top:0;">Mengapa Arsitektur Berlapis?</h4>
+                        <ul>
+                            <li><strong>Modularitas:</strong> Mengubah satu komponen (misal kabel tembaga menjadi fiber optik) tidak merusak aplikasi browser.</li>
+                            <li><strong>Pemisahan Fungsi:</strong> Memudahkan desain, pemeliharaan, dan pembelajaran sistem jaringan raksasa.</li>
+                        </ul>
+                        <div class="info-box" style="margin-top:8px;">
+                            <strong>Catatan Kuliah:</strong> Ketujuh lapisan OSI, model TCP/IP, serta 4 level pengalamatan dibahas tuntas pada <strong>Pertemuan 2 (Model Referensi)</strong>.
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: center; gap: 20px; font-size: 0.48em; color: #333;">
+                        <div style="width: 190px;">
+                            <h4 class="layer-col-title" style="text-align: center; margin: 0 0 8px 0;">OSI (7 Layer)</h4>
+                            <div style="background: #e3f2fd; padding: 6px; border: 1px solid #b6d4fe; text-align: center; margin-bottom: 2px;">7. Application</div>
+                            <div style="background: #e3f2fd; padding: 6px; border: 1px solid #b6d4fe; text-align: center; margin-bottom: 2px;">6. Presentation</div>
+                            <div style="background: #e3f2fd; padding: 6px; border: 1px solid #b6d4fe; text-align: center; margin-bottom: 2px;">5. Session</div>
+                            <div style="background: #d1e7dd; padding: 6px; border: 1px solid #a3cfbb; text-align: center; margin-bottom: 2px;">4. Transport</div>
+                            <div style="background: #fff3cd; padding: 6px; border: 1px solid #ffe69c; text-align: center; margin-bottom: 2px;">3. Network</div>
+                            <div style="background: #f8d7da; padding: 6px; border: 1px solid #f5c2c7; text-align: center; margin-bottom: 2px;">2. Data Link</div>
+                            <div style="background: #e2e3e5; padding: 6px; border: 1px solid #d3d6d8; text-align: center;">1. Physical</div>
+                        </div>
+                        <div style="width: 190px;">
+                            <h4 class="layer-col-title" style="text-align: center; margin: 0 0 8px 0;">TCP/IP (5 Layer)</h4>
+                            <div style="background: #e3f2fd; padding: 6px; border: 1px solid #b6d4fe; text-align: center; margin-bottom: 2px; display: flex; align-items: center; justify-content: center; height: 92px; box-sizing: border-box;">5. Application<br>(Message)</div>
+                            <div style="background: #d1e7dd; padding: 6px; border: 1px solid #a3cfbb; text-align: center; margin-bottom: 2px;">4. Transport (Segment)</div>
+                            <div style="background: #fff3cd; padding: 6px; border: 1px solid #ffe69c; text-align: center; margin-bottom: 2px;">3. Network (Datagram)</div>
+                            <div style="background: #f8d7da; padding: 6px; border: 1px solid #f5c2c7; text-align: center; margin-bottom: 2px;">2. Link (Frame)</div>
+                            <div style="background: #e2e3e5; padding: 6px; border: 1px solid #d3d6d8; text-align: center;">1. Physical (Bits)</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3>Proses Enkapsulasi &amp; Dekapsulasi</h3>
+                <div class="card card-compact text-left" style="margin-bottom: 12px;">
+                    <ul style="margin-bottom:0;">
+                        <li><strong>Encapsulation (Pengirim):</strong> Saat data turun dari layer atas ke physical layer, tiap lapisan membungkus data dengan informasi kontrolnya (<em>Header</em>).</li>
+                        <li><strong>Decapsulation (Penerima):</strong> Saat data naik ke atas, tiap lapisan membaca dan melepaskan header miliknya sebelum menyerahkan muatan ke layer di atasnya.</li>
+                    </ul>
+                </div>
+                <div style="font-size: 0.48em; text-align: center; color:#333;">
+                    <div style="display: flex; justify-content: center; margin-bottom: 5px;">
+                        <div style="background: #e3f2fd; padding: 7px; width: 420px; border: 1px solid #b6d4fe;">Message (Application Layer)</div>
+                    </div>
+                    <div style="display: flex; justify-content: center; margin-bottom: 5px;">
+                        <div style="background: #d1e7dd; padding: 7px; width: 65px; border: 1px solid #a3cfbb; font-weight:bold;">H_t</div>
+                        <div style="background: #e3f2fd; padding: 7px; width: 420px; border: 1px solid #b6d4fe;">Segment (Transport Layer)</div>
+                    </div>
+                    <div style="display: flex; justify-content: center; margin-bottom: 5px;">
+                        <div style="background: #fff3cd; padding: 7px; width: 65px; border: 1px solid #ffe69c; font-weight:bold;">H_n</div>
+                        <div style="background: #d1e7dd; padding: 7px; width: 65px; border: 1px solid #a3cfbb; font-weight:bold;">H_t</div>
+                        <div style="background: #e3f2fd; padding: 7px; width: 420px; border: 1px solid #b6d4fe;">Datagram (Network Layer)</div>
+                    </div>
+                    <div style="display: flex; justify-content: center;">
+                        <div style="background: #f8d7da; padding: 7px; width: 65px; border: 1px solid #f5c2c7; font-weight:bold;">H_l</div>
+                        <div style="background: #fff3cd; padding: 7px; width: 65px; border: 1px solid #ffe69c; font-weight:bold;">H_n</div>
+                        <div style="background: #d1e7dd; padding: 7px; width: 65px; border: 1px solid #a3cfbb; font-weight:bold;">H_t</div>
+                        <div style="background: #e3f2fd; padding: 7px; width: 420px; border: 1px solid #b6d4fe;">Frame (Link Layer)</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BAGIAN 5 -->
+            <section class="section-slide" data-topic="Bagian 5: Keamanan Dasar, Sejarah &amp; Evaluasi">
+                <div class="section-part-label">Bagian 5</div>
+                <h2>5. Keamanan Dasar, Sejarah &amp; Evaluasi</h2>
+                <p class="text-small" style="color: #64748b; margin-top: 10px;">Ancaman Malware, DoS/DDoS, Sniffing &amp; Spoofing, Sejarah Singkat Internet, Rangkuman, dan Tugas</p>
+                <aside class="notes">Berikan pengantar kesadaran keamanan jaringan sebelum menutup dengan sejarah Internet, rangkuman, dan tugas.</aside>
+            </section>
+
+            <section>
+                <h3>Ancaman Keamanan: Malware, Sniffing &amp; Spoofing</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact text-left">
+                            <div class="sec-bar sec-bar-red">Malware (Virus &amp; Worm)</div>
+                            <ul style="margin:4px 0 10px;">
+                                <li><strong>Virus:</strong> Memerlukan interaksi pengguna untuk aktif (misal klik lampiran).</li>
+                                <li><strong>Worm:</strong> Menyebar otomatis via celah jaringan membentuk <em>botnet</em>.</li>
+                            </ul>
+                            <div class="sec-bar sec-bar-purple">Sniffing &amp; IP Spoofing</div>
+                            <ul style="margin:4px 0 0;">
+                                <li><strong>Packet Sniffing:</strong> Menyadap paket di media bersama (seperti Wi-Fi publik); ditangkal dengan enkripsi <strong>TLS/HTTPS</strong>.</li>
+                                <li><strong>IP Spoofing:</strong> Memalsukan alamat IP pengirim agar paket terlihat dari sumber tepercaya.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="img/week1/p01_s34_malware_sniffing_spoofing.svg" alt="Ilustrasi ancaman malware, packet sniffing, dan IP spoofing">
+                        <div class="img-caption">Ilustrasi: Perbedaan Virus vs Worm, penyadapan pasif (Sniffing) vs TLS, dan pemalsuan IP Spoofing.</div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3>Serangan DoS dan DDoS</h3>
+                <div class="layout-text-img">
+                    <div class="lcol-text">
+                        <div class="card card-compact text-left">
+                            <div class="sec-bar sec-bar-red"><i class="bi bi-shield-fill-exclamation"></i> Melumpuhkan Ketersediaan Layanan</div>
+                            <ul>
+                                <li><strong class="highlight-red">DoS (Denial of Service):</strong> Membanjiri server/jaringan target dari satu sumber hingga CPU, memori, atau bandwidth penuh dan pengguna sah terblokir.</li>
+                                <li><strong class="highlight-orange">DDoS (Distributed DoS):</strong> Serangan DoS secara terkoordinasi oleh puluhan ribu perangkat <em>botnet</em> dari banyak alamat IP sehingga jauh lebih sulit ditangkal.</li>
+                            </ul>
+                            <div class="info-box" style="margin-top:4px;">
+                                <strong>Catatan Kuliah:</strong> Kriptografi, otentikasi, TLS/IPsec, dan pertahanan DoS dibahas mendalam di <strong>Pertemuan 13 (Network Security)</strong>.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rcol-img">
+                        <img src="img/week1/dos_vs_ddos.svg" alt="Diagram Serangan DoS vs DDoS">
+                        <div class="img-caption">Perbedaan DoS (sumber tunggal) vs DDoS (jaringan botnet tersebar).</div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3>Sejarah Singkat Jaringan &amp; Internet</h3>
+                <div class="card text-left text-small">
+                    <ul>
+                        <li><strong>1961–1972 (Era ARPAnet):</strong> Konsep <em>Packet Switching</em> lahir dan diimplementasikan pada ARPAnet, menggeser dominasi jaringan telepon <em>Circuit Switching</em>.</li>
+                        <li><strong>1972–1990 (Standardisasi TCP/IP):</strong> Arsitektur antarjaringan terbuka dan protokol TCP/IP dibakukan sebagai standar Internet modern.</li>
+                        <li><strong>1990-an–Sekarang (WWW &amp; Komersialisasi):</strong> Tim Berners-Lee menciptakan <em>World Wide Web</em> (HTTP &amp; HTML), membuka ledakan aplikasi web, seluler, cloud, dan IoT.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section>
+                <h3>Rangkuman Pertemuan 1</h3>
+                <div class="card text-left text-small">
+                    <ul>
+                        <li>Internet ("Network of Networks") mendasari revolusi komunikasi dan layanan aplikasi terdistribusi.</li>
+                        <li>Infrastruktur utamanya meliputi <em>End Systems</em>, <em>Access Networks</em> &amp; <em>Media Fisik</em>, serta <em>Network Core</em> (Router).</li>
+                        <li><em>Packet Switching</em> unggul atas <em>Circuit Switching</em> untuk trafik internet yang bersifat <em>bursty</em>.</li>
+                        <li>Kinerja jaringan diukur lewat 4 sumber <em>Delay</em>, <em>Packet Loss</em>, dan <em>Throughput</em> (<em>Bottleneck Link</em>).</li>
+                        <li>Arsitektur berlapis (OSI/TCP-IP) dan kesadaran keamanan dasar menjadi fondasi seluruh kuliah Jaringan Komputer.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section>
+                <div class="tugas-box text-left">
+                    <h3><i class="bi bi-pencil-square"></i> Tugas Individu / PR</h3>
+                    <p style="font-size:.58em; margin-top:0; color:#c5cae9;">Kerjakan soal berikut dengan <strong>tulis tangan</strong>, lalu scan/foto untuk dikumpulkan ke E-Learning:</p>
+                    <div class="tugas-soal">
+                        <p><strong>1.</strong> Apakah tugas dan fungsi utama dari seorang <strong>Network Administrator</strong>? Jelaskan!</p>
+                    </div>
+                    <div class="tugas-soal">
+                        <p><strong>2.</strong> Sebutkan dan jelaskan karakteristik dari berbagai macam <strong>Topologi</strong> dalam jaringan komputer (Bus, Star, Ring, Mesh)!</p>
+                    </div>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+                        <span class="tugas-chip"><i class="bi bi-pen"></i> Tulis Tangan (Kertas Folio)</span>
+                        <span class="tugas-chip"><i class="bi bi-file-earmark-pdf"></i> Scan / Foto PDF ke E-Learning</span>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Tanya Jawab (Q&amp;A)</h2>
+                <p>Silakan jika ada pertanyaan terkait materi Pengantar Jaringan Komputer.</p>
+                <aside class="notes">Beri waktu mahasiswa 5–10 menit untuk bertanya.</aside>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/plugin/notes/notes.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: 'c/t',
+            transition: 'slide',
+            plugins: [RevealNotes]
+        });
+    </script>
+
+    <!-- Theme Toggle -->
+    <button id="theme-toggle"
+        style="position: fixed; bottom: 20px; left: 20px; z-index: 1000; padding: 10px; border-radius: 50%; background: #333; color: #fff; border: none; cursor: pointer; font-size: 16px; width: 40px; height: 40px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+        <i class="bi bi-moon-fill" id="theme-icon"></i>
+    </button>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const toggleBtn = document.getElementById('theme-toggle');
+            const themeLink = document.getElementById('theme');
+            const themeIcon = document.getElementById('theme-icon');
+            if (!toggleBtn || !themeLink) return;
+
+            const currentTheme = localStorage.getItem('reveal-theme') || 'simple';
+            if (currentTheme === 'night') {
+                themeLink.href = 'https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/theme/night.css';
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeIcon.classList.replace('bi-moon-fill', 'bi-sun-fill');
+                toggleBtn.style.background = '#f1f1f1';
+                toggleBtn.style.color = '#333';
+            }
+
+            toggleBtn.addEventListener('click', () => {
+                if (themeLink.href.includes('simple.css')) {
+                    themeLink.href = 'https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/theme/night.css';
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('reveal-theme', 'night');
+                    themeIcon.classList.replace('bi-moon-fill', 'bi-sun-fill');
+                    toggleBtn.style.background = '#f1f1f1';
+                    toggleBtn.style.color = '#333';
+                } else {
+                    themeLink.href = 'https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/theme/simple.css';
+                    document.documentElement.removeAttribute('data-theme');
+                    localStorage.setItem('reveal-theme', 'simple');
+                    themeIcon.classList.replace('bi-sun-fill', 'bi-moon-fill');
+                    toggleBtn.style.background = '#333';
+                    toggleBtn.style.color = '#fff';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
