@@ -11,6 +11,7 @@
 <body data-page="kuis-2.html">
 <canvas id="rain" aria-hidden="true"></canvas>
 <nav class="nav" id="nav"></nav>
+<div id="page">
 <header class="hero">
 <svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs><linearGradient id="lk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--lake1)"/><stop offset="1" style="stop-color:var(--lake2)"/></linearGradient></defs>
@@ -31,6 +32,7 @@
 </main>
 <footer>Selamat belajar, semoga ujiannya lancar. 🌧️</footer>
 <script>
+(function(){
 var D=[
 {t:"OSPF",p:"Pertemuan 9",a:["a. Cost R5–R7: <b>64</b>","b. R5: <b>12</b> via <b>R2</b>","R6: <b>11</b> via <b>R4</b>","R7: <b>12</b> via <b>R4</b>"],w:["Cost = 100 Mbps ÷ bandwidth, dibulatkan ke bawah, minimal 1. Maka 1G = 1, 100M = 1, 10M = 10, T1 = 100.000.000 ÷ 1.544.000 = 64.","Dijkstra dari R1: R2 = 1, R4 = 10, R3 = 1+1 = 2 (via R2), R5 = 2+10 = 12, R6 = 10+1 = 11 (via R4), R7 = 11+1 = 12 (via R6 lalu R4). Next-hop adalah router pertama di jalur: R5 → R2, R6 → R4, R7 → R4."]},
 {t:"HTTP, web cache, dan utilisasi",p:"Pertemuan 12",a:["a. <b>22</b> RTT","b. <b>12</b> RTT","c. <b>96</b> persen","d. <b>48</b> persen","e. <b>0,77</b> detik","f. Hampir jenuh karena utilisasi mendekati 100%, antrean menumpuk"],w:["Non-persistent: 11 objek × 2 RTT = 22. Persistent: 1 (TCP) + 1 (base) + 10 objek = 12.","Utilisasi tanpa cache = 12 × 80 kbit ÷ 1 Mbps = 0,96. Dengan cache hanya miss (50%) yang lewat link: 0,48.","Rumus slide: Davg = h·D_LAN + m·(D_Internet + D_LAN) = 0,5·0,020 + 0,5·1,52 = 0,77 detik.","2f: pilih opsi \u201cHampir jenuh karena utilisasi mendekati 100%, antrean menumpuk\u201d, sesuai utilisasi 96%."]},
@@ -101,7 +103,9 @@ h+='<details><summary>Cara hitung</summary><div class="dw">'+s.w.map(function(x)
 });
 document.getElementById('list').innerHTML=h;
 document.querySelectorAll('.dg').forEach(wire);
+})();
 </script>
+</div>
 <script src="assets/site.js"></script>
 </body>
 </html>
