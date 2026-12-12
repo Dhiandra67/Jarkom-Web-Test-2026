@@ -5,7 +5,8 @@ var rm0=matchMedia('(prefers-reduced-motion: reduce)');
 function key(u){var f=new URL(u,location.href).pathname.split('/').pop();return f||'index.html'}
 function buildNav(){var n=document.getElementById('nav'),cur=document.body.getAttribute('data-page');
 n.setAttribute('aria-label','Navigasi utama');
-n.innerHTML='<div class="in"><ul>'+PAGES.map(function(p){return'<li><a href="'+p[0]+'"'+(p[0]===cur?' aria-current="page"':'')+'>'+p[1]+'</a></li>'}).join('')+'</ul></div>'}
+n.classList.toggle('home-hidden',cur==='index.html');
+n.innerHTML='<div class="in"><a class="home-link" href="index.html" aria-label="Kembali ke beranda" title="Beranda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></a><ul>'+PAGES.filter(function(p){return p[0]!=='index.html'}).map(function(p){return'<li><a href="'+p[0]+'"'+(p[0]===cur?' aria-current="page"':'')+'>'+p[1]+'</a></li>'}).join('')+'</ul></div>'}
 buildNav();
 /* animasi buka-tutup untuk semua <details> */
 function initDetails(){
@@ -62,6 +63,7 @@ function runScripts(root){root.querySelectorAll('script').forEach(function(o){va
 function swap(html,k,push){
 var d=new DOMParser().parseFromString(html,'text/html'),np=d.getElementById('page');if(!np)throw 0;
 document.title=d.title;document.body.setAttribute('data-page',d.body.getAttribute('data-page')||k);
+document.getElementById('nav').classList.toggle('home-hidden',document.body.getAttribute('data-page')==='index.html');
 var m=document.querySelector('meta[name="claude:search"]'),nm=d.querySelector('meta[name="claude:search"]');if(m&&nm)m.setAttribute('content',nm.getAttribute('content'));
 pg.innerHTML=np.innerHTML;runScripts(pg);buildPines();initDetails();
 document.querySelectorAll('#nav a').forEach(function(a){if(key(a.href)===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
