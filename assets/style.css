@@ -107,6 +107,8 @@ footer{position:relative;z-index:1;text-align:center;color:var(--mut);padding:0 
 @media (prefers-reduced-motion:reduce){.btn,.btn svg{transition:none}}
 #page{transition:opacity .18s ease,transform .18s ease}
 #page.out{opacity:0;transform:translateY(12px)}
-#page.enter{animation:page-enter .42s cubic-bezier(.2,.8,.2,1) both}
-@keyframes page-enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-@media (prefers-reduced-motion:reduce){#page{transition:none!important;animation:none!important}}
+#page.enter .hero .t > *,#page.enter footer,#page.enter main article > h2,#page.enter main article > .sub{animation:page-text-enter .44s cubic-bezier(.2,.8,.2,1) var(--enter-delay,0ms) both}
+#page.enter main > .tip,#page.enter main > article,#page.enter main > #list > article,#page.enter main article > .q,#page.enter main article > .ans,#page.enter main article > ul.mc,#page.enter main article > details{animation:page-box-enter .48s cubic-bezier(.2,.8,.2,1) var(--enter-delay,0ms) both}
+@keyframes page-text-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes page-box-enter{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media (prefers-reduced-motion:reduce){#page{transition:none!important}#page.enter .hero .t > *,#page.enter footer,#page.enter main article > h2,#page.enter main article > .sub,#page.enter main > .tip,#page.enter main > article,#page.enter main > #list > article,#page.enter main article > .q,#page.enter main article > .ans,#page.enter main article > ul.mc,#page.enter main article > details{animation:none!important}}
