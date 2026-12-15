@@ -1,5 +1,5 @@
 (function(){
-var PAGES=[["index.html","Beranda"],["pages/kuis-2.html","Kuis 2"],["pages/prediksi-uas.html","Prediksi UAS"],["pages/materi.html","Materi"]];
+var PAGES=[["index.html","Beranda"],["pages/kuis-2.html","Kuis 2"],["pages/bank-soal.html","Bank Soal"],["pages/materi.html","Materi"]];
 /* Menambah halaman: tambahkan satu baris ke PAGES di atas. Nama file harus sama dengan atribut data-page pada <body> halaman itu. */
 var rm0=matchMedia('(prefers-reduced-motion: reduce)');
 var rootPath=location.pathname.replace(/pages\/[^/]*$/,'');
