@@ -28,7 +28,7 @@ h1{font:700 clamp(2rem,6.5vw,3.6rem)/1.08 Fraunces,Georgia,serif;margin:0 0 12px
 .m1{fill:var(--m1)}.m2{fill:var(--m2)}.m3{fill:var(--m3)}.pn{fill:var(--pine)}.cl{fill:var(--cloud)}.mo{fill:var(--moon)}
 .rp{fill:none;stroke:var(--moon);stroke-width:1;opacity:0;transform-box:fill-box;transform-origin:center;animation:rp 4.2s ease-out infinite}
 @keyframes rp{0%{transform:scale(.2);opacity:.7}100%{transform:scale(1.6);opacity:0}}
-main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:8px 18px 70px}
+main{position:relative;z-index:1;width:100%;max-width:760px;margin:0 auto;padding:8px 18px 70px}
 .tip{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin:0 0 22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--mut);font-size:.95rem}
 .tip b{color:var(--ink)}
 article{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 20px 14px;margin:0 0 20px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 40px rgba(0,10,40,.18)}
@@ -50,7 +50,7 @@ ul.mc li.y:before{content:"\2611";color:var(--ok)}
 .q table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.9rem}
 .q th,.q td{border:1px solid var(--line);padding:4px 10px;text-align:left}
 .q th{background:var(--okbg)}.q td.n{text-align:right}
-.q pre{margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(0,20,50,.12);font:500 .82rem/1.55 ui-monospace,Menlo,monospace;overflow-x:auto;white-space:pre}
+.q pre{max-width:100%;margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(0,20,50,.12);font:500 .82rem/1.55 ui-monospace,Menlo,monospace;overflow-x:auto;white-space:pre}
 .q pre b{display:block;font:700 .8rem Figtree,sans-serif;color:var(--acc);margin-bottom:2px}
 .q svg{display:block;width:100%;height:auto;margin:8px 0 6px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.1)}
 .q svg text{fill:var(--ink);font:700 20px Figtree,sans-serif}
@@ -58,6 +58,9 @@ ul.mc li.y:before{content:"\2611";color:var(--ok)}
 .q svg .nd{fill:var(--bg1);stroke:var(--acc);stroke-width:1.6}
 .q svg .lbl{fill:var(--ink);font:700 17px Figtree,sans-serif;paint-order:stroke;stroke:var(--bg1);stroke-width:5px;stroke-linejoin:round}
 .q svg .hl{fill:var(--okbg);stroke:var(--ok)}
+.bank-diagram{margin:8px 0 12px}
+.q svg .bank-bar{fill:var(--acc)}
+.q svg .bank-bar-low{fill:var(--ok)}
 .q em{color:var(--mut)}
 @media (max-width:520px){.q{padding:10px 12px}}
 summary{display:flex;align-items:center;transition:color .2s}
